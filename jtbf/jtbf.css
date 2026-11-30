@@ -217,7 +217,7 @@ a { color: inherit; }
 
 /* real app screens (sample data), one per step */
 .shot { grid-column: 2; margin: 16px 0 0; max-width: 240px; }
-.shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--hairline-strong); background: var(--canvas); }
+.shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--brand-navy); }
 .shots-note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--steel); }
 @media (min-width: 900px) {
   .step { grid-template-rows: auto auto 1fr auto; align-content: stretch; }

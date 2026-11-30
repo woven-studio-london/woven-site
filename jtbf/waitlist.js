@@ -94,3 +94,19 @@
   });
   label();
 })();
+
+/* How it works clips: each step's video plays, muted and looping, only while it is on screen.
+   With reduced motion, or without JavaScript, the poster (a still from the clip) stays. */
+(function () {
+  var vids = document.querySelectorAll('.shot video'); if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !(still && still.matches)) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.4 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
