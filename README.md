@@ -76,10 +76,10 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   shows the thank-you (double opt-in: "check your inbox") and counts a GoatCounter event `jtbf-waitlist-signup`.
 - **Icon:** `jtbf/icon.svg` is `assets/icon.svg` from `woven-jtbf` (main); `apple-touch-icon.png` is its PNG at 180 px.
   `og.png` (1200 x 630) is rendered from the hero's motif and the icon.
-- **How it works clips:** `jtbf/how/step-1..4.mp4` (600 px square, muted loops) with a poster `.jpg` each, cut from the
+- **How it works clips:** `jtbf/how/step-1..4.mp4` (600 px square, muted, on the page's cream) with a poster `.jpg` each, cut from the
   14 December Threads video (HQ `marketing/assets/jtbf-four-steps/four-steps.html`) by `jtbf/how/render-clips.cjs`,
   without its header and caption band. No app screens (Morris, 2026-11-30), so they stay true as the app changes.
-  `waitlist.js` plays each clip only while it is on screen; with reduced motion the poster stays. Both pages use the same clips.
+  `waitlist.js` plays them one at a time, step 1 to 4 and round again, while the steps are on screen; the others show their poster. With reduced motion only the posters show. Both pages use the same clips.
 - **Before launch:** no prices and no exact launch date in public: "January 2027" / 「2027 年 1 月」 (Morris, 2026-11-26).
 
 ## Icons

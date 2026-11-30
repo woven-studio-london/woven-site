@@ -1,5 +1,5 @@
 // Cut the Threads video (HQ marketing/assets/jtbf-four-steps/four-steps.html, 14 Dec post) into four square
-// looping clips and posters for the How it works steps, without its header and caption band.
+// clips and posters, played one after another, for the How it works steps, without its header and caption band.
 // Needs playwright-core and ffmpeg-static on NODE_PATH, and a Chromium (CHROMIUM=/path/to/binary):
 //   NODE_PATH=<dir>/node_modules CHROMIUM=<chromium> node jtbf/how/render-clips.cjs <path to four-steps.html> jtbf/how
 const path = require("path"), fs = require("fs"), os = require("os");
@@ -13,7 +13,18 @@ const CLIPS = [["step-1", 0, 4.4, 0.4, 0.85], ["step-2", 4.9, 7.95, 1.4, 7.95], 
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto("file://" + SRC); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  await p.addStyleTag({ content: ".k-eyebrow,.k-rule,.k-band,.k-dots{display:none!important}" });
+  // Drop the header and caption band, and redraw the objects for the page's cream canvas instead of navy.
+  await p.addStyleTag({ content: `
+    .k-eyebrow,.k-rule,.k-band,.k-dots{display:none!important}
+    .k-stage{background:#fffdf8}
+    .k-index,.k-paper{border:1px solid #e6dccb;box-shadow:0 14px 34px rgba(22,24,29,.12)}
+    .k-index{border-top:10px solid #b38b45}
+    .k-bubble{box-shadow:0 12px 30px rgba(22,24,29,.10)!important}
+    .k-rail{background:#e6dccb}
+    .k-stop{border-color:#e6dccb;background:#fffdf8}
+    .k-stop.on{border-color:#b38b45;background:#b38b45}
+    .k-stop-label{color:#69645a}.k-stop-label.on{color:#16181d}
+    #plane{filter:drop-shadow(0 10px 16px rgba(22,24,29,.18))}` });
   const clip = CROP;
   for (const [name, a, z, hold, poster] of CLIPS) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "clip-"));
@@ -24,7 +35,7 @@ const CLIPS = [["step-1", 0, 4.4, 0.4, 0.85], ["step-2", 4.9, 7.95, 1.4, 7.95], 
     }
     const dur = (n + h) / FPS;
     execFileSync(ffmpeg, ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.png"),
-      "-vf", `scale=${SIZE}:${SIZE}:flags=lanczos,fade=t=in:st=0:d=0.3:color=0x11192b,fade=t=out:st=${(dur - 0.35).toFixed(2)}:d=0.35:color=0x11192b`,
+      "-vf", `scale=${SIZE}:${SIZE}:flags=lanczos`,
       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow", "-an", "-movflags", "+faststart", path.join(OUT, name + ".mp4")]);
     await p.evaluate((t) => seek(t), poster);
     const png = path.join(dir, "poster.png"); await p.screenshot({ path: png, clip });
