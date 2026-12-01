@@ -7,15 +7,15 @@ const { execFileSync } = require("child_process");
 const { chromium } = require("playwright-core");
 const ffmpeg = require("ffmpeg-static");
 const [SRC, OUT] = process.argv.slice(2), FPS = 30, SIZE = 600, CROP = { x: 80, y: 510, width: 920, height: 920 };
-// [name, start, end, hold (s on last frame), poster time]
-const CLIPS = [["step-1", 0, 4.4, 0.4, 0.85], ["step-2", 4.9, 7.95, 1.4, 7.95], ["step-3", 8.0, 14.6, 0.8, 14.5], ["step-4", 15.0, 19.15, 1.4, 19.0]];
+// [name, start, end, hold (s on last frame), poster time, speed]. Step 3 is the paper plane only, slowed a little.
+const CLIPS = [["step-1", 0, 4.4, 0.4, 0.85], ["step-2", 4.9, 7.95, 1.4, 7.95], ["step-3", 7.95, 9.9, 0.5, 9.0, 0.7], ["step-4", 15.0, 19.15, 1.4, 19.0]];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto("file://" + SRC); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   // Drop the header and caption band, and redraw the objects for the page's cream canvas instead of navy.
   await p.addStyleTag({ content: `
-    .k-eyebrow,.k-rule,.k-band,.k-dots{display:none!important}
+    .k-eyebrow,.k-rule,.k-band,.k-dots,#track{display:none!important}
     .k-stage{background:#fffdf8}
     .k-index,.k-paper{border:1px solid #e6dccb;box-shadow:0 14px 34px rgba(22,24,29,.12)}
     .k-index{border-top:10px solid #b38b45}
@@ -26,11 +26,11 @@ const CLIPS = [["step-1", 0, 4.4, 0.4, 0.85], ["step-2", 4.9, 7.95, 1.4, 7.95], 
     .k-stop-label{color:#69645a}.k-stop-label.on{color:#16181d}
     #plane{filter:drop-shadow(0 10px 16px rgba(22,24,29,.18))}` });
   const clip = CROP;
-  for (const [name, a, z, hold, poster] of CLIPS) {
+  for (const [name, a, z, hold, poster, speed = 1] of CLIPS) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "clip-"));
-    const n = Math.round((z - a) * FPS), h = Math.round(hold * FPS);
+    const n = Math.round((z - a) / speed * FPS), h = Math.round(hold * FPS);
     for (let i = 0; i < n + h; i++) {
-      await p.evaluate((t) => seek(t), a + Math.min(i, n) / FPS);
+      await p.evaluate((t) => seek(t), a + Math.min(i, n) / FPS * speed);
       await p.screenshot({ path: path.join(dir, String(i).padStart(4, "0") + ".png"), clip });
     }
     const dur = (n + h) / FPS;
