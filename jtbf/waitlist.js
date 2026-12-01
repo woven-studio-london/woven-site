@@ -94,3 +94,31 @@
   });
   label();
 })();
+
+/* How it works clips: one plays at a time, step 1 to step 4, then back to step 1, while the steps
+   are on screen. A clip that isn't playing shows its poster (a still from it). With reduced motion,
+   or without JavaScript, only the posters show. */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('.steps .shot video'));
+  var list = document.querySelector('.steps');
+  if (!vids.length || !list || !('IntersectionObserver' in window)) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = 0, visible = false;
+  vids.forEach(function (v) { v.preload = 'auto'; });
+  function play() {
+    if (!visible || (still && still.matches)) return;
+    var p = vids[cur].play(); if (p && p.catch) p.catch(function () {});
+  }
+  vids.forEach(function (v, i) {
+    v.addEventListener('ended', function () {
+      v.load();                       // back to its poster
+      cur = (i + 1) % vids.length;
+      play();
+    });
+  });
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible) play(); else vids[cur].pause();
+  }, { threshold: 0.25 }).observe(list);
+  if (still && still.addEventListener) still.addEventListener('change', function () { if (still.matches) vids[cur].pause(); else play(); });
+})();
