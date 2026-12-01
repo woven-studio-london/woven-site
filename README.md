@@ -102,3 +102,11 @@ All four photos are from Unsplash, free to use under the [Unsplash License](http
 | `photos/cafe.jpg` | @airamdphoto | <https://unsplash.com/photos/T90gWliuCQQ> |
 | `photos/table.jpg` | Brooke Cagle | <https://unsplash.com/photos/QDrn4DEx1kA> |
 | `photos/home.jpg` | Darya Ezerskaya | <https://unsplash.com/photos/hgz7pZkQoQc> |
+
+## Short links
+
+`jtbf/ig/`, `jtbf/th/`, `jtbf/x/` and `jtbf/li/` are redirect pages for the profile links on
+Instagram, Threads, X and LinkedIn: `wovenstudio.london/jtbf/ig` forwards to `/jtbf/` with the
+`utm_medium=bio` tags from HQ's `marketing/metrics.md`, so GoatCounter still sees the source.
+GitHub Pages has no server redirects, so each is a tiny page with a meta refresh and
+`location.replace`, marked `noindex` with the landing page as canonical.
