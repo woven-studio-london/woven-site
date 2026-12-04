@@ -1,0 +1,30 @@
+/* JTBF privacy policy and terms (jtbf/privacy/, jtbf/terms/). The pages are written by woven-jtbf scripts/legal-pages.mjs. */
+body { background: var(--canvas); color: var(--ink); }
+.legal { max-width: calc(44rem + 64px); padding-block: 48px 72px; font-size: 17px; line-height: 27px; }
+.legal h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 7vw, 56px); line-height: 1.1; }
+.legal .n-deco-rule { margin-top: 16px; }
+.legal-updated { margin: 16px 0 32px; font-size: 14px; line-height: 21px; color: var(--slate); }
+.legal h2 { margin: 48px 0 12px; font-size: 22px; line-height: 29px; font-weight: 600; }
+.legal p, .legal ul { margin: 0 0 16px; }
+.legal ul { padding-left: 1.25em; }
+.legal li { margin-bottom: 8px; }
+.legal strong { font-weight: 600; }
+.legal a { color: var(--link-blue); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal-table { margin: 0 0 16px; }
+.legal table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--hairline); }
+.legal thead th { font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--steel); border-bottom-color: var(--hairline-strong); }
+.legal tbody th { font-weight: 600; }
+/* On a phone each row becomes a card, as in the app: the first cell as its title, each other cell under its column's name. */
+@media (max-width: 719px) {
+  .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal table, .legal tbody, .legal tr, .legal th, .legal td { display: block; }
+  .legal tr { border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--surface); padding: 12px 16px; margin-bottom: 8px; }
+  .legal th, .legal td { padding: 0; border: 0; }
+  .legal td { margin-top: 8px; color: var(--slate); }
+  .legal td::before { content: attr(data-label); display: block; font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--steel); }
+}
+.legal-foot { padding-block: 32px; font-size: 14px; line-height: 21px; }
+.legal-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legal-foot a { color: var(--on-dark); text-underline-offset: 3px; }
+.legal-foot span { color: var(--on-dark-muted); }
