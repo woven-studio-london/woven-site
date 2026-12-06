@@ -82,6 +82,14 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   `waitlist.js` plays them one at a time, step 1 to 4 and round again, while the steps are on screen; the others show their poster. With reduced motion only the posters show. Both pages use the same clips.
 - **Before launch:** no prices and no exact launch date in public: "January 2027" / 「2027 年 1 月」 (Morris, 2026-11-26).
 
+## Keepsake page
+
+`keepsake/index.html` is the Weft bowl, the studio's stoneware keepsake, at `wovenstudio.london/keepsake/`.
+It is unlisted: no other page links to it, so share the address directly. It is one self-contained page
+(inline CSS and SVG, and the 3D bowl in an inline script) built from the Weft bowl spec artifact
+(<https://claude.ai/artifact/MumvhdBqRmCpiWzQWqhpQb>), with the fonts taken from `ds/fonts/` and three.js r128
+(MIT) vendored as `keepsake/three.min.js`, so it makes no third-party requests. It has no GoatCounter.
+
 ## Icons
 
 `favicon.svg` is the Crown in one ink (brand-navy, white in dark mode), as `docs/studio/brand.md` asks for favicons. `apple-touch-icon.png` (180 × 180) is the reversed Crown on brand-navy, for home-screen bookmarks.
