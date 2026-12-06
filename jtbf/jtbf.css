@@ -4,7 +4,7 @@
    ds/ carries only the core Woven web tokens, so the block below maps those token names to the Bauhaus values, the way
    the app's theme swaps them: the names keep their Woven spelling (--brand-navy is the deep green band, --brass the
    light sage accent on it). Components are still the design system's n- classes.
-   Where it departs from the design system (the bold doorways behind the title and in the footer,
+   Where it departs from the design system (the bold doorways in the footer,
    Big Shoulders Stencil for the app name, the nav wordmark and the footer lockup), it does so under HQ's ADR 0005. */
 
 /* ---------- the Bauhaus variant ---------- */
@@ -119,30 +119,42 @@ a { color: inherit; }
 .wl-done strong { display: block; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
 .wl-done p { margin: 4px 0 0; }
 
-/* the JTBF doorway, in Bauhaus: the app icon's stepped doorway nested outwards in bold sage bands with even gaps,
-   and a solid half sun in the innermost, in place of the Deco thin lines and sunburst */
-.doors-wrap { position: relative; }
-.doors { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1600; fill: none; stroke: var(--brass); stroke-width: 38; stroke-linejoin: miter; }
-.doors .sun { fill: var(--brass); stroke: none; }
-.doors .door { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
-.doors .d1 { animation-delay: 120ms; } .doors .d2 { animation-delay: 240ms; } .doors .d3 { animation-delay: 360ms; }
-.doors .sun { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) 900ms both; }
-@media (min-width: 960px) {
-  .hero { position: relative; }
-  .hero-grid { position: static; }
-  .hero-copy { position: relative; z-index: 1; }
-  .doors-wrap { position: absolute; top: 88px; right: 0; bottom: 0; width: 44%; }
-  .doors { height: 100%; aspect-ratio: auto; }
-}
-@media (max-width: 959px) {
-  .doors-wrap { position: absolute; z-index: -1; top: 0; right: -30vw; bottom: 0; width: 90vw; opacity: 0.14; pointer-events: none; }
-  .doors { height: 100%; aspect-ratio: auto; }
-}
+/* the Bauhaus tiles: a 4 by 4 grid of square tiles, each one simple shape that moves on its own (half discs flip,
+   quarter circles turn, stripes slide, dots pop), one after another so a wave crosses the grid every 8 seconds.
+   Two tiles keep JTBF's own marks: the stepped doorway with its rising sun, and JT over BF.
+   The same tiles stand in for the four How it works clips. The design system's ui TileGrid draws the same set in the app. */
+.tiles-wrap { justify-self: center; width: 100%; max-width: 560px; }
+.tiles, .step-tile { display: block; width: 100%; height: auto; }
+.f-sage { fill: var(--brass); } .f-acc { fill: var(--accent); } .f-pale { fill: var(--card-tint-brass); } .f-cream { fill: var(--canvas); }
+.f-red { fill: var(--oxblood); } .f-warm { fill: var(--card-tint-champagne); } .f-deep { fill: var(--brand-navy-deep); }
+.f-raised { fill: var(--brand-navy-mid); } .f-ink { fill: var(--ink); }
+.s-deep { fill: none; stroke: var(--brand-navy-deep); stroke-width: 14; }
+.s-sage { fill: none; stroke: var(--brass); stroke-width: 14; stroke-linejoin: miter; }
+.s-cream { fill: none; stroke: var(--canvas); }
+.t-letters { font-family: var(--font-display); font-weight: 800; font-size: 50px; letter-spacing: 6px; text-anchor: middle; }
+:is(.t-flip, .t-spin, .t-turn, .t-pop, .t-scan, .t-fly) { transform-box: fill-box; transform-origin: center; }
+.t-grow { transform-box: fill-box; transform-origin: left center; animation: t-grow 4s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.t-flip { animation: t-flip 8s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.t-spin { animation: t-spin 8s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.t-turn { animation: t-turn 8s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.t-pop { animation: t-pop 4s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+.t-slide { animation: t-slide 3s linear infinite; }
+.t-rise { animation: t-rise 6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+.t-scan { animation: t-scan 4s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.t-fly { animation: t-fly 4s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+@keyframes t-flip { 0%, 40% { transform: none; } 50%, 90% { transform: scaleX(-1); } 100% { transform: none; } }
+@keyframes t-spin { 0%, 20% { transform: none; } 25%, 45% { transform: rotate(90deg); } 50%, 70% { transform: rotate(180deg); } 75%, 95% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
+@keyframes t-turn { 0%, 40% { transform: none; } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes t-pop { 0%, 60%, 100% { transform: none; } 70% { transform: scale(0.6); } 80% { transform: scale(1.08); } }
+@keyframes t-slide { from { transform: none; } to { transform: translateX(28px); } }
+@keyframes t-rise { 0%, 10% { transform: translateY(30px); } 35%, 80% { transform: none; } 100% { transform: translateY(30px); } }
+@keyframes t-grow { 0%, 10% { transform: scaleX(0); } 35%, 85% { transform: none; } 100% { transform: scaleX(0); } }
+@keyframes t-scan { 0%, 15% { transform: none; } 35%, 50% { transform: translate(-14px, -10px); } 70%, 85% { transform: translate(10px, 8px); } 100% { transform: none; } }
+@keyframes t-fly { 0%, 20% { transform: none; } 55% { transform: translate(150px, -120px) rotate(-20deg); } 56% { transform: translate(-150px, 120px); } 80%, 100% { transform: none; } }
+@media (max-width: 959px) { .tiles-wrap { max-width: 420px; justify-self: start; } }
 .hero-copy > * { animation: lift 800ms cubic-bezier(0.2, 0, 0, 1) both; }
 .hero-copy > :nth-child(2) { animation-delay: 80ms; } .hero-copy > :nth-child(3) { animation-delay: 160ms; }
 .hero-copy > :nth-child(4) { animation-delay: 240ms; } .hero-copy > :nth-child(5) { animation-delay: 320ms; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes rise { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -250,12 +262,10 @@ a { color: inherit; }
 :lang(zh) :is(.promise, .section-head h2, .foot h2) { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(zh) .foot h2 { font-size: clamp(28px, 5vw, 56px); }
 
-/* real app screens (sample data), one per step */
+/* one animated tile per step */
 .shot { grid-column: 2; margin: 16px 0 0; max-width: 240px; }
-.shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--canvas); }
-.shots-note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--steel); }
+.shot .step-tile { aspect-ratio: 1; }
 @media (min-width: 900px) {
   .step { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
   .shot { grid-column: auto; margin: 8px 0 0; max-width: none; align-self: end; }
-  .shots-note { margin-top: 24px; }
 }
