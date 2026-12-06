@@ -119,7 +119,7 @@ a { color: inherit; }
 .wl-done strong { display: block; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
 .wl-done p { margin: 4px 0 0; }
 
-/* the Bauhaus tiles: a 4 by 4 grid of square tiles, each one simple shape that moves on its own (half discs flip,
+/* the Bauhaus tiles: a 3 by 3 grid of square tiles, each one simple shape that moves on its own (half discs flip,
    quarter circles turn, stripes slide, dots pop), one after another so a wave crosses the grid every 8 seconds.
    Two tiles keep JTBF's own marks: the stepped doorway with its rising sun, and JT over BF.
    The same tiles stand in for the four How it works clips. The design system's ui TileGrid draws the same set in the app. */
