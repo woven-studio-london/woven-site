@@ -95,30 +95,33 @@
   label();
 })();
 
-/* How it works clips: one plays at a time, step 1 to step 4, then back to step 1, while the steps
-   are on screen. A clip that isn't playing shows its poster (a still from it). With reduced motion,
-   or without JavaScript, only the posters show. */
+/* How it works tiles: one animates at a time, step 1 to step 4, then back to step 1 once all four have
+   played, while the steps are on screen. A tile that isn't playing rests on its drawing. With reduced
+   motion nothing moves; without JavaScript the four tiles simply loop together. */
 (function () {
-  var vids = [].slice.call(document.querySelectorAll('.steps .shot video'));
   var list = document.querySelector('.steps');
-  if (!vids.length || !list || !('IntersectionObserver' in window)) return;
+  var steps = list ? [].slice.call(list.querySelectorAll('.step')) : [];
+  if (!steps.length || !('IntersectionObserver' in window)) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  var cur = 0, visible = false;
-  vids.forEach(function (v) { v.preload = 'auto'; });
-  function play() {
-    if (!visible || (still && still.matches)) return;
-    var p = vids[cur].play(); if (p && p.catch) p.catch(function () {});
+  var cur = -1, left = 0, visible = false;
+  list.classList.add('seq', 'hold');
+  function start(i) {
+    if (cur >= 0) steps[cur].classList.remove('on');
+    cur = i;
+    left = steps[cur].querySelectorAll('.step-tile [class*="t-"]').length;
+    steps[cur].classList.add('on');
   }
-  vids.forEach(function (v, i) {
-    v.addEventListener('ended', function () {
-      v.load();                       // back to its poster
-      cur = (i + 1) % vids.length;
-      play();
+  steps.forEach(function (li, i) {
+    li.addEventListener('animationend', function () {
+      if (i !== cur || --left > 0) return;
+      start((i + 1) % steps.length);
     });
   });
-  new IntersectionObserver(function (entries) {
-    visible = entries[0].isIntersecting;
-    if (visible) play(); else vids[cur].pause();
-  }, { threshold: 0.25 }).observe(list);
-  if (still && still.addEventListener) still.addEventListener('change', function () { if (still.matches) vids[cur].pause(); else play(); });
+  function run() {
+    var go = visible && !(still && still.matches);
+    list.classList.toggle('hold', !go);
+    if (go && cur < 0) start(0);
+  }
+  new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(list);
+  if (still && still.addEventListener) still.addEventListener('change', run);
 })();
