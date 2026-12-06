@@ -4,7 +4,7 @@
    ds/ carries only the core Woven web tokens, so the block below maps those token names to the Bauhaus values, the way
    the app's theme swaps them: the names keep their Woven spelling (--brand-navy is the deep green band, --brass the
    light sage accent on it). Components are still the design system's n- classes.
-   Where it departs from the design system (the op-art wave stripes behind the title and in the footer,
+   Where it departs from the design system (the bold doorways behind the title and in the footer,
    Big Shoulders Stencil for the app name, the nav wordmark and the footer lockup), it does so under HQ's ADR 0005. */
 
 /* ---------- the Bauhaus variant ---------- */
@@ -74,7 +74,7 @@ a { color: inherit; }
 }
 @media (min-width: 960px) { .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; } .hero > .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; } }
 
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
 .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
 .nav-icon { width: 28px; height: 28px; flex: none; }
 .nav-brand span { font-family: var(--font-display); font-size: 22px; line-height: 24px; }
@@ -119,29 +119,30 @@ a { color: inherit; }
 .wl-done strong { display: block; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
 .wl-done p { margin: 4px 0 0; }
 
-/* the op-art wave stripes: light sage bands rippling across the green, after the "Bauhaus 1923" poster (the ui WaveField's shape) */
-.waves-wrap { position: relative; }
-.waves { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1400; fill: var(--brass); }
-.waves .stripe { animation: sweep 1100ms cubic-bezier(0.2, 0, 0, 1) both; }
-.waves .s0 { animation-delay: 0ms; } .waves .s1 { animation-delay: 45ms; } .waves .s2 { animation-delay: 90ms; } .waves .s3 { animation-delay: 135ms; }
-.waves .s4 { animation-delay: 180ms; } .waves .s5 { animation-delay: 225ms; } .waves .s6 { animation-delay: 270ms; } .waves .s7 { animation-delay: 315ms; }
-.waves .s8 { animation-delay: 360ms; } .waves .s9 { animation-delay: 405ms; } .waves .s10 { animation-delay: 450ms; } .waves .s11 { animation-delay: 495ms; }
-.waves .s12 { animation-delay: 540ms; } .waves .s13 { animation-delay: 585ms; } .waves .s14 { animation-delay: 630ms; } .waves .s15 { animation-delay: 675ms; }
+/* the JTBF doorway, in Bauhaus: the app icon's stepped doorway nested outwards in bold sage bands with even gaps,
+   and a solid half sun in the innermost, in place of the Deco thin lines and sunburst */
+.doors-wrap { position: relative; }
+.doors { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1600; fill: none; stroke: var(--brass); stroke-width: 38; stroke-linejoin: miter; }
+.doors .sun { fill: var(--brass); stroke: none; }
+.doors .door { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+.doors .d1 { animation-delay: 120ms; } .doors .d2 { animation-delay: 240ms; } .doors .d3 { animation-delay: 360ms; }
+.doors .sun { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) 900ms both; }
 @media (min-width: 960px) {
   .hero { position: relative; }
   .hero-grid { position: static; }
   .hero-copy { position: relative; z-index: 1; }
-  .waves-wrap { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; }
-  .waves { height: 100%; aspect-ratio: auto; }
+  .doors-wrap { position: absolute; top: 88px; right: 0; bottom: 0; width: 44%; }
+  .doors { height: 100%; aspect-ratio: auto; }
 }
 @media (max-width: 959px) {
-  .waves-wrap { position: absolute; z-index: -1; inset: 0; opacity: 0.12; pointer-events: none; }
-  .waves { height: 100%; aspect-ratio: auto; }
+  .doors-wrap { position: absolute; z-index: -1; top: 0; right: -30vw; bottom: 0; width: 90vw; opacity: 0.14; pointer-events: none; }
+  .doors { height: 100%; aspect-ratio: auto; }
 }
 .hero-copy > * { animation: lift 800ms cubic-bezier(0.2, 0, 0, 1) both; }
 .hero-copy > :nth-child(2) { animation-delay: 80ms; } .hero-copy > :nth-child(3) { animation-delay: 160ms; }
 .hero-copy > :nth-child(4) { animation-delay: 240ms; } .hero-copy > :nth-child(5) { animation-delay: 320ms; }
-@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -243,7 +244,7 @@ a { color: inherit; }
 .privacy-note { margin: 0; flex-basis: 100%; font-size: 13px; line-height: 19px; color: var(--on-dark-muted); }
 .privacy-note a { color: inherit; }
 .privacy-note button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.foot-waves { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(520px, 80vw); height: auto; pointer-events: none; fill: var(--brass); opacity: 0.16; }
+.foot-doors { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(420px, 70vw); height: auto; pointer-events: none; fill: none; stroke: var(--brass); stroke-width: 30; stroke-linejoin: miter; opacity: 0.2; }
 
 /* Chinese headings: break at punctuation rather than mid-phrase where the line allows it. */
 :lang(zh) :is(.promise, .section-head h2, .foot h2) { word-break: keep-all; overflow-wrap: anywhere; }
