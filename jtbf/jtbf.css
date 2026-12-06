@@ -76,8 +76,7 @@ a { color: inherit; }
 
 .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
 .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
-.nav-icon { width: 28px; height: 28px; flex: none; }
-.nav-brand span { font-family: var(--font-display); font-size: 22px; line-height: 24px; }
+.nav-icon { width: 36px; height: 36px; flex: none; }
 .lang { display: flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 500; }
 .lang a, .lang span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: var(--radius-md); text-decoration: none; color: var(--on-dark-muted); }
 .lang a:hover { color: var(--on-dark); }
@@ -176,7 +175,7 @@ a { color: inherit; }
 .section-head .n-deco-rule { margin-top: 4px; }
 
 /* how it works: four numbered steps on a brass thread */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 0; counter-reset: step; } /* every step as tall as the tallest */
 .step { position: relative; display: grid; align-content: start; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 16px; padding-bottom: 32px; }
 .step::before { content: ""; position: absolute; left: 35px; top: 72px; bottom: 0; width: 2px; background: var(--hairline); }
 .step:last-child::before { display: none; }
@@ -260,7 +259,10 @@ a { color: inherit; }
 .privacy-note { margin: 0; flex-basis: 100%; font-size: 13px; line-height: 19px; color: var(--on-dark-muted); }
 .privacy-note a { color: inherit; }
 .privacy-note button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.foot-doors { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(420px, 70vw); height: auto; pointer-events: none; fill: none; stroke: var(--brass); stroke-width: 30; stroke-linejoin: miter; opacity: 0.2; }
+/* The app icon's mark, faint behind the footer as the doorways were: the bars run off the bottom edge. */
+.foot-mark { position: absolute; z-index: -1; right: clamp(16px, 6vw, 96px); bottom: 0; width: min(320px, 50vw); height: auto; pointer-events: none; opacity: 0.22; }
+.foot-bars { fill: var(--brass); }
+.foot-dot { fill: var(--oxblood); }
 
 /* Chinese headings: break at punctuation rather than mid-phrase where the line allows it. */
 :lang(zh) :is(.promise, .section-head h2, .foot h2) { word-break: keep-all; overflow-wrap: anywhere; }
