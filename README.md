@@ -85,7 +85,7 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
 ## Keepsake page
 
 `keepsake/index.html` is the Weft bowl, the studio's stoneware keepsake, at `wovenstudio.london/keepsake/`.
-It is unlisted: no other page links to it, so share the address directly. It is one self-contained page
+It is unlisted: no other page links to it, and it is marked `noindex` so search engines leave it out; share the address directly. It is one self-contained page
 (inline CSS and SVG, and the 3D bowl in an inline script) built from the Weft bowl spec artifact
 (<https://claude.ai/artifact/MumvhdBqRmCpiWzQWqhpQb>), with the fonts taken from `ds/fonts/` and three.js r128
 (MIT) vendored as `keepsake/three.min.js`, so it makes no third-party requests. It has no GoatCounter.
