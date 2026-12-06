@@ -122,7 +122,7 @@ a { color: inherit; }
 /* the Bauhaus tiles: a 3 by 3 grid of square tiles, each one simple shape that moves on its own (half discs flip,
    quarter circles turn, stripes slide, dots pop), one after another so a wave crosses the grid every 8 seconds.
    Two tiles keep JTBF's own marks: the stepped doorway with its rising sun, and JT over BF.
-   The same tiles stand in for the four How it works clips. The design system's ui TileGrid draws the same set in the app. */
+   The same tiles mark the four How it works steps. The design system's ui TileGrid draws the same set in the app. */
 .tiles-wrap { justify-self: center; width: 100%; max-width: 560px; }
 .tiles, .step-tile { display: block; width: 100%; height: auto; }
 .f-sage { fill: var(--brass); } .f-acc { fill: var(--accent); } .f-pale { fill: var(--card-tint-brass); } .f-cream { fill: var(--canvas); }
@@ -177,11 +177,11 @@ a { color: inherit; }
 
 /* how it works: four numbered steps on a brass thread */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
-.step { position: relative; display: grid; align-content: start; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; padding-bottom: 32px; }
-.step::before { content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: var(--hairline); }
+.step { position: relative; display: grid; align-content: start; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 16px; padding-bottom: 32px; }
+.step::before { content: ""; position: absolute; left: 35px; top: 72px; bottom: 0; width: 2px; background: var(--hairline); }
 .step:last-child::before { display: none; }
-.step-ico { grid-row: span 2; width: 48px; height: 48px; display: grid; place-items: center; background: var(--brand-navy); color: var(--brass); }
-.step-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the step's animated tile is its marker on the thread, big enough for the motion to read */
+.step-ico { grid-row: span 2; width: 72px; height: 72px; display: block; }
 .step h3 { margin: 0; padding-top: 2px; font-size: 20px; line-height: 28px; font-weight: 600; }
 .step h3 span { display: block; font-size: 11px; line-height: 15px; letter-spacing: 1px; font-weight: 600; text-transform: uppercase; color: var(--steel); }
 .step p { margin: 0; color: var(--slate); text-wrap: pretty; }
@@ -189,7 +189,7 @@ a { color: inherit; }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   .step { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0; }
   .step-ico { grid-row: auto; }
-  .step::before { left: 64px; right: -24px; top: 23px; bottom: auto; width: auto; height: 2px; }
+  .step::before { left: 88px; right: -24px; top: 35px; bottom: auto; width: auto; height: 2px; }
 }
 .facts { margin-top: 56px; display: grid; gap: 16px; }
 @media (min-width: 760px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -266,10 +266,3 @@ a { color: inherit; }
 :lang(zh) :is(.promise, .section-head h2, .foot h2) { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(zh) .foot h2 { font-size: clamp(28px, 5vw, 56px); }
 
-/* one animated tile per step */
-.shot { grid-column: 2; margin: 16px 0 0; max-width: 240px; }
-.shot .step-tile { aspect-ratio: 1; }
-@media (min-width: 900px) {
-  .step { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
-  .shot { grid-column: auto; margin: 8px 0 0; max-width: none; align-self: end; }
-}
