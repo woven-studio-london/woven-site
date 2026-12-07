@@ -5,8 +5,8 @@ body { background: var(--canvas); color: var(--ink); }
 .legal .n-deco-rule { margin-top: 16px; }
 .legal-updated { margin: 16px 0 32px; font-size: 14px; line-height: 21px; color: var(--slate); }
 .legal h2 { margin: 48px 0 12px; font-size: 22px; line-height: 29px; font-weight: 600; }
-.legal p, .legal ul { margin: 0 0 16px; }
-.legal ul { padding-left: 1.25em; }
+.legal p, .legal ul, .legal ol { margin: 0 0 16px; }
+.legal ul, .legal ol { padding-left: 1.25em; }
 .legal li { margin-bottom: 8px; }
 .legal strong { font-weight: 600; }
 .legal a { color: var(--link-blue); text-underline-offset: 3px; overflow-wrap: anywhere; }
