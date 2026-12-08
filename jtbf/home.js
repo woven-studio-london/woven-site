@@ -110,8 +110,16 @@
 
   // Sections below the stage lift in as they arrive, and the footer's logo assembles.
   var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }); }, { threshold: 0.15 });
-  [].forEach.call(document.querySelectorAll('main .section-head, .facts .n-card, .firms, .n-price-card, .plans-foot, .n-faq details, .privacy dl > div'), function (n) {
+  [].forEach.call(document.querySelectorAll('main .section-head, .facts .n-card, .firms, .n-price-card, .plans-foot, .n-faq details'), function (n) {
     var sib = [].indexOf.call(n.parentNode.children, n); n.style.setProperty('--i', Math.min(sib, 5)); n.classList.add('rv'); io.observe(n);
   });
   var foot = document.querySelector('.foot'); if (foot) io.observe(foot);
+})();
+
+// A link to #privacy opens that answer in Questions, where the waitlist's privacy notice lives.
+(function () {
+  function open() { var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.classList.add('is-in'); } }
+  window.addEventListener('hashchange', open);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) setTimeout(open, 0); });
+  open();
 })();
