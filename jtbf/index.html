@@ -6,9 +6,6 @@
 <title>JTBF: finance and fintech jobs, found for you</title>
 <meta name="description" content="JTBF watches the careers pages of 250+ banks, funds and fintech firms and brings you the new roles that fit, every day. iPhone and Android, January 2027. Join the waitlist.">
 <link rel="canonical" href="https://wovenstudio.london/jtbf/">
-<link rel="alternate" hreflang="en-GB" href="https://wovenstudio.london/jtbf/">
-<link rel="alternate" hreflang="zh-Hant" href="https://wovenstudio.london/jtbf/zh-hant/">
-<link rel="alternate" hreflang="x-default" href="https://wovenstudio.london/jtbf/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woven Studio">
 <meta property="og:title" content="JTBF: Jobs To Be Found">
@@ -19,7 +16,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The JTBF app icon, two sage bars rising with a red dot above, in a stepped sage doorway, beside the words Jobs To Be Found.">
 <meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,28 +26,57 @@
 <link rel="stylesheet" href="../ds/tokens.css">
 <link rel="stylesheet" href="../ds/bundle.css">
 <link rel="stylesheet" href="jtbf.css?v=bh6">
+<link rel="stylesheet" href="home.css?v=oc1">
+<script src="flags.js?v=oc1"></script>
+<!-- Motion mode: the pinned scroll stage. Left off for visitors who ask for reduced motion, and without JavaScript. -->
+<script>if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("motion");</script>
 </head>
 <body>
 <a class="skip" href="#email">Skip to the waitlist</a>
 
-<header class="band-navy hero n-on-navy">
-  <div class="wrap">
-    <nav class="nav" aria-label="JTBF">
-      <a class="nav-brand" href="./" aria-label="JTBF, top of page"><img class="nav-icon" src="icon.svg" alt="" width="28" height="28"></a>
-      <div class="lang" role="group" aria-label="Language"><span aria-current="page" lang="en-GB">EN</span><span class="sep" aria-hidden="true">/</span><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁中</a></div>
-    </nav>
-
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="title-row">
-          <h1 class="app-name n-display" lang="en"><small>Jobs To Be Found</small>JTBF</h1>
-        </div>
+<!-- The scroll stage (home.css, home.js): the orbit hero, the red statement and the climb through the four steps.
+     Plain bands without JavaScript or with reduced motion; one pinned, scroll-driven screen otherwise. -->
+<header class="o-stage">
+  <div class="o-sticky">
+    <div class="o-hero">
+      <!-- A few of the 250+ firms, on a spiral around the waitlist. Logos from Logo.dev, self-hosted in logos/. -->
+      <div class="o-spiral">
+        <div class="o-chip" title="J.P. Morgan"><div><img src="logos/jpmorgan.png" alt="J.P. Morgan" width="128" height="128"></div></div>
+        <div class="o-chip" title="Goldman Sachs"><div><img src="logos/goldmansachs.png" alt="Goldman Sachs" width="128" height="128"></div></div>
+        <div class="o-chip" title="Monzo"><div><img src="logos/monzo.png" alt="Monzo" width="128" height="128"></div></div>
+        <div class="o-chip" title="Barclays"><div><img src="logos/barclays.png" alt="Barclays" width="128" height="128"></div></div>
+        <div class="o-chip" title="Stripe"><div><img src="logos/stripe.png" alt="Stripe" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-dot" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="HSBC"><div><img src="logos/hsbc.png" alt="HSBC" width="128" height="128"></div></div>
+        <div class="o-chip" title="Revolut"><div><img src="logos/revolut.png" alt="Revolut" width="128" height="128"></div></div>
+        <div class="o-chip" title="BlackRock"><div><img src="logos/blackrock.png" alt="BlackRock" width="128" height="128"></div></div>
+        <div class="o-chip" title="Wise"><div><img src="logos/wise.png" alt="Wise" width="128" height="128"></div></div>
+        <div class="o-chip" title="Morgan Stanley"><div><img src="logos/morganstanley.png" alt="Morgan Stanley" width="128" height="128"></div></div>
+        <div class="o-chip" title="Citadel"><div><img src="logos/citadel.png" alt="Citadel" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-sage" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Visa"><div><img src="logos/visa.png" alt="Visa" width="128" height="128"></div></div>
+        <div class="o-chip" title="Jane Street"><div><img src="logos/janestreet.png" alt="Jane Street" width="128" height="128"></div></div>
+        <div class="o-chip" title="Aviva"><div><img src="logos/aviva.png" alt="Aviva" width="128" height="128"></div></div>
+        <div class="o-chip" title="Klarna"><div><img src="logos/klarna.png" alt="Klarna" width="128" height="128"></div></div>
+        <div class="o-chip" title="UBS"><div><img src="logos/ubs.png" alt="UBS" width="128" height="128"></div></div>
+        <div class="o-chip" title="LSEG"><div><img src="logos/lseg.png" alt="LSEG" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-half" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Starling"><div><img src="logos/starling.png" alt="Starling" width="128" height="128"></div></div>
+        <div class="o-chip" title="Blackstone"><div><img src="logos/blackstone.png" alt="Blackstone" width="128" height="128"></div></div>
+        <div class="o-chip" title="Mastercard"><div><img src="logos/mastercard.png" alt="Mastercard" width="128" height="128"></div></div>
+        <div class="o-chip" title="Schroders"><div><img src="logos/schroders.png" alt="Schroders" width="128" height="128"></div></div>
+        <div class="o-chip" title="Two Sigma"><div><img src="logos/twosigma.png" alt="Two Sigma" width="128" height="128"></div></div>
+        <div class="o-chip" title="NatWest"><div><img src="logos/natwest.png" alt="NatWest" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-arch" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Bloomberg"><div><img src="logos/bloomberg.png" alt="Bloomberg" width="128" height="128"></div></div>
+      </div>
+      <div class="o-copy">
+        <div class="o-mk" aria-hidden="true"><svg viewBox="192 192 640 832"><path d="M192 1024V1006A150 150 0 0 1 492 1006V1024Z M532 1024V682A150 150 0 0 1 832 682V1024Z"/><circle cx="682" cy="342" r="150"/></svg></div>
+        <p class="eyebrow" lang="en">JTBF</p>
+        <h1 class="o-title n-display" lang="en">Jobs to<br>be found</h1>
         <p class="promise">Find your dream job faster, easier.</p>
         <p class="lede">JTBF keeps an eye on the banks, funds and fintechs you&rsquo;d love to work for, and lines up the new roles that fit you, every day.</p>
-        <!-- Waitlist: the Kit form "JTBF waitlist" (ID 10246510; kit.com), whose confirmation email is in English. The Chinese page uses its own form. The ID is in the action below; get it from Kit
-             (Kit > Grow > Landing pages & forms > the form > Embed > HTML: the number in the form's action).
-             The hidden fields[language] input fills the Kit custom field "language" (create it in Kit first).
-             Works without JavaScript; waitlist.js submits it in place and shows the thank-you. -->
+        <!-- Waitlist: this page's own Kit form (kit.com); the ID is in the action. Works without JavaScript; waitlist.js submits it in place. -->
         <form class="waitlist" id="waitlist" action="https://app.kit.com/forms/10246510/subscriptions" method="post"
           data-msg-button="Join the waitlist" data-msg-sending="Joining…"
           data-msg-invalid="That email doesn&rsquo;t look quite right. Mind checking it?" data-msg-error-title="That didn&rsquo;t go through." data-msg-error=" Something went wrong on our side. Please try again in a minute."
@@ -61,7 +86,7 @@
             <label for="email">Your email</label>
             <div class="wl-row">
               <input class="n-input" id="email" type="email" name="email_address" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="wl-privacy">
-              <button class="n-btn n-btn-brass" type="submit">Join the waitlist</button>
+              <button class="n-btn n-btn-primary" type="submit">Join the waitlist</button>
             </div>
             <p class="wl-perk">Join now for an early-bird discount on Pro.</p>
             <p class="wl-privacy" id="wl-privacy">By joining, you agree we can email you about JTBF&rsquo;s launch and your early-bird offer, sent through Kit. Nothing else, and you can unsubscribe any time. <a href="#privacy">How we look after your email</a></p>
@@ -69,40 +94,32 @@
           <div class="wl-status" role="status" aria-live="polite"></div>
         </form>
       </div>
-
-      <div class="tiles-wrap">
-        <svg class="tiles" viewBox="0 0 420 420" role="img" aria-label="A grid of Bauhaus tiles in sage, cream, green and red: half discs that flip, quarter circles that turn, sliding stripes, popping dots, a doorway with a rising sun, and JT over BF">
-<defs><clipPath id="t-clip"><rect width="140" height="140"/></clipPath></defs>
-<g transform="translate(0 0)" clip-path="url(#t-clip)"><g class="t-flip" style="animation-delay:0.00s"><rect width="140" height="140" fill="none"/><path class="f-sage" d="M0 0H70A70 70 0 0 1 70 140H0Z"/></g></g>
-<g transform="translate(140 0)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-raised"/><g class="t-slide s-deep"><path d="M-140 140L0 0"/><path d="M-112 140L28 0"/><path d="M-84 140L56 0"/><path d="M-56 140L84 0"/><path d="M-28 140L112 0"/><path d="M0 140L140 0"/><path d="M28 140L168 0"/><path d="M56 140L196 0"/><path d="M84 140L224 0"/><path d="M112 140L252 0"/><path d="M140 140L280 0"/><path d="M168 140L308 0"/><path d="M196 140L336 0"/><path d="M224 140L364 0"/><path d="M252 140L392 0"/><path d="M280 140L420 0"/></g><circle class="f-red" cx="70" cy="70" r="40"/></g>
-<g transform="translate(280 0)" clip-path="url(#t-clip)"><g class="t-spin" style="animation-delay:0.70s"><rect width="140" height="140" fill="none"/><path class="f-cream" d="M0 140V0A140 140 0 0 1 140 140Z"/></g></g>
-<g transform="translate(0 140)" clip-path="url(#t-clip)"><g class="t-spin" style="animation-delay:1.05s"><rect width="140" height="140" fill="none"/><path class="f-acc" d="M0 140V0A140 140 0 0 1 140 140Z"/><path class="f-warm" d="M0 140V60A80 80 0 0 1 80 140Z"/></g></g>
-<g transform="translate(140 140)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-deep"/><clipPath id="t-sun"><rect x="45" y="0" width="50" height="112"/></clipPath><path class="s-sage" d="M24 140V58H36V46H48V34H60V22H80V34H92V46H104V58H116V140"/><g clip-path="url(#t-sun)"><path class="t-rise f-sage" d="M48 112A22 22 0 0 1 92 112Z"/></g></g>
-<g transform="translate(280 140)" clip-path="url(#t-clip)"><rect width="140" height="140" fill="none"/><circle class="t-pop f-red" style="animation-delay:0s" cx="38" cy="38" r="12"/><circle class="t-pop f-sage" style="animation-delay:0.25s" cx="104" cy="38" r="24"/><circle class="t-pop f-sage" style="animation-delay:0.5s" cx="38" cy="104" r="30"/><circle class="t-pop f-sage" style="animation-delay:0.75s" cx="104" cy="104" r="26"/></g>
-<g transform="translate(0 280)" clip-path="url(#t-clip)"><g class="t-turn" style="animation-delay:2.10s"><rect width="140" height="140" fill="none"/><path class="f-red" d="M0 35H140A70 70 0 0 1 0 35Z"/></g></g>
-<g transform="translate(140 280)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-acc"/><text class="f-cream t-letters" x="70" y="64">JT</text><text class="f-cream t-letters" x="70" y="118">BF</text></g>
-<g transform="translate(280 280)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-deep"/><circle class="t-pop f-sage" style="animation-delay:2.80s" cx="70" cy="70" r="56"/></g>
-        </svg>
-      </div>
+      <div class="o-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
     </div>
+    <section class="o-green n-on-navy" id="how" aria-labelledby="how-title">
+      <div class="o-chart" aria-hidden="true" data-labels="Find|Tailor|Apply|Prepare"><div class="o-ground"></div></div>
+      <div class="o-panels">
+        <div class="o-panel"><p class="eyebrow">How it works</p><h2 class="n-display" id="how-title">JTBF does the legwork. You make every call.</h2><p>It finds the roles, tailors your CV and cover letter, and helps you prepare. You choose and you apply. JTBF never applies for a job for you.</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">01</div><h3 class="n-display">Find the roles that fit</h3><p>Tell it what you&rsquo;re after. Every day JTBF checks 250+ banks, funds and fintechs and picks out the new roles that fit. Then you swipe: right to shortlist, left to pass. Only you decide what&rsquo;s worth a go.</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">02</div><h3 class="n-display">Tailor your CV and cover letter</h3><p>AI reorders and rewords your own CV for the role and drafts a cover letter to match. Nothing is invented, and you see every change.</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">03</div><h3 class="n-display">Apply yourself</h3><p>You apply on the employer&rsquo;s own site, the way they ask. JTBF never applies for you.</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">04</div><h3 class="n-display">Get ready for the interview</h3><p>Interview coming up? JTBF helps you get ready, and keeps every application and its stage in one place.</p></div>
+        <div class="o-panel"><p class="eyebrow" lang="en">Jobs To Be Found</p><h3 class="n-display">Your next role is out there. Let&rsquo;s go and find it.</h3><p>Join now for an early-bird discount on Pro.</p><a class="n-btn n-btn-brass" href="#email">Join the waitlist</a></div>
+      </div>
+    </section>
+    <div class="o-red"><p class="o-say"><span>Every</span> <span>morning,</span> <span>JTBF</span> <span>reads</span> <span>the</span> <span>careers</span> <span>pages</span> <span>of</span> <span>250+</span> <span>banks,</span> <span>funds</span> <span>and</span> <span>fintechs</span> <i class="a" aria-hidden="true"></i> <span>picks</span> <span>out</span> <span>the</span> <span>roles</span> <span>that</span> <span>fit</span> <span>you</span> <i class="b" aria-hidden="true"></i> <span>and</span> <span>lines</span> <span>them</span> <span>up,</span> <span>ready</span> <span>for</span> <span>your</span> <span>call.</span> <i class="c" aria-hidden="true"></i></p></div>
+    <nav class="o-nav" aria-label="JTBF">
+      <a class="o-brand" href="./" aria-label="JTBF, top of page"><img src="icon.svg" alt="" width="32" height="32"><span lang="en">JTBF</span></a>
+      <div class="lang" role="group" aria-label="Language" data-flag="zhHant" hidden><span aria-current="page" lang="en-GB">EN</span><span class="sep" aria-hidden="true">/</span><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁中</a></div>
+      <a class="n-btn n-btn-primary" href="#email">Join the waitlist</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="section" id="how" aria-labelledby="how-title">
+  <section class="section" aria-label="JTBF">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title">JTBF does the legwork. You make every call.</h2>
-        <p>It finds the roles, tailors your CV and cover letter, and helps you prepare. You choose and you apply. JTBF never applies for a job for you.</p>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step1"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step1)"><rect width="140" height="140" class="f-raised"/><g class="t-scan"><circle class="s-cream" cx="62" cy="62" r="32" stroke-width="14"/><path class="s-cream" d="M85 85L118 118" stroke-width="16"/></g></g></svg></span><h3><span>Step 1</span>Find the roles that fit</h3><p>Tell it what you&rsquo;re after. Every day JTBF checks 250+ banks, funds and fintechs and picks out the new roles that fit. Then you swipe: right to shortlist, left to pass. Only you decide what&rsquo;s worth a go.</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step2"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step2)"><rect width="140" height="140" class="f-warm"/><rect class="f-ink" x="26" y="26" width="60" height="12"/><rect class="t-grow f-acc" style="animation-delay:0s" x="26" y="54" width="88" height="10"/><rect class="t-grow f-acc" style="animation-delay:0.3s" x="26" y="76" width="88" height="10"/><rect class="t-grow f-acc" style="animation-delay:0.6s" x="26" y="98" width="60" height="10"/></g></svg></span><h3><span>Step 2</span>Tailor your CV and cover letter</h3><p>AI reorders and rewords your own CV for the role and drafts a cover letter to match. Nothing is invented, and you see every change.</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step3"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step3)"><rect width="140" height="140" class="f-deep"/><path class="t-fly f-sage" d="M20 90L120 40L70 120Z"/></g></svg></span><h3><span>Step 3</span>Apply yourself</h3><p>You apply on the employer&rsquo;s own site, the way they ask. JTBF never applies for you.</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step4"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step4)"><rect width="140" height="140" class="f-raised"/><path class="t-pop f-cream" d="M14 60H70A30 30 0 0 1 70 120H14Z"/><path class="t-pop f-sage" style="animation-delay:.4s" d="M126 20H70A30 30 0 0 0 70 80H126Z"/><circle class="t-pop f-red" style="animation-delay:.8s" cx="112" cy="112" r="14"/></g></svg></span><h3><span>Step 4</span>Get ready for the interview</h3><p>Interview coming up? JTBF helps you get ready, and keeps every application and its stage in one place.</p></li>
-      </ol>
-      <div class="facts">
+      <div class="facts" style="margin-top:0">
         <div class="n-card"><h3>Know the pay, even when it&rsquo;s hidden</h3><p>Many job ads don&rsquo;t show a salary. When they don&rsquo;t, JTBF estimates the range from market data and labels it clearly as an estimate.</p></div>
         <div class="n-card"><h3>Roles that fit, found for you</h3><p>JTBF searches for the roles that suit you, so you don&rsquo;t have to. Got a dream employer? Follow them too, and every new role they post comes straight to you.</p></div>
         <div class="n-card"><h3>Be first in line</h3><p>Early applicants often get the best shot. JTBF reads the careers pages of 250+ firms and tells you about new roles that fit, right away.</p></div>
@@ -133,6 +150,10 @@
           <li class="n-tag n-tag-mist">£140K–£160K</li>
         </ul>
       </div>
+    </div>
+    <div class="o-firms" role="group" aria-label="Some of the firms JTBF watches">
+      <ul class="o-row"><li><img src="logos/adyen.png" alt="Adyen" width="128" height="128" loading="lazy"></li><li><img src="logos/kkr.png" alt="KKR" width="128" height="128" loading="lazy"></li><li><img src="logos/citigroup.png" alt="Citi" width="128" height="128" loading="lazy"></li><li><img src="logos/coinbase.png" alt="Coinbase" width="128" height="128" loading="lazy"></li><li><img src="logos/deloitte.png" alt="Deloitte" width="128" height="128" loading="lazy"></li><li><img src="logos/mangroup.png" alt="Man Group" width="128" height="128" loading="lazy"></li><li><img src="logos/paypal.png" alt="PayPal" width="128" height="128" loading="lazy"></li><li><img src="logos/lloydsbank.png" alt="Lloyds Banking Group" width="128" height="128" loading="lazy"></li><li><img src="logos/vanguard.png" alt="Vanguard" width="128" height="128" loading="lazy"></li><li><img src="logos/checkout.png" alt="Checkout.com" width="128" height="128" loading="lazy"></li><li><img src="logos/deutschebank.png" alt="Deutsche Bank" width="128" height="128" loading="lazy"></li><li><img src="logos/pwc.png" alt="PwC" width="128" height="128" loading="lazy"></li><li><img src="logos/optiver.png" alt="Optiver" width="128" height="128" loading="lazy"></li><li><img src="logos/amex.png" alt="American Express" width="128" height="128" loading="lazy"></li><li><img src="logos/santander.png" alt="Santander" width="128" height="128" loading="lazy"></li><li><img src="logos/fidelity.png" alt="Fidelity International" width="128" height="128" loading="lazy"></li><li><img src="logos/gocardless.png" alt="GoCardless" width="128" height="128" loading="lazy"></li><li><img src="logos/apollo.png" alt="Apollo" width="128" height="128" loading="lazy"></li><li><img src="logos/axa.png" alt="AXA" width="128" height="128" loading="lazy"></li><li><img src="logos/kraken.png" alt="Kraken" width="128" height="128" loading="lazy"></li><li><img src="logos/ey.png" alt="EY" width="128" height="128" loading="lazy"></li><li><img src="logos/point72.png" alt="Point72" width="128" height="128" loading="lazy"></li><li><img src="logos/msci.png" alt="MSCI" width="128" height="128" loading="lazy"></li><li><img src="logos/bnpparibas.png" alt="BNP Paribas" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/adyen.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/kkr.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/citigroup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/coinbase.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/deloitte.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/mangroup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/paypal.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/lloydsbank.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/vanguard.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/checkout.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/deutschebank.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/pwc.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/optiver.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/amex.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/santander.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/fidelity.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/gocardless.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/apollo.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/axa.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/kraken.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/ey.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/point72.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/msci.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/bnpparibas.png" alt="" width="128" height="128" loading="lazy"></li></ul>
+      <ul class="o-row"><li><img src="logos/sumup.png" alt="SumUp" width="128" height="128" loading="lazy"></li><li><img src="logos/abrdn.png" alt="abrdn" width="128" height="128" loading="lazy"></li><li><img src="logos/cvc.png" alt="CVC" width="128" height="128" loading="lazy"></li><li><img src="logos/allianz.png" alt="Allianz" width="128" height="128" loading="lazy"></li><li><img src="logos/kpmg.png" alt="KPMG" width="128" height="128" loading="lazy"></li><li><img src="logos/gresearch.png" alt="G-Research" width="128" height="128" loading="lazy"></li><li><img src="logos/nomura.png" alt="Nomura" width="128" height="128" loading="lazy"></li><li><img src="logos/pleo.png" alt="Pleo" width="128" height="128" loading="lazy"></li><li><img src="logos/spglobal.png" alt="S&amp;P Global" width="128" height="128" loading="lazy"></li><li><img src="logos/mandg.png" alt="M&amp;G" width="128" height="128" loading="lazy"></li><li><img src="logos/carlyle.png" alt="Carlyle" width="128" height="128" loading="lazy"></li><li><img src="logos/zurich.png" alt="Zurich" width="128" height="128" loading="lazy"></li><li><img src="logos/mckinsey.png" alt="McKinsey" width="128" height="128" loading="lazy"></li><li><img src="logos/lazard.png" alt="Lazard" width="128" height="128" loading="lazy"></li><li><img src="logos/moodys.png" alt="Moody&rsquo;s" width="128" height="128" loading="lazy"></li><li><img src="logos/lloyds.png" alt="Lloyd&rsquo;s" width="128" height="128" loading="lazy"></li><li><img src="logos/rothschild.png" alt="Rothschild &amp; Co" width="128" height="128" loading="lazy"></li><li><img src="logos/macquarie.png" alt="Macquarie" width="128" height="128" loading="lazy"></li><li><img src="logos/freetrade.png" alt="Freetrade" width="128" height="128" loading="lazy"></li><li><img src="logos/trading212.png" alt="Trading 212" width="128" height="128" loading="lazy"></li><li><img src="logos/tide.png" alt="Tide" width="128" height="128" loading="lazy"></li><li><img src="logos/zopa.png" alt="Zopa" width="128" height="128" loading="lazy"></li><li><img src="logos/truelayer.png" alt="TrueLayer" width="128" height="128" loading="lazy"></li><li><img src="logos/plaid.png" alt="Plaid" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/sumup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/abrdn.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/cvc.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/allianz.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/kpmg.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/gresearch.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/nomura.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/pleo.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/spglobal.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/mandg.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/carlyle.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/zurich.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/mckinsey.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/lazard.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/moodys.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/lloyds.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/rothschild.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/macquarie.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/freetrade.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/trading212.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/tide.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/zopa.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/truelayer.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="logos/plaid.png" alt="" width="128" height="128" loading="lazy"></li></ul>
     </div>
   </section>
 
@@ -222,12 +243,13 @@
       </div>
       <div class="signoff-meta"><a href="../">Visit Woven Studio</a><span>&copy; 2026 Woven Studio &middot; London</span></div>
       <p class="privacy-note">We count visits with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>: no cookies, nothing personal, just how many people stopped by. <button type="button" id="gc-toggle" data-off="Don&rsquo;t count my visits" data-on="Count my visits again">Don&rsquo;t count my visits</button></p>
-      <p class="privacy-note">Company logos in the JTBF app are provided by <a href="https://logo.dev" target="_blank" rel="noopener">Logo.dev</a>.</p>
+      <p class="privacy-note">Company logos are provided by <a href="https://logo.dev" target="_blank" rel="noopener">Logo.dev</a>.</p>
     </div>
   </div>
 </footer>
 
 <script src="waitlist.js?v=bh4"></script>
+<script src="home.js?v=oc1"></script>
 <script>window.goatcounter = { path: function () { return location.pathname || "/"; } };</script>
 <script data-goatcounter="https://wovenstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
