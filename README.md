@@ -1,7 +1,7 @@
 # woven-site
 
 The Woven Studio landing page, in English (`index.html`) and Traditional Chinese (`zh-hant/index.html`),
-its photos and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
+the founder's photo and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
 third-party requests: the fonts are self-hosted.
 
 ## Design system
@@ -118,20 +118,7 @@ It is unlisted: no other page links to it, and it is marked `noindex` so search 
 
 ## Still to fill
 
-- The showreel video.
-- The three "In the studio" product cards.
 - JTBF's icon is copied from `woven-jtbf` branch `jtbf/app-icon`; update it here if it changes.
-
-## Photo credits
-
-All four photos are from Unsplash, free to use under the [Unsplash License](https://unsplash.com/license) (no attribution required).
-
-| File | Photographer | Source |
-|---|---|---|
-| `photos/jtbf-commute.jpg` | @_rxshxxd | <https://unsplash.com/photos/oqY09oVTa3k> |
-| `photos/cafe.jpg` | @airamdphoto | <https://unsplash.com/photos/T90gWliuCQQ> |
-| `photos/table.jpg` | Brooke Cagle | <https://unsplash.com/photos/QDrn4DEx1kA> |
-| `photos/home.jpg` | Darya Ezerskaya | <https://unsplash.com/photos/hgz7pZkQoQc> |
 
 ## Short links
 
