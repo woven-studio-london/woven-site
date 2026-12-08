@@ -69,6 +69,21 @@ Colours and type follow the Woven Studio design system (`@woven-studio-london/to
 Edit both pages together: the copy differs, the markup should not.
 When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in both pages so browsers fetch the new file.
 
+- **The scroll stage** (`jtbf/home.css`, `jtbf/home.js`, on top of `jtbf.css`): the top of the page is one pinned screen driven by scroll.
+  A few firms' logos orbit the waitlist on a spiral; the logo's red dot grows into a red field where a statement lights up word by word;
+  the dot then lands on the logo's two bars, which become a four-bar chart, and hops from step to step (Find, Tailor, Apply, Prepare).
+  Without JavaScript, or with reduced motion, the same markup shows as three plain bands (hero, statement, steps): the head sets
+  `html.motion` only when motion is welcome, and every moving rule hangs off that class. Below the stage the sections lift in as they
+  arrive and a marquee of more firms runs under "Who it's for". Bump `?v=` on `home.css` and `home.js` in both pages when they change.
+- **Company logos:** `jtbf/logos/*.png` (128 px) are copies from [Logo.dev](https://logo.dev), named by JTBF company slug, so the page
+  still makes no third-party requests. The first 24 in the page's markup are the hero spiral; the rest are the marquee. To add one:
+  `https://img.logo.dev/<domain>?token=<the publishable key in jtbf-personal-api/frontend/js/config.js>&size=128&format=png`.
+  The footer credits Logo.dev; keep that line.
+- **Chinese page flag:** the Traditional Chinese page is behind the `zhHant` flag in `jtbf/flags.js` (Morris, 2026-12-08). While it is off,
+  the EN / 繁中 switch is hidden, `zh-hant/` is `noindex` and sends visitors to the English page, and neither page carries `hreflang` links.
+  Preview it in one browser with `/jtbf/zh-hant/?flag=zh-hant` (`?flag=-zh-hant` turns it back off). To launch it: set `zhHant: true`,
+  remove the `noindex` meta and the redirect script from `zh-hant/index.html`, and restore the three `hreflang` links and
+  `og:locale:alternate` in both heads.
 - **Waitlist:** a Kit (kit.com) form. Each page posts to its own Kit form, so the confirmation email
   arrives in the page's language: English to "JTBF waitlist" (ID `10246510`), Chinese to "JTBF waitlist (繁中)"
   (ID `10247013`). Both use double opt-in, and the ID sits in each form's `action`. Change the emails in both forms. A hidden `fields[language]` input (`en` or `zh-hant`) fills the Kit custom
@@ -76,7 +91,7 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   shows the thank-you (double opt-in: "check your inbox") and counts a GoatCounter event `jtbf-waitlist-signup`.
 - **Icon:** `jtbf/icon.svg` is `assets/icon.svg` from `woven-jtbf` (main); `apple-touch-icon.png` is its PNG at 180 px.
   `og.png` (1200 x 630) is rendered from the hero's motif and the icon.
-- **How it works clips:** `jtbf/how/step-1..4.mp4` (600 px square, muted, on the page's cream) with a poster `.jpg` each, cut from the
+- **How it works clips (no longer on the page):** `jtbf/how/step-1..4.mp4` (600 px square, muted, on the page's cream) with a poster `.jpg` each, cut from the
   14 December Threads video (HQ `marketing/assets/jtbf-four-steps/four-steps.html`) by `jtbf/how/render-clips.cjs`,
   without its header and caption band. No app screens (Morris, 2026-11-30), so they stay true as the app changes.
   `waitlist.js` plays them one at a time, step 1 to 4 and round again, while the steps are on screen; the others show their poster. With reduced motion only the posters show. Both pages use the same clips.

@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JTBF：金融和金融科技職缺，幫你找好</title>
 <meta name="description" content="JTBF 替你盯著 250 多家銀行、基金和金融科技公司的招聘頁，每天把適合你的新職位送到眼前。2027 年 1 月登陸 iPhone 和 Android，現在就搶先登記。">
+<!-- Behind the zhHant feature flag (../flags.js): while it is off this page is not indexed and sends visitors to the English page. -->
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://wovenstudio.london/jtbf/zh-hant/">
-<link rel="alternate" hreflang="en-GB" href="https://wovenstudio.london/jtbf/">
-<link rel="alternate" hreflang="zh-Hant" href="https://wovenstudio.london/jtbf/zh-hant/">
-<link rel="alternate" hreflang="x-default" href="https://wovenstudio.london/jtbf/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woven Studio">
 <meta property="og:title" content="JTBF：Jobs To Be Found">
@@ -19,7 +18,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JTBF 的 App 圖示：階梯形鼠尾草綠門框裡，兩根逐步升高的鼠尾草綠長條，上方一顆紅點，旁邊寫著 Jobs To Be Found。">
 <meta property="og:locale" content="zh_HK">
-<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -30,28 +28,58 @@
 <link rel="stylesheet" href="../../ds/tokens.css">
 <link rel="stylesheet" href="../../ds/bundle.css">
 <link rel="stylesheet" href="../jtbf.css?v=bh6">
+<link rel="stylesheet" href="../home.css?v=oc1">
+<script src="../flags.js?v=oc1"></script>
+<!-- Motion mode: the pinned scroll stage. Left off for visitors who ask for reduced motion, and without JavaScript. -->
+<script>if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("motion");</script>
+<script>if (!window.JTBF_FLAGS || !JTBF_FLAGS.zhHant) location.replace("../");</script>
 </head>
 <body>
 <a class="skip" href="#email">跳到登記表</a>
 
-<header class="band-navy hero n-on-navy">
-  <div class="wrap">
-    <nav class="nav" aria-label="JTBF">
-      <a class="nav-brand" href="./" aria-label="JTBF，回到頁首"><img class="nav-icon" src="../icon.svg" alt="" width="28" height="28"></a>
-      <div class="lang" role="group" aria-label="語言"><a href="../" hreflang="en-GB" lang="en-GB" aria-label="English">EN</a><span class="sep" aria-hidden="true">/</span><span aria-current="page" lang="zh-Hant">繁中</span></div>
-    </nav>
-
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="title-row">
-          <h1 class="app-name n-display" lang="en"><small>Jobs To Be Found</small>JTBF</h1>
-        </div>
+<!-- The scroll stage (home.css, home.js): the orbit hero, the red statement and the climb through the four steps.
+     Plain bands without JavaScript or with reduced motion; one pinned, scroll-driven screen otherwise. -->
+<header class="o-stage">
+  <div class="o-sticky">
+    <div class="o-hero">
+      <!-- A few of the 250+ firms, on a spiral around the waitlist. Logos from Logo.dev, self-hosted in logos/. -->
+      <div class="o-spiral">
+        <div class="o-chip" title="J.P. Morgan"><div><img src="../logos/jpmorgan.png" alt="J.P. Morgan" width="128" height="128"></div></div>
+        <div class="o-chip" title="Goldman Sachs"><div><img src="../logos/goldmansachs.png" alt="Goldman Sachs" width="128" height="128"></div></div>
+        <div class="o-chip" title="Monzo"><div><img src="../logos/monzo.png" alt="Monzo" width="128" height="128"></div></div>
+        <div class="o-chip" title="Barclays"><div><img src="../logos/barclays.png" alt="Barclays" width="128" height="128"></div></div>
+        <div class="o-chip" title="Stripe"><div><img src="../logos/stripe.png" alt="Stripe" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-dot" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="HSBC"><div><img src="../logos/hsbc.png" alt="HSBC" width="128" height="128"></div></div>
+        <div class="o-chip" title="Revolut"><div><img src="../logos/revolut.png" alt="Revolut" width="128" height="128"></div></div>
+        <div class="o-chip" title="BlackRock"><div><img src="../logos/blackrock.png" alt="BlackRock" width="128" height="128"></div></div>
+        <div class="o-chip" title="Wise"><div><img src="../logos/wise.png" alt="Wise" width="128" height="128"></div></div>
+        <div class="o-chip" title="Morgan Stanley"><div><img src="../logos/morganstanley.png" alt="Morgan Stanley" width="128" height="128"></div></div>
+        <div class="o-chip" title="Citadel"><div><img src="../logos/citadel.png" alt="Citadel" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-sage" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Visa"><div><img src="../logos/visa.png" alt="Visa" width="128" height="128"></div></div>
+        <div class="o-chip" title="Jane Street"><div><img src="../logos/janestreet.png" alt="Jane Street" width="128" height="128"></div></div>
+        <div class="o-chip" title="Aviva"><div><img src="../logos/aviva.png" alt="Aviva" width="128" height="128"></div></div>
+        <div class="o-chip" title="Klarna"><div><img src="../logos/klarna.png" alt="Klarna" width="128" height="128"></div></div>
+        <div class="o-chip" title="UBS"><div><img src="../logos/ubs.png" alt="UBS" width="128" height="128"></div></div>
+        <div class="o-chip" title="LSEG"><div><img src="../logos/lseg.png" alt="LSEG" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-half" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Starling"><div><img src="../logos/starling.png" alt="Starling" width="128" height="128"></div></div>
+        <div class="o-chip" title="Blackstone"><div><img src="../logos/blackstone.png" alt="Blackstone" width="128" height="128"></div></div>
+        <div class="o-chip" title="Mastercard"><div><img src="../logos/mastercard.png" alt="Mastercard" width="128" height="128"></div></div>
+        <div class="o-chip" title="Schroders"><div><img src="../logos/schroders.png" alt="Schroders" width="128" height="128"></div></div>
+        <div class="o-chip" title="Two Sigma"><div><img src="../logos/twosigma.png" alt="Two Sigma" width="128" height="128"></div></div>
+        <div class="o-chip" title="NatWest"><div><img src="../logos/natwest.png" alt="NatWest" width="128" height="128"></div></div>
+        <div class="o-chip is-shape s-arch" aria-hidden="true"><div></div></div>
+        <div class="o-chip" title="Bloomberg"><div><img src="../logos/bloomberg.png" alt="Bloomberg" width="128" height="128"></div></div>
+      </div>
+      <div class="o-copy">
+        <div class="o-mk" aria-hidden="true"><svg viewBox="192 192 640 832"><path d="M192 1024V1006A150 150 0 0 1 492 1006V1024Z M532 1024V682A150 150 0 0 1 832 682V1024Z"/><circle cx="682" cy="342" r="150"/></svg></div>
+        <p class="eyebrow" lang="en">JTBF</p>
+        <h1 class="o-title n-display" lang="en">Jobs to<br>be found</h1>
         <p class="promise">更快、更輕鬆找到理想工作。</p>
         <p class="lede">你心儀的銀行、基金和金融科技公司，JTBF 每天替你看一遍，把適合你的新職位整理好。</p>
-        <!-- Waitlist: the Kit form "JTBF waitlist (繁中)" (ID 10247013; kit.com), whose confirmation email is in Chinese. The ID is in the action below; get it from Kit
-             (Kit > Grow > Landing pages & forms > the form > Embed > HTML: the number in the form's action).
-             The hidden fields[language] input fills the Kit custom field "language" (create it in Kit first).
-             Works without JavaScript; waitlist.js submits it in place and shows the thank-you. -->
+        <!-- Waitlist: this page's own Kit form (kit.com); the ID is in the action. Works without JavaScript; waitlist.js submits it in place. -->
         <form class="waitlist" id="waitlist" action="https://app.kit.com/forms/10247013/subscriptions" method="post"
           data-msg-button="搶先登記" data-msg-sending="登記中…"
           data-msg-invalid="這個電子郵件地址好像不太對，可以再檢查一下嗎？" data-msg-error-title="登記沒有成功。" data-msg-error="是我們這邊出了點問題，請過一會兒再試一次。"
@@ -61,7 +89,7 @@
             <label for="email">你的電子郵件</label>
             <div class="wl-row">
               <input class="n-input" id="email" type="email" name="email_address" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="wl-privacy">
-              <button class="n-btn n-btn-brass" type="submit">搶先登記</button>
+              <button class="n-btn n-btn-primary" type="submit">搶先登記</button>
             </div>
             <p class="wl-perk">現在登記，即享 Pro 早鳥優惠。</p>
             <p class="wl-privacy" id="wl-privacy">登記即表示你同意我們透過 Kit 寄送 JTBF 上架的相關消息和你的早鳥優惠。我們不會寄別的東西，你也可以隨時取消訂閱。<a href="#privacy">我們如何保管你的電子郵件</a></p>
@@ -69,40 +97,32 @@
           <div class="wl-status" role="status" aria-live="polite"></div>
         </form>
       </div>
-
-      <div class="tiles-wrap">
-        <svg class="tiles" viewBox="0 0 420 420" role="img" aria-label="鼠尾草綠、米白、綠和紅色的包浩斯方格：會翻轉的半圓、會轉動的四分之一圓、滑動的條紋、彈跳的圓點、升起太陽的門框，以及 JT 和 BF 字樣">
-<defs><clipPath id="t-clip"><rect width="140" height="140"/></clipPath></defs>
-<g transform="translate(0 0)" clip-path="url(#t-clip)"><g class="t-flip" style="animation-delay:0.00s"><rect width="140" height="140" fill="none"/><path class="f-sage" d="M0 0H70A70 70 0 0 1 70 140H0Z"/></g></g>
-<g transform="translate(140 0)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-raised"/><g class="t-slide s-deep"><path d="M-140 140L0 0"/><path d="M-112 140L28 0"/><path d="M-84 140L56 0"/><path d="M-56 140L84 0"/><path d="M-28 140L112 0"/><path d="M0 140L140 0"/><path d="M28 140L168 0"/><path d="M56 140L196 0"/><path d="M84 140L224 0"/><path d="M112 140L252 0"/><path d="M140 140L280 0"/><path d="M168 140L308 0"/><path d="M196 140L336 0"/><path d="M224 140L364 0"/><path d="M252 140L392 0"/><path d="M280 140L420 0"/></g><circle class="f-red" cx="70" cy="70" r="40"/></g>
-<g transform="translate(280 0)" clip-path="url(#t-clip)"><g class="t-spin" style="animation-delay:0.70s"><rect width="140" height="140" fill="none"/><path class="f-cream" d="M0 140V0A140 140 0 0 1 140 140Z"/></g></g>
-<g transform="translate(0 140)" clip-path="url(#t-clip)"><g class="t-spin" style="animation-delay:1.05s"><rect width="140" height="140" fill="none"/><path class="f-acc" d="M0 140V0A140 140 0 0 1 140 140Z"/><path class="f-warm" d="M0 140V60A80 80 0 0 1 80 140Z"/></g></g>
-<g transform="translate(140 140)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-deep"/><clipPath id="t-sun"><rect x="45" y="0" width="50" height="112"/></clipPath><path class="s-sage" d="M24 140V58H36V46H48V34H60V22H80V34H92V46H104V58H116V140"/><g clip-path="url(#t-sun)"><path class="t-rise f-sage" d="M48 112A22 22 0 0 1 92 112Z"/></g></g>
-<g transform="translate(280 140)" clip-path="url(#t-clip)"><rect width="140" height="140" fill="none"/><circle class="t-pop f-red" style="animation-delay:0s" cx="38" cy="38" r="12"/><circle class="t-pop f-sage" style="animation-delay:0.25s" cx="104" cy="38" r="24"/><circle class="t-pop f-sage" style="animation-delay:0.5s" cx="38" cy="104" r="30"/><circle class="t-pop f-sage" style="animation-delay:0.75s" cx="104" cy="104" r="26"/></g>
-<g transform="translate(0 280)" clip-path="url(#t-clip)"><g class="t-turn" style="animation-delay:2.10s"><rect width="140" height="140" fill="none"/><path class="f-red" d="M0 35H140A70 70 0 0 1 0 35Z"/></g></g>
-<g transform="translate(140 280)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-acc"/><text class="f-cream t-letters" x="70" y="64">JT</text><text class="f-cream t-letters" x="70" y="118">BF</text></g>
-<g transform="translate(280 280)" clip-path="url(#t-clip)"><rect width="140" height="140" class="f-deep"/><circle class="t-pop f-sage" style="animation-delay:2.80s" cx="70" cy="70" r="56"/></g>
-        </svg>
-      </div>
+      <div class="o-cue" aria-hidden="true"><span>往下滑</span><i></i></div>
     </div>
+    <section class="o-green n-on-navy" id="how" aria-labelledby="how-title">
+      <div class="o-chart" aria-hidden="true" data-labels="尋找|調整|申請|準備"><div class="o-ground"></div></div>
+      <div class="o-panels">
+        <div class="o-panel"><p class="eyebrow">怎麼用</p><h2 class="n-display" id="how-title">跑腿交給 JTBF，決定權在你。</h2><p>找職位、調整履歷和求職信、準備面試，JTBF 幫你做；選哪份工作、什麼時候申請，由你決定。JTBF 從不替你申請。</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">01</div><h3 class="n-display">找出適合的職位</h3><p>告訴它你想找什麼。JTBF 每天查看 250 多家銀行、基金和金融科技公司，挑出適合你的新職位。然後由你來滑：右滑加入候選，左滑跳過，值不值得一試由你決定。</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">02</div><h3 class="n-display">按職位調整履歷和求職信</h3><p>AI 按職位重新排列和改寫你自己的履歷，再配一封相應的求職信。不會無中生有，每一處改動你都看得到。</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">03</div><h3 class="n-display">自己去申請</h3><p>到僱主自己的網站，照他們的方式申請。JTBF 從不替你申請。</p></div>
+        <div class="o-panel"><div class="o-num" aria-hidden="true">04</div><h3 class="n-display">準備面試</h3><p>快要面試了？JTBF 幫你準備，每份申請和進度也都在同一個地方。</p></div>
+        <div class="o-panel"><p class="eyebrow" lang="en">Jobs To Be Found</p><h3 class="n-display">你的下一份工作就在某處，我們一起把它找出來。</h3><p>現在登記，即享 Pro 早鳥優惠。</p><a class="n-btn n-btn-brass" href="#email">搶先登記</a></div>
+      </div>
+    </section>
+    <div class="o-red"><p class="o-say"><span>每天</span><span>早上，</span><span> JTBF </span><span>讀遍</span><span> 250 </span><span>多家</span><span>銀行、</span><span>基金</span><span>和</span><span>金融科技</span><span>公司的</span><span>招聘頁</span><i class="a" aria-hidden="true"></i><span>挑出</span><span>適合你的</span><span>新職位</span><i class="b" aria-hidden="true"></i><span>整齊</span><span>排好，</span><span>等你</span><span>決定。</span><i class="c" aria-hidden="true"></i></p></div>
+    <nav class="o-nav" aria-label="JTBF">
+      <a class="o-brand" href="./" aria-label="JTBF，回到頁首"><img src="../icon.svg" alt="" width="32" height="32"><span lang="en">JTBF</span></a>
+      <div class="lang" role="group" aria-label="語言" data-flag="zhHant" hidden><a href="../" hreflang="en-GB" lang="en-GB" aria-label="English">EN</a><span class="sep" aria-hidden="true">/</span><span aria-current="page" lang="zh-Hant">繁中</span></div>
+      <a class="n-btn n-btn-primary" href="#email">搶先登記</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="section" id="how" aria-labelledby="how-title">
+  <section class="section" aria-label="JTBF">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">怎麼用</p>
-        <h2 id="how-title">跑腿交給 JTBF，決定權在你。</h2>
-        <p>找職位、調整履歷和求職信、準備面試，JTBF 幫你做；選哪份工作、什麼時候申請，由你決定。JTBF 從不替你申請。</p>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step1"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step1)"><rect width="140" height="140" class="f-raised"/><g class="t-scan"><circle class="s-cream" cx="62" cy="62" r="32" stroke-width="14"/><path class="s-cream" d="M85 85L118 118" stroke-width="16"/></g></g></svg></span><h3><span>第 1 步</span>找出適合的職位</h3><p>告訴它你想找什麼。JTBF 每天查看 250 多家銀行、基金和金融科技公司，挑出適合你的新職位。然後由你來滑：右滑加入候選，左滑跳過，值不值得一試由你決定。</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step2"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step2)"><rect width="140" height="140" class="f-warm"/><rect class="f-ink" x="26" y="26" width="60" height="12"/><rect class="t-grow f-acc" style="animation-delay:0s" x="26" y="54" width="88" height="10"/><rect class="t-grow f-acc" style="animation-delay:0.3s" x="26" y="76" width="88" height="10"/><rect class="t-grow f-acc" style="animation-delay:0.6s" x="26" y="98" width="60" height="10"/></g></svg></span><h3><span>第 2 步</span>按職位調整履歷和求職信</h3><p>AI 按職位重新排列和改寫你自己的履歷，再配一封相應的求職信。不會無中生有，每一處改動你都看得到。</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step3"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step3)"><rect width="140" height="140" class="f-deep"/><path class="t-fly f-sage" d="M20 90L120 40L70 120Z"/></g></svg></span><h3><span>第 3 步</span>自己去申請</h3><p>到僱主自己的網站，照他們的方式申請。JTBF 從不替你申請。</p></li>
-        <li class="step"><span class="step-ico" aria-hidden="true"><svg class="step-tile" viewBox="0 0 140 140"><defs><clipPath id="t-step4"><rect width="140" height="140"/></clipPath></defs><g clip-path="url(#t-step4)"><rect width="140" height="140" class="f-raised"/><path class="t-pop f-cream" d="M14 60H70A30 30 0 0 1 70 120H14Z"/><path class="t-pop f-sage" style="animation-delay:.4s" d="M126 20H70A30 30 0 0 0 70 80H126Z"/><circle class="t-pop f-red" style="animation-delay:.8s" cx="112" cy="112" r="14"/></g></svg></span><h3><span>第 4 步</span>準備面試</h3><p>快要面試了？JTBF 幫你準備，每份申請和進度也都在同一個地方。</p></li>
-      </ol>
-      <div class="facts">
+      <div class="facts" style="margin-top:0">
         <div class="n-card"><h3>薪酬沒寫，也心裡有數</h3><p>很多招聘廣告都不寫薪酬。遇到這種情況，JTBF 會根據市場數據估算薪酬範圍，並清楚標明是估算。</p></div>
         <div class="n-card"><h3>適合你的職位，幫你找好</h3><p>JTBF 替你搜尋適合你的職位，不用自己慢慢找。有心儀的公司？也可以追蹤它，它一有新職位就會直接送到你面前。</p></div>
         <div class="n-card"><h3>搶先一步</h3><p>越早申請，機會往往越大。JTBF 查看 250 多家公司的招聘頁，一有適合你的新職位就馬上通知你。</p></div>
@@ -133,6 +153,10 @@
           <li class="n-tag n-tag-mist">£140K–£160K</li>
         </ul>
       </div>
+    </div>
+    <div class="o-firms" role="group" aria-label="JTBF 留意的部分公司">
+      <ul class="o-row"><li><img src="../logos/adyen.png" alt="Adyen" width="128" height="128" loading="lazy"></li><li><img src="../logos/kkr.png" alt="KKR" width="128" height="128" loading="lazy"></li><li><img src="../logos/citigroup.png" alt="Citi" width="128" height="128" loading="lazy"></li><li><img src="../logos/coinbase.png" alt="Coinbase" width="128" height="128" loading="lazy"></li><li><img src="../logos/deloitte.png" alt="Deloitte" width="128" height="128" loading="lazy"></li><li><img src="../logos/mangroup.png" alt="Man Group" width="128" height="128" loading="lazy"></li><li><img src="../logos/paypal.png" alt="PayPal" width="128" height="128" loading="lazy"></li><li><img src="../logos/lloydsbank.png" alt="Lloyds Banking Group" width="128" height="128" loading="lazy"></li><li><img src="../logos/vanguard.png" alt="Vanguard" width="128" height="128" loading="lazy"></li><li><img src="../logos/checkout.png" alt="Checkout.com" width="128" height="128" loading="lazy"></li><li><img src="../logos/deutschebank.png" alt="Deutsche Bank" width="128" height="128" loading="lazy"></li><li><img src="../logos/pwc.png" alt="PwC" width="128" height="128" loading="lazy"></li><li><img src="../logos/optiver.png" alt="Optiver" width="128" height="128" loading="lazy"></li><li><img src="../logos/amex.png" alt="American Express" width="128" height="128" loading="lazy"></li><li><img src="../logos/santander.png" alt="Santander" width="128" height="128" loading="lazy"></li><li><img src="../logos/fidelity.png" alt="Fidelity International" width="128" height="128" loading="lazy"></li><li><img src="../logos/gocardless.png" alt="GoCardless" width="128" height="128" loading="lazy"></li><li><img src="../logos/apollo.png" alt="Apollo" width="128" height="128" loading="lazy"></li><li><img src="../logos/axa.png" alt="AXA" width="128" height="128" loading="lazy"></li><li><img src="../logos/kraken.png" alt="Kraken" width="128" height="128" loading="lazy"></li><li><img src="../logos/ey.png" alt="EY" width="128" height="128" loading="lazy"></li><li><img src="../logos/point72.png" alt="Point72" width="128" height="128" loading="lazy"></li><li><img src="../logos/msci.png" alt="MSCI" width="128" height="128" loading="lazy"></li><li><img src="../logos/bnpparibas.png" alt="BNP Paribas" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/adyen.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/kkr.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/citigroup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/coinbase.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/deloitte.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/mangroup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/paypal.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/lloydsbank.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/vanguard.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/checkout.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/deutschebank.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/pwc.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/optiver.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/amex.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/santander.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/fidelity.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/gocardless.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/apollo.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/axa.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/kraken.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/ey.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/point72.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/msci.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/bnpparibas.png" alt="" width="128" height="128" loading="lazy"></li></ul>
+      <ul class="o-row"><li><img src="../logos/sumup.png" alt="SumUp" width="128" height="128" loading="lazy"></li><li><img src="../logos/abrdn.png" alt="abrdn" width="128" height="128" loading="lazy"></li><li><img src="../logos/cvc.png" alt="CVC" width="128" height="128" loading="lazy"></li><li><img src="../logos/allianz.png" alt="Allianz" width="128" height="128" loading="lazy"></li><li><img src="../logos/kpmg.png" alt="KPMG" width="128" height="128" loading="lazy"></li><li><img src="../logos/gresearch.png" alt="G-Research" width="128" height="128" loading="lazy"></li><li><img src="../logos/nomura.png" alt="Nomura" width="128" height="128" loading="lazy"></li><li><img src="../logos/pleo.png" alt="Pleo" width="128" height="128" loading="lazy"></li><li><img src="../logos/spglobal.png" alt="S&amp;P Global" width="128" height="128" loading="lazy"></li><li><img src="../logos/mandg.png" alt="M&amp;G" width="128" height="128" loading="lazy"></li><li><img src="../logos/carlyle.png" alt="Carlyle" width="128" height="128" loading="lazy"></li><li><img src="../logos/zurich.png" alt="Zurich" width="128" height="128" loading="lazy"></li><li><img src="../logos/mckinsey.png" alt="McKinsey" width="128" height="128" loading="lazy"></li><li><img src="../logos/lazard.png" alt="Lazard" width="128" height="128" loading="lazy"></li><li><img src="../logos/moodys.png" alt="Moody&rsquo;s" width="128" height="128" loading="lazy"></li><li><img src="../logos/lloyds.png" alt="Lloyd&rsquo;s" width="128" height="128" loading="lazy"></li><li><img src="../logos/rothschild.png" alt="Rothschild &amp; Co" width="128" height="128" loading="lazy"></li><li><img src="../logos/macquarie.png" alt="Macquarie" width="128" height="128" loading="lazy"></li><li><img src="../logos/freetrade.png" alt="Freetrade" width="128" height="128" loading="lazy"></li><li><img src="../logos/trading212.png" alt="Trading 212" width="128" height="128" loading="lazy"></li><li><img src="../logos/tide.png" alt="Tide" width="128" height="128" loading="lazy"></li><li><img src="../logos/zopa.png" alt="Zopa" width="128" height="128" loading="lazy"></li><li><img src="../logos/truelayer.png" alt="TrueLayer" width="128" height="128" loading="lazy"></li><li><img src="../logos/plaid.png" alt="Plaid" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/sumup.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/abrdn.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/cvc.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/allianz.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/kpmg.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/gresearch.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/nomura.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/pleo.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/spglobal.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/mandg.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/carlyle.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/zurich.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/mckinsey.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/lazard.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/moodys.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/lloyds.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/rothschild.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/macquarie.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/freetrade.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/trading212.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/tide.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/zopa.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/truelayer.png" alt="" width="128" height="128" loading="lazy"></li><li aria-hidden="true"><img src="../logos/plaid.png" alt="" width="128" height="128" loading="lazy"></li></ul>
     </div>
   </section>
 
@@ -222,12 +246,13 @@
       </div>
       <div class="signoff-meta"><a href="../../">前往 Woven Studio</a><span>&copy; 2026 Woven Studio &middot; 倫敦</span></div>
       <p class="privacy-note">我們用 <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a> 計算瀏覽次數：不用 cookie，不收集個人資料，只知道有多少人來過。 <button type="button" id="gc-toggle" data-off="不要計算我的瀏覽" data-on="重新計算我的瀏覽">不要計算我的瀏覽</button></p>
-      <p class="privacy-note">JTBF App 內的公司標誌由 <a href="https://logo.dev" target="_blank" rel="noopener">Logo.dev</a> 提供。</p>
+      <p class="privacy-note">公司標誌由 <a href="https://logo.dev" target="_blank" rel="noopener">Logo.dev</a> 提供。</p>
     </div>
   </div>
 </footer>
 
 <script src="../waitlist.js?v=bh4"></script>
+<script src="../home.js?v=oc1"></script>
 <script>window.goatcounter = { path: function () { return location.pathname || "/"; } };</script>
 <script data-goatcounter="https://wovenstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
