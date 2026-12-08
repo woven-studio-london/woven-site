@@ -1,7 +1,7 @@
 # woven-site
 
 The Woven Studio landing page, in English (`index.html`) and Traditional Chinese (`zh-hant/index.html`),
-four photos and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
+its photos and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
 third-party requests: the fonts are self-hosted.
 
 ## Design system
@@ -19,13 +19,13 @@ third-party requests: the fonts are self-hosted.
 The page takes every colour, font, space and radius from these tokens, and uses the system's
 components where one exists: `.n-display` for Federo (tagline, nav wordmark, footer lockup),
 `.n-deco-rule`, `.n-mark` for the Crown, `.n-btn`, `.n-badge` and `.n-on-navy` on the navy
-sections. Page-specific layout (the hero medallion, the showreel, the How we work diagram) is
+sections. Page-specific layout (the framed title page, the sunburst, the thread, the numbered parts) is
 written in `studio.css` on top of the tokens.
 
-Where the page departs from the design system (the oversized left-aligned tagline, the
-medallion behind it, Federo three times, the mark drawn and highlighted as a diagram, the navy
-nav and footer, the showreel's decorative colour, the photo cards), it does so under the approved
-marketing-page exceptions in HQ's ADR 0005 (`woven-studio/docs/decisions/0005-marketing-page-exceptions.md`).
+Where the page departs from the design system (the oversized tagline, the sunburst behind it, Federo
+three times, the mark drawn and highlighted as a diagram, navy sheets top and bottom), it does so under the
+approved marketing-page exceptions in HQ's ADR 0005 (`woven-studio/docs/decisions/0005-marketing-page-exceptions.md`).
+The stepped brass frame and the thread are new ornament and are not yet listed there.
 
 To update the system: copy the new `tokens.json`, `components/bundle.css` and `fonts/` from the
 artifact, drop the `@import` line from `bundle.css`, and regenerate `tokens.css`.
@@ -54,11 +54,18 @@ When you change `studio.css` or `studio.js`, bump the `?v=` on their links in bo
 
 ## Sections
 
-1. Hero: the tagline in Federo over an animated Art Deco medallion.
-2. Showreel: full screen, a placeholder until the reel is cut. Swap `.reel-ph` for the `<video>` noted in the markup.
-3. Featured products: JTBF and three "In the studio" placeholders.
-4. How we work: the Crown as a diagram. The weft is our three principles, the warps our five disciplines.
-5. Footer: contact and the studio lockup.
+The page is laid out as a programme. One brass thread runs down its spine from the title page to the closing
+sheet, drawn as you scroll (`studio.js`); blocks marked `.over` sit on the thread and hide it.
+
+1. Title page: a navy sheet in a stepped brass frame, the tagline in Federo over a sunburst, the intro sentence beneath.
+2. I, the work: one card per work (icon, name, one line). Two to a row either side of the thread; a single work sits
+   centred. To add a work, add an `<li>` to `.works` in both pages.
+3. II, how we work: the Crown as a diagram. The weft is our three principles, the warps our five disciplines;
+   hovering one lights its thread. Below 900px the diagram becomes two lists, each item with a small mark.
+4. III, the founder.
+5. IV, the closing sheet: contact, socials and the studio lockup.
+
+Without JavaScript or with reduced motion nothing animates: the head sets `html.motion` only when motion is welcome.
 
 Colours and type follow the Woven Studio design system (`@woven-studio-london/tokens`).
 
