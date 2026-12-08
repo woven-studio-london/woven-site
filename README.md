@@ -90,7 +90,7 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   field `language`. Without JavaScript the form posts straight to Kit; with it, `waitlist.js` submits in place,
   shows the thank-you (double opt-in: "check your inbox") and counts a GoatCounter event `jtbf-waitlist-signup`.
 - **Icon:** `jtbf/icon.svg` is `assets/icon.svg` from `woven-jtbf` (main); `apple-touch-icon.png` is its PNG at 180 px.
-  `og.png` (1200 x 630) is rendered from the hero's motif and the icon.
+  `og.png` (1200 x 630) is a screenshot of `jtbf/og.html`: edit that file, re-render it, and bump `?v=` on `og:image` in both pages.
 - **How it works clips (no longer on the page):** `jtbf/how/step-1..4.mp4` (600 px square, muted, on the page's cream) with a poster `.jpg` each, cut from the
   14 December Threads video (HQ `marketing/assets/jtbf-four-steps/four-steps.html`) by `jtbf/how/render-clips.cjs`,
   without its header and caption band. No app screens (Morris, 2026-11-30), so they stay true as the app changes.

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Source of og.png, the JTBF link preview (1200 x 630). Not linked from the site. To re-render, open this file in a
+     1200 x 630 window with a headless browser and screenshot it to jtbf/og.png, then bump ?v= on og:image in both pages. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>JTBF link preview</title>
+<style>
+  @font-face { font-family: "Jost"; src: url("fonts/Jost-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Big Shoulders Stencil"; src: url("fonts/BigShouldersStencil-ExtraBold.ttf"); font-weight: 800; }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #22402a; color: #f8f4ea; font-family: Jost, sans-serif; }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 8px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 14px; font: 800 34px "Big Shoulders Stencil"; letter-spacing: .1em; }
+  .brand svg { width: 44px; height: 44px; outline: 2px solid #2e5236; }
+  h1 { margin: 0; font: 800 148px/.92 "Big Shoulders Stencil"; letter-spacing: .06em; text-transform: uppercase; }
+  p { margin: 0; font-weight: 600; font-size: 34px; color: #a8cfa2; }
+  .bar { position: absolute; bottom: 0; width: 104px; border-radius: 52px 52px 0 0; background: #a8cfa2; }
+  .dot { position: absolute; width: 104px; height: 104px; border-radius: 50%; background: #aa3824; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #a8cfa2; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#22402a"/><path d="M192 1024V1006A150 150 0 0 1 492 1006V1024Z M532 1024V682A150 150 0 0 1 832 682V1024Z" fill="#a8cfa2"/><circle cx="682" cy="342" r="150" fill="#aa3824"/></svg>JTBF</div>
+    <h1>Jobs to<br>be found</h1>
+    <p>Find your dream job faster, easier.</p>
+  </div>
+  <div class="bar" style="left:688px;height:150px;background:#5a8a5c"></div>
+  <div class="bar" style="left:812px;height:250px;background:#5a8a5c"></div>
+  <div class="bar" style="left:936px;height:350px;background:#5a8a5c"></div>
+  <div class="bar" style="left:1060px;height:450px"></div>
+  <div class="dot" style="left:1060px;bottom:464px"></div>
+  <div class="ground"></div>
+</body>
+</html>

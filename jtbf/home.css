@@ -29,6 +29,9 @@
 .o-copy .waitlist { width: 100%; max-width: 460px; margin: 0; text-align: left; gap: 8px; }
 .o-copy .waitlist label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .o-copy .wl-row { gap: 0; grid-template-columns: minmax(0, 1fr) auto; }
+/* pinned to their cells: a password manager can add its own element to the row, which would push the button down */
+.o-copy .wl-row > .n-input { grid-area: 1 / 1; }
+.o-copy .wl-row > .n-btn { grid-area: 1 / 2; }
 .o-copy .waitlist .n-input { height: 48px; border: 2px solid var(--ink); background: #fffdf8; }
 .o-copy .waitlist .n-input:focus { border-color: var(--ink); }
 .o-copy .waitlist .n-input:focus-visible, .o-copy .waitlist .n-btn:focus-visible { outline-color: var(--ink); }
@@ -117,8 +120,8 @@
 .o-row li { flex: none; width: 72px; height: 72px; background: #fffdf8; border: 1px solid var(--hairline); display: grid; place-items: center; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .o-row li:hover { transform: translateY(-6px); }
 .o-row img { width: 58%; height: 58%; object-fit: contain; }
-.motion .o-row { animation: o-marq 70s linear infinite; }
-.motion .o-row:nth-child(2) { animation-direction: reverse; animation-duration: 84s; }
+.motion .o-row { animation: o-marq 96s linear infinite; }
+.motion .o-row:nth-child(2) { animation-direction: reverse; animation-duration: 114s; }
 .motion .o-firms:hover .o-row { animation-play-state: paused; }
 @keyframes o-marq { to { transform: translateX(-50%); } }
 html:not(.motion) .o-firms { overflow-x: auto; }
