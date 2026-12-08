@@ -23,9 +23,9 @@ sections. Page-specific layout (the framed title page, the sunburst, the thread,
 written in `studio.css` on top of the tokens.
 
 Where the page departs from the design system (the oversized tagline, the sunburst behind it, Federo
-three times, the mark drawn and highlighted as a diagram, navy sheets top and bottom), it does so under the
-approved marketing-page exceptions in HQ's ADR 0005 (`woven-studio/docs/decisions/0005-marketing-page-exceptions.md`).
-The stepped brass frame and the thread are new ornament and are not yet listed there.
+three times, the mark drawn and highlighted as a diagram, navy sheets top and bottom, the stepped brass
+frame, the thread and the numbered plates), it does so under the approved marketing-page exceptions in
+HQ's ADR 0005 (`woven-studio/docs/decisions/0005-marketing-page-exceptions.md`).
 
 To update the system: copy the new `tokens.json`, `components/bundle.css` and `fonts/` from the
 artifact, drop the `@import` line from `bundle.css`, and regenerate `tokens.css`.
