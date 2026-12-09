@@ -127,3 +127,10 @@ Instagram, Threads, X and LinkedIn: `wovenstudio.london/jtbf/ig` forwards to `/j
 `utm_medium=bio` tags from HQ's `marketing/metrics.md`, so GoatCounter still sees the source.
 GitHub Pages has no server redirects, so each is a tiny page with a meta refresh and
 `location.replace`, marked `noindex` with the landing page as canonical.
+
+## Search engines
+
+`robots.txt` lets every crawler in and points at `sitemap.xml`. The sitemap lists the indexable pages
+only: when a page is added, or a `noindex` comes off (for example `jtbf/zh-hant/` when its feature flag
+turns on), add it there. The two studio pages carry `Organization` structured data in their `<head>`;
+keep its profile links the same as the footer's. Targets and findings live in HQ `marketing/seo.md`.
