@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Indexable pages only. Leave out pages marked noindex: the bio-link redirects (jtbf/ig, li, th, x), jtbf/og.html, keepsake/, and jtbf/zh-hant/ while its feature flag is off. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://wovenstudio.london/</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://wovenstudio.london/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wovenstudio.london/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wovenstudio.london/"/>
+  </url>
+  <url>
+    <loc>https://wovenstudio.london/zh-hant/</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://wovenstudio.london/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wovenstudio.london/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wovenstudio.london/"/>
+  </url>
+  <url><loc>https://wovenstudio.london/jtbf/</loc></url>
+  <url><loc>https://wovenstudio.london/jtbf/privacy/</loc></url>
+  <url><loc>https://wovenstudio.london/jtbf/terms/</loc></url>
+</urlset>
