@@ -1,4 +1,4 @@
-/* JTBF privacy policy and terms (jtbf/privacy/, jtbf/terms/). The pages are written by woven-jtbf scripts/legal-pages.mjs. */
+/* JTBF privacy policy, terms, delete-account and support pages (jtbf/privacy/, terms/, delete-account/, support/). The first three are written by woven-jtbf scripts/legal-pages.mjs; support/ is written by hand. */
 body { background: var(--canvas); color: var(--ink); }
 .legal { max-width: calc(44rem + 64px); padding-block: 48px 72px; font-size: 17px; line-height: 27px; }
 .legal h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 7vw, 56px); line-height: 1.1; }

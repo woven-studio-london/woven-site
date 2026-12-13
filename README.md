@@ -104,6 +104,13 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   `waitlist.js` plays them one at a time, step 1 to 4 and round again, while the steps are on screen; the others show their poster. With reduced motion only the posters show. Both pages use the same clips.
 - **Before launch:** no prices and no exact launch date in public: "January 2027" / 「2027 年 1 月」 (Morris, 2026-11-26).
 
+## JTBF legal and support pages
+
+`jtbf/privacy/`, `jtbf/terms/` and `jtbf/delete-account/` are written by `woven-jtbf` (`pnpm legal:pages ../woven-site`, from `src/legal/`):
+change the wording there, not here. `jtbf/support/` (the App Store Support URL) is written by hand in the same markup and `legal.css`.
+Each page's footer links the others, Support included; the generator doesn't know the support page yet, so re-add its footer link after a regenerate
+until `scripts/legal-pages.mjs` writes it. No prices and no launch date on these pages.
+
 ## Keepsake page
 
 `keepsake/index.html` is the Weft bowl, the studio's stoneware keepsake, at `wovenstudio.london/keepsake/`.
