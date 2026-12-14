@@ -5,14 +5,14 @@
    the app's theme swaps them: the names keep their Woven spelling (--brand-navy is the deep green band, --brass the
    light sage accent on it). Components are still the design system's n- classes.
    Where it departs from the design system (the bold doorways in the footer,
-   Big Shoulders Stencil for the app name, the nav wordmark and the footer lockup), it does so under HQ's ADR 0005. */
+   Righteous for the app name, the nav wordmark and the footer lockup), it does so under HQ's ADR 0005. */
 
 /* ---------- the Bauhaus variant ---------- */
 @font-face { font-family: "Jost"; src: url("fonts/Jost-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jost"; src: url("fonts/Jost-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jost"; src: url("fonts/Jost-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jost"; src: url("fonts/Jost-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Big Shoulders Stencil"; src: url("fonts/BigShouldersStencil-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Righteous"; src: url("fonts/Righteous-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   --primary: #141414; --primary-pressed: #2b2b2b; --primary-deep: #000000; --on-primary: #f8f4ea;
   --brand-navy: #22402a; --brand-navy-deep: #183020; --brand-navy-mid: #2e5236;
@@ -27,11 +27,11 @@
   --on-dark: #ffffff; --on-dark-muted: #c9d8c4;
   --semantic-success: #2f6b3d; --semantic-warning: #7f5310; --semantic-error: #a3262f;
   --font-sans: Jost, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-display: "Big Shoulders Stencil", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-display: Righteous, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-xxl: 0; --radius-xxxl: 0;
 }
-/* Display type: capitals, tracked 0.08em. Big Shoulders has no Chinese, so Chinese display text falls back to a bold sans. */
-.n-display { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+/* Display type: Righteous in sentence case, untracked (Morris, 2026-12-14). Righteous has one weight and no Chinese, so Chinese display text falls back to a bold sans. */
+.n-display { font-weight: 400; letter-spacing: 0; font-synthesis: none; }
 .n-display:lang(zh) { font-weight: 700; letter-spacing: 0.06em; }
 /* A solid accent bar in place of the Deco double rule. */
 .n-deco-rule { width: 40px; height: 6px; border: 0; background: var(--accent); }
@@ -130,7 +130,7 @@ a { color: inherit; }
 .s-deep { fill: none; stroke: var(--brand-navy-deep); stroke-width: 14; }
 .s-sage { fill: none; stroke: var(--brass); stroke-width: 14; stroke-linejoin: miter; }
 .s-cream { fill: none; stroke: var(--canvas); }
-.t-letters { font-family: var(--font-display); font-weight: 800; font-size: 50px; letter-spacing: 6px; text-anchor: middle; }
+.t-letters { font-family: var(--font-display); font-weight: 400; font-size: 50px; letter-spacing: 2px; text-anchor: middle; }
 :is(.t-flip, .t-spin, .t-turn, .t-pop, .t-scan, .t-fly) { transform-box: fill-box; transform-origin: center; }
 .t-grow { transform-box: fill-box; transform-origin: left center; animation: t-grow 4s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
 .t-flip { animation: t-flip 8s cubic-bezier(0.7, 0, 0.2, 1) infinite; }

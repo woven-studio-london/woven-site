@@ -3,9 +3,9 @@
    Two modes. Without JavaScript, or with reduced motion, the stage is three plain bands (hero, statement, steps).
    With html.motion (set in the head when motion is welcome) the stage pins to the screen and home.js drives it by scroll.
    Marketing-page exceptions under HQ's ADR 0005; the logo is drawn large, split into bars and dot, and animated. */
-.o-title { margin: 0; font-family: var(--font-display); font-size: clamp(52px, 8vw, 112px); line-height: 0.92; letter-spacing: 0.06em; }
+.o-title { margin: 0; font-family: var(--font-display); font-size: clamp(48px, 7.4vw, 104px); line-height: 0.98; letter-spacing: 0; }
 .o-nav { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 40px); color: var(--ink); }
-.o-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: 0.1em; }
+.o-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; text-decoration: none; font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; }
 .o-brand img { width: 32px; height: 32px; }
 .o-nav .lang a, .o-nav .lang span { color: inherit; opacity: 0.7; }
 .o-nav .lang [aria-current] { opacity: 1; }
@@ -55,10 +55,10 @@
 .o-green { position: relative; background: var(--brand-navy); color: var(--on-dark); padding: 72px 24px; }
 .o-chart { display: none; }
 .o-panels { max-width: 640px; margin: 0 auto; display: grid; gap: 44px; }
-.o-panel h2, .o-panel h3 { margin: 10px 0 14px; font-family: var(--font-display); font-size: clamp(36px, 5vw, 80px); line-height: 0.94; }
+.o-panel h2, .o-panel h3 { margin: 10px 0 14px; font-family: var(--font-display); font-size: clamp(36px, 5vw, 80px); line-height: 1.04; }
 .o-panel p { margin: 0 0 20px; max-width: 40ch; color: var(--on-dark-muted); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
 .o-panel .eyebrow { color: var(--brass); }
-.o-num { font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 9vw, 150px); line-height: 0.8; letter-spacing: 0.04em; color: var(--brass); }
+.o-num { font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: 0.8; letter-spacing: 0; color: var(--brass); }
 .o-panel:lang(zh) h2, .o-panel:lang(zh) h3 { line-height: 1.15; font-size: clamp(32px, 4.2vw, 64px); }
 
 /* ----- motion mode: one pinned screen, driven by scroll (home.js) ----- */
@@ -92,7 +92,7 @@
 .o-bar { position: absolute; bottom: 0; border-radius: 9999px 9999px 0 0; overflow: hidden; background: var(--brand-navy-mid); transition: background 0.5s; will-change: left, width, height; }
 .o-bar.is-done { background: var(--accent); }
 .o-bar.is-active { background: var(--brass); }
-.o-bar span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 0 14px; text-align: center; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(14px, 2.2vw, 34px); letter-spacing: 0.06em; color: var(--brand-navy); opacity: 0; transition: opacity 0.4s; }
+.o-bar span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 0 14px; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(14px, 2.2vw, 34px); letter-spacing: 0; color: var(--brand-navy); opacity: 0; transition: opacity 0.4s; }
 .o-bar.is-active span, .o-bar.is-done span { opacity: 1; }
 .o-bar.is-done span { color: var(--on-dark); }
 .o-chart.is-logo .o-bar span { opacity: 0; }
