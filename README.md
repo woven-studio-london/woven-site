@@ -78,7 +78,7 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
 
 - **The scroll stage** (`jtbf/home.css`, `jtbf/home.js`, on top of `jtbf.css`): the top of the page is one pinned screen driven by scroll.
   A few firms' logos orbit the waitlist on a spiral; the logo's red dot grows into a red field where a statement lights up word by word;
-  the dot then lands on the logo's two bars, which become a four-bar chart, and hops from step to step (Find, Tailor, Apply, Prepare).
+  the dot then lands on the logo's two bars, which become a four-bar chart, and hops from step to step (Find, Tailor, Apply, Track).
   Without JavaScript, or with reduced motion, the same markup shows as three plain bands (hero, statement, steps): the head sets
   `html.motion` only when motion is welcome, and every moving rule hangs off that class. Below the stage the sections lift in as they
   arrive and a marquee of more firms runs under "Who it's for". Bump `?v=` on `home.css` and `home.js` in both pages when they change.
