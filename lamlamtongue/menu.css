@@ -56,6 +56,8 @@ li p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
 .arch::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--accent); border-radius: 292px 292px 0 0; pointer-events: none; }
 .arch li { flex: 0 1 236px; }
 .arch li:first-child { flex: 0 0 100%; }
+.arch li:not(:first-child) { font-size: 16px; }
+.arch li:not(:first-child) h3 { font-size: 20px; }
 .arch li:first-child p { max-width: 380px; margin-inline: auto; }
 .arch li:first-child h3 { font-size: clamp(28px, 5vw, 36px); }
 /* The brand's double rule, between the main and its sides */
