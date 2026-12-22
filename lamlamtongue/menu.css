@@ -54,9 +54,12 @@ li p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
 /* The main course sits under the arch */
 .arch { max-width: 600px; background: var(--surface); border-radius: 300px 300px 0 0; padding: clamp(84px, 20vw, 120px) 28px 56px; position: relative; }
 .arch::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--accent); border-radius: 292px 292px 0 0; pointer-events: none; }
-.arch ul { flex-direction: column; align-items: center; }
-.arch li { flex: none; max-width: 420px; }
-.arch h3 { font-size: clamp(28px, 5vw, 36px); }
+.arch li { flex: 0 1 236px; }
+.arch li:first-child { flex: 0 0 100%; }
+.arch li:first-child p { max-width: 380px; margin-inline: auto; }
+.arch li:first-child h3 { font-size: clamp(28px, 5vw, 36px); }
+/* The brand's double rule, between the main and its sides */
+.arch li:first-child::after { content: ''; display: block; width: 40px; height: 5px; margin: 32px auto 0; border-block: 1.5px solid var(--accent); }
 
 /* Drinks */
 .drinks { background: var(--band); color: var(--on-dark); padding: clamp(56px, 8vw, 88px) 20px 0; }
@@ -73,6 +76,7 @@ footer a:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 4px;
 footer a svg { width: 20px; height: 20px; }
 footer a svg * { stroke: currentColor; }
 
+@media (max-width: 599px) { .arch li { flex-basis: 100%; } }
 @media (min-width: 960px) { footer { justify-content: space-between; } }
 @media (min-width: 700px) { h1 { font-size: clamp(60px, 9.5vw, 136px); } h1 span { display: inline; } }
 
