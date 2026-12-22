@@ -151,5 +151,5 @@ re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.ht
 `lamlamtongue/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue/`, in the **Playful** variant: colours are copied
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
 It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
-Each course is a `<section class="course">`; the row of glasses above it has one more glass than the course before (`a` aubergine, `b` burgundy, `c` rose),
-and `arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.
+Each course is a `<section class="course">` with its own inline drawing (`.illo`: canapés, soup, roast turkey, Christmas pudding, cocktail shaker), to redraw if the dishes change;
+`arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.

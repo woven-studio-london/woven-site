@@ -11,15 +11,10 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#6b1a2e">
 <link rel="preload" href="fonts/Limelight-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="menu.css?v=1">
+<link rel="stylesheet" href="menu.css?v=2">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion')</script>
 </head>
 <body>
-<!-- One coupe, reused above every course: each course adds a glass, so the page widens like the tree. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coupe" viewBox="-3 -3 72 72">
-  <path d="M33 30V66M17 66H49" class="ln"/><path d="M0 0C0 22.500 18.150 30 33 30S66 22.500 66 0Z" class="bowl"/><path d="M2 6.600C2 22.500 19 30 33 30S64 22.500 64 6.600Z" class="liq"/><path d="M0 0C0 22.500 18.150 30 33 30S66 22.500 66 0Z" class="ln"/>
-</symbol></svg>
-
 <header class="hero">
   <div class="frame"><div>
       <h1>Lam Lam <span>Tongue</span></h1>
@@ -50,7 +45,12 @@
 
 <main>
       <section class="course" aria-labelledby="first">
-        <div class="glasses" aria-hidden="true"><svg class="c" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg></div>
+        <svg class="illo" viewBox="0 0 240 160" aria-hidden="true">
+          <g class="p"><path d="M14 140H226C218 150 202 154 186 154H54C38 154 22 150 14 140Z" class="w o"/></g>
+          <g class="p"><rect x="29" y="124" width="50" height="14" rx="5" class="t o"/><path d="M54 40V124" class="o"/><circle cx="54" cy="40" r="4.5" class="d"/><circle cx="54" cy="70" r="15" class="v o"/><circle cx="54" cy="60" r="4" class="r"/><circle cx="54" cy="105" r="17" class="v o"/><path d="M42 100A13 13 0 0 1 50 93" class="h"/></g>
+          <g class="p"><rect x="95" y="124" width="50" height="14" rx="5" class="t o"/><path d="M120 22V124" class="o"/><circle cx="120" cy="22" r="4.5" class="d"/><circle cx="120" cy="50" r="15" class="b o"/><path d="M109 47A12 12 0 0 1 116 40" class="h"/><rect x="101" y="66" width="38" height="22" rx="2" class="w o"/><rect x="101" y="90" width="38" height="32" rx="2" class="t o"/><circle cx="112" cy="101" r="3" class="r"/><circle cx="127" cy="110" r="4" class="r"/></g>
+          <g class="p"><rect x="161" y="124" width="50" height="14" rx="5" class="t o"/><path d="M164 124C164 98 208 98 208 124Z" class="b o"/><path d="M172 116C178 106 194 106 200 116M178 122C182 116 190 116 194 122" class="h"/><circle cx="186" cy="98" r="9" class="w o"/><path d="M186 90C184 74 194 64 208 62C208 78 200 88 186 90Z" class="d"/><path d="M189 86L203 67" class="h"/></g>
+        </svg>
         <h2 id="first">Nibbles</h2>
         <ul>
           <li>
@@ -61,7 +61,12 @@
       </section>
 
       <section class="course" aria-labelledby="second">
-        <div class="glasses" aria-hidden="true"><svg class="b" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="c" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg></div>
+        <svg class="illo" viewBox="0 0 240 160" aria-hidden="true">
+          <g class="p"><path d="M30 140H210C202 150 186 154 170 154H70C54 154 38 150 30 140Z" class="w o"/></g>
+          <g class="p"><path d="M44 76H196C196 118 166 140 120 140S44 118 44 76Z" class="b o"/><path d="M52 92H188M62 108H178" class="h"/></g>
+          <g class="p"><ellipse cx="120" cy="76" rx="76" ry="13" class="t o"/><path d="M92 77C102 71 112 83 122 77S138 73 144 78" class="o thin"/><path d="M144 78C146 70 156 68 164 72C160 81 152 83 144 78Z" class="v"/></g>
+          <g class="p"><path d="M92 52C84 42 100 34 92 22M120 48C112 36 128 26 120 12M148 52C140 42 156 34 148 22" class="s"/></g>
+        </svg>
         <h2 id="second">Starters</h2>
         <ul>
           <li>
@@ -77,7 +82,12 @@
       </section>
 
       <section class="course arch" aria-labelledby="third">
-        <div class="glasses" aria-hidden="true"><svg class="c" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="a" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="b" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg></div>
+        <svg class="illo" viewBox="0 0 240 160" aria-hidden="true">
+          <g class="p"><path d="M8 140H232C224 150 208 154 192 154H48C32 154 16 150 8 140Z" class="w o"/></g>
+          <g class="p"><path d="M50 140C46 84 78 44 120 44S194 84 190 140Z" class="d o"/><path d="M120 58V112M104 62C98 74 96 90 98 104M136 62C142 74 144 90 142 104" class="h"/></g>
+          <g class="p"><path d="M46 74L28 42" class="o bone"/><path d="M46 74L28 42" class="bone2"/><circle cx="32" cy="38" r="6.5" class="w o"/><circle cx="22" cy="43" r="6.5" class="w o"/><path d="M82 122C90 92 64 66 48 66S26 88 36 106S68 134 82 122Z" class="b o"/><path d="M42 80C37 88 39 98 45 104" class="h"/><path d="M194 74L212 42" class="o bone"/><path d="M194 74L212 42" class="bone2"/><circle cx="208" cy="38" r="6.5" class="w o"/><circle cx="218" cy="43" r="6.5" class="w o"/><path d="M158 122C150 92 176 66 192 66S214 88 204 106S172 134 158 122Z" class="b o"/><path d="M198 80C203 88 201 98 195 104" class="h"/></g>
+          <g class="p"><circle cx="92" cy="133" r="8" class="v o"/><circle cx="111" cy="133" r="8" class="t o"/><circle cx="130" cy="133" r="8" class="v o"/><circle cx="149" cy="133" r="8" class="t o"/><path d="M84 133C70 118 54 122 46 134C58 144 74 142 84 133Z" class="w o"/><path d="M158 133C172 118 188 122 196 134C184 144 168 142 158 133Z" class="w o"/></g>
+        </svg>
         <h2 id="third">Mains</h2>
         <ul>
           <li>
@@ -97,7 +107,12 @@
       </section>
 
       <section class="course" aria-labelledby="fourth">
-        <div class="glasses" aria-hidden="true"><svg class="b" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="c" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="b" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg><svg class="a" viewBox="-3 -3 72 72"><use href="#coupe" x="-3" y="-3" width="72" height="72"/></svg></div>
+        <svg class="illo" viewBox="0 0 240 160" aria-hidden="true">
+          <g class="p"><path d="M34 140H206C198 150 182 154 166 154H74C58 154 42 150 34 140Z" class="w o"/></g>
+          <g class="p"><circle cx="120" cy="90" r="52" class="d o"/><circle cx="88" cy="108" r="3.5" class="r"/><circle cx="106" cy="122" r="3.5" class="r"/><circle cx="128" cy="112" r="3.5" class="r"/><circle cx="150" cy="106" r="3.5" class="r"/><circle cx="142" cy="128" r="3.5" class="r"/></g>
+          <g class="p"><path d="M69 82C72 56 94 38 120 38S168 56 171 82C171 92 158 92 157 82C156 74 146 76 146 86V94C146 104 132 104 132 94V86C132 78 121 78 120 87C119 96 107 96 106 87C105 77 95 77 94 86C93 98 81 96 81 86C80 90 69 92 69 82Z" class="w o"/></g>
+          <g class="p"><path d="M116 32C112 24 106 24 103 17C97 21 91 18 85 11C82 17 75 17 68 14C71 21 70 27 67 32C74 31 79 34 83 39C88 34 95 35 100 40C104 35 110 34 116 32Z" class="v o"/><path d="M110 31L77 22" class="h"/><path d="M124 32C128 24 134 24 137 17C143 21 149 18 155 11C158 17 165 17 172 14C169 21 170 27 173 32C166 31 161 34 157 39C152 34 145 35 140 40C136 35 130 34 124 32Z" class="v o"/><path d="M130 31L163 22" class="h"/><circle cx="112" cy="34" r="7" class="b o"/><circle cx="128" cy="34" r="7" class="b o"/><circle cx="120" cy="24" r="7" class="b o"/></g>
+        </svg>
         <h2 id="fourth">Pudding</h2>
         <ul>
           <li>
@@ -114,6 +129,12 @@
 
 <div class="flutes" aria-hidden="true"></div>
 <section class="drinks" aria-labelledby="drinks">
+  <svg class="illo" viewBox="0 0 240 160" aria-hidden="true">
+          <g class="p"><path d="M92 62H148L140 154H100Z" class="b o"/><path d="M108 76L111 140M120 76V140M132 76L129 140" class="h"/></g>
+          <g class="p"><path d="M88 62C88 42 102 32 108 32H132C138 32 152 42 152 62Z" class="v o"/><rect x="106" y="10" width="28" height="22" rx="5" class="t o"/></g>
+          <g class="p"><circle cx="186" cy="124" r="28" class="b o"/><circle cx="186" cy="124" r="21" class="t"/><path d="M186 124L206.0 124.0M186 124L200.1 138.1M186 124L186.0 144.0M186 124L171.9 138.1M186 124L166.0 124.0M186 124L171.9 109.9M186 124L186.0 104.0M186 124L200.1 109.9" class="seg"/></g>
+          <g class="p"><path d="M60 154C34 146 24 124 30 100C54 106 68 128 60 154Z" class="v o"/><path d="M56 146C48 134 40 120 36 108" class="h"/></g>
+        </svg>
   <h2 id="drinks">To drink</h2>
   <ul>
     <li><h3>Drink name</h3><p>What’s in the glass.</p></li>
@@ -132,12 +153,12 @@
 
 <script>
 {
-  const rows = document.querySelectorAll('.glasses');
+  const illos = document.querySelectorAll('.illo');
   if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
     const seen = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     }), { rootMargin: '0px 0px -12% 0px' });
-    rows.forEach(r => { r.classList.add('wait'); seen.observe(r); });
+    illos.forEach(r => { r.classList.add('wait'); seen.observe(r); });
   }
 }
 </script>
