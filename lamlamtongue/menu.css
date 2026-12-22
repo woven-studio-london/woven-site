@@ -50,8 +50,6 @@ li p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
 .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 12px; }
 .tag { flex: none; width: 24px; height: 24px; color: var(--accent-text); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .veg { color: var(--accent-secondary); }
-.note { max-width: 520px; border: 1px solid var(--accent); padding: 20px 24px; text-wrap: balance; }
-.note strong { font-weight: 600; }
 
 /* The main course sits under the arch */
 .arch { max-width: 600px; background: var(--surface); border-radius: 300px 300px 0 0; padding: clamp(84px, 20vw, 120px) 28px 56px; position: relative; }
