@@ -1,0 +1,93 @@
+/* Lam Lam Tongue Christmas menu. Woven's Playful variant: every colour is a token from
+   woven-platform packages/tokens/src/variants.ts, under its token name. */
+@font-face { font-family: Limelight; src: url(fonts/Limelight-Regular.ttf); font-display: swap; }
+@font-face { font-family: Jost; src: url(../jtbf/fonts/Jost-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Jost; src: url(../jtbf/fonts/Jost-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: Jost; src: url(../jtbf/fonts/Jost-SemiBold.ttf); font-weight: 600; font-display: swap; }
+:root {
+  color-scheme: light;
+  --background: #f1e3e3; --surface: #fdf9f8; --text: #4a1220; --text-muted: #74414c;
+  --accent: #a3304a; --accent-text: #7a1f35; --accent-secondary: #4f2a5e; --tint-warm: #f5e4d8; --tint-highlight: #e8d0d3;
+  --band: #6b1a2e; --band-deep: #541323; --band-raised: #7d2539;
+  --on-dark: #fff; --on-dark-muted: #e3c3c8; --accent-on-dark: #f3dfe1;
+  --glass: var(--band-deep);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--background); color: var(--text); font: 400 18px/1.5 Jost, Futura, 'Century Gothic', sans-serif; text-align: center; }
+h1, h2 { font-family: Limelight, Broadway, Georgia, serif; font-weight: 400; text-transform: uppercase; margin: 0; line-height: 1; }
+h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+/* Glasses in the tower */
+.ln { fill: none; stroke: var(--glass); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.bowl { fill: var(--surface); }
+.liq { fill: var(--l, var(--accent)); }
+.a { --l: var(--accent-secondary); } .b { --l: var(--accent); } .c { --l: var(--tint-highlight); }
+
+/* Title page */
+.hero { --glass: var(--accent-on-dark); padding: 12px; color: var(--accent-on-dark);
+  background: repeating-conic-gradient(from -90deg at 50% 100%, var(--band) 0 7.5deg, var(--band-raised) 7.5deg 15deg); }
+.frame { border: 1px solid var(--accent-on-dark); padding: 4px; }
+.frame > div { border: 1px solid var(--accent-on-dark); min-height: calc(100svh - 58px); padding: clamp(28px, 5vh, 56px) 12px 0; display: flex; flex-direction: column; align-items: center; }
+h1 { font-size: clamp(52px, 17.5vw, 104px); }
+h1 span { display: block; }
+.sub { font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; color: var(--on-dark); margin-top: 14px; }
+.tower { display: block; flex: 1 1 300px; width: 100%; min-height: 300px; margin-top: 12px; overflow: visible; }
+.star { fill: var(--tint-warm); }
+.bub { fill: var(--accent-on-dark); }
+.pour { fill: none; stroke: var(--tint-warm); stroke-width: 3; stroke-linecap: round; }
+
+.flutes { height: 24px; border-block: 1px solid var(--accent); background: repeating-linear-gradient(90deg, transparent 0 9px, var(--accent) 9px 10px) center / 100% 16px no-repeat var(--background); }
+
+/* Courses */
+main { padding: clamp(56px, 9vw, 104px) 20px; display: grid; gap: clamp(72px, 10vw, 120px); justify-items: center; }
+.course { width: 100%; max-width: 1040px; }
+.course h2 { font-size: clamp(38px, 6vw, 60px); color: var(--accent); margin: 0 0 32px; }
+.course ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 24px; }
+.course li { flex: 0 1 340px; }
+h3 { font-size: 26px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+li p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 12px; }
+.tag { flex: none; width: 24px; height: 24px; color: var(--accent-text); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.veg { color: var(--accent-secondary); }
+
+/* The main course sits under the arch */
+.arch { max-width: 600px; background: var(--surface); border-radius: 300px 300px 0 0; padding: clamp(84px, 20vw, 120px) 28px 56px; position: relative; }
+.arch::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--accent); border-radius: 292px 292px 0 0; pointer-events: none; }
+.arch li { flex: 0 1 236px; }
+.arch li:first-child { flex: 0 0 100%; }
+.arch li:not(:first-child) { font-size: 16px; }
+.arch li:not(:first-child) h3 { font-size: 20px; }
+.arch li:first-child p { max-width: 380px; margin-inline: auto; }
+.arch li:first-child h3 { font-size: clamp(28px, 5vw, 36px); }
+/* The brand's double rule, between the main and its sides */
+.arch li:first-child::after { content: ''; display: block; width: 40px; height: 5px; margin: 32px auto 0; border-block: 1.5px solid var(--accent); }
+
+/* Drinks */
+.drinks { background: var(--band); color: var(--on-dark); padding: clamp(56px, 8vw, 88px) 20px 0; }
+.drinks h2 { font-size: clamp(38px, 6vw, 60px); color: var(--accent-on-dark); }
+.drinks ul { max-width: 760px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 48px; }
+.drinks li p, .drinks .tag { color: var(--on-dark-muted); }
+footer { max-width: 1040px; margin: clamp(56px, 8vw, 88px) auto 0; padding: 16px 0 24px; border-top: 1px solid var(--on-dark-muted); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 32px; color: var(--on-dark-muted); font-size: 16px; }
+.drinks .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; max-width: none; margin: 0; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend .tag { width: 20px; height: 20px; }
+footer a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: inherit; text-decoration: none; }
+footer a:hover { color: var(--on-dark); }
+footer a:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 4px; }
+footer a svg { width: 20px; height: 20px; }
+footer a svg * { stroke: currentColor; }
+
+@media (max-width: 599px) { .arch li { flex-basis: 100%; } }
+@media (min-width: 960px) { footer { justify-content: space-between; } }
+@media (min-width: 700px) { h1 { font-size: clamp(60px, 9.5vw, 136px); } h1 span { display: inline; } }
+
+/* Motion: the star lights, the tower fills row by row, then rests. */
+.motion .star { animation: pop .6s cubic-bezier(.22, .8, .3, 1) backwards; transform-origin: 160px 52px; }
+.motion .bub circle { animation: rise .8s cubic-bezier(.22, .8, .3, 1) var(--d) backwards; }
+.motion .tower .liq { animation: fill .5s ease-out var(--d) backwards; transform-box: fill-box; transform-origin: 50% 100%; }
+.motion .pour { stroke-dasharray: 1 1; animation: draw .45s ease-in var(--d) backwards; }
+@keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes fill { from { transform: scaleY(0); } }
+@keyframes draw { from { stroke-dasharray: 0 2; opacity: 0; } }

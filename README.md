@@ -145,3 +145,11 @@ keep its profile links the same as the footer's. Targets and findings live in HQ
 `google4fd2369caa05b2e2.html` proves to Google Search Console that the studio account owns the site: never
 delete it. `og.png` (1200 x 630) is the studio's link preview, a screenshot of `og.html`: edit that file,
 re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.html`.
+
+## Lam Lam Tongue menu
+
+`lamlamtongue/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue/`, in the **Playful** variant: colours are copied
+by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
+It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
+Each course is a `<section class="course">`; `arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.
+Diet and allergen tags are icons only (`.tags`), from the symbols at the top of the page, with the legend in the footer. Morris confirmed them on 2026-12-22; check them again if a recipe changes.
