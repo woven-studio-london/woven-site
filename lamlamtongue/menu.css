@@ -43,23 +43,29 @@ h1 span { display: block; }
 main { padding: clamp(56px, 9vw, 104px) 20px; display: grid; gap: clamp(72px, 10vw, 120px); justify-items: center; }
 .course { width: 100%; max-width: 1040px; }
 .course h2 { font-size: clamp(38px, 6vw, 60px); color: var(--accent); margin: 0 0 32px; }
-.course ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 48px; }
-.course li { flex: 0 1 290px; }
-h3 { font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.course ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 24px; }
+.course li { flex: 0 1 340px; }
+h3 { font-size: 26px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
 li p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
-li .tag { color: var(--accent-text); font-size: 16px; font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 12px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-text); font-size: 16px; font-weight: 500; }
+.tag svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.veg { color: var(--accent-secondary); }
+.note { max-width: 520px; border: 1px solid var(--accent); padding: 20px 24px; text-wrap: balance; }
+.note strong { font-weight: 600; }
 
 /* The main course sits under the arch */
 .arch { max-width: 600px; background: var(--surface); border-radius: 300px 300px 0 0; padding: clamp(84px, 20vw, 120px) 28px 56px; position: relative; }
 .arch::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--accent); border-radius: 292px 292px 0 0; pointer-events: none; }
 .arch ul { flex-direction: column; align-items: center; }
-.arch li { flex: none; max-width: 380px; }
+.arch li { flex: none; max-width: 420px; }
+.arch h3 { font-size: clamp(28px, 5vw, 36px); }
 
 /* Drinks */
 .drinks { background: var(--band); color: var(--on-dark); padding: clamp(56px, 8vw, 88px) 20px 0; }
 .drinks h2 { font-size: clamp(38px, 6vw, 60px); color: var(--accent-on-dark); }
 .drinks ul { max-width: 760px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 48px; }
-.drinks li p { color: var(--on-dark-muted); }
+.drinks li p, .drinks .tag { color: var(--on-dark-muted); }
 footer { margin-top: clamp(56px, 8vw, 88px); padding-bottom: 28px; }
 footer a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--on-dark-muted); font-size: 16px; text-decoration: none; }
 footer a:hover { color: var(--on-dark); }
