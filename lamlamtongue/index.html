@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#6b1a2e">
 <link rel="preload" href="fonts/Limelight-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="menu.css?v=4">
+<link rel="stylesheet" href="menu.css?v=5">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion')</script>
 </head>
 <body>
@@ -59,11 +59,13 @@
         <ul>
           <li>
             <h3>Snowman mozzarella bites</h3>
-            <p class="tags"><span class="tag veg"><svg aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</span> <span class="tag"><svg aria-hidden="true"><use href="#i-milk"/></svg>Milk</span></p>
+            <p>Little mozzarella balls, stacked into snowmen.</p>
+            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg></p>
           </li>
           <li>
             <h3>Christmas cucumber trees</h3>
-            <p class="tags"><span class="tag veg"><svg aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</span></p>
+            <p>Ribbons of cucumber, folded into tiny trees on sticks.</p>
+            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg></p>
           </li>
         </ul>
       </section>
@@ -73,12 +75,12 @@
         <ul>
           <li>
             <h3>Christmas wreath salad</h3>
-            <p>with cured meats</p>
+            <p>A ring of green leaves, dressed up with cured meats.</p>
           </li>
           <li>
             <h3>Reindeer baked Camembert</h3>
-            <p>served with sourdough</p>
-            <p class="tags"><span class="tag"><svg aria-hidden="true"><use href="#i-milk"/></svg>Milk</span> <span class="tag"><svg aria-hidden="true"><use href="#i-gluten"/></svg>Gluten</span></p>
+            <p>Warm, melting and wearing antlers. Served with sourdough for dipping.</p>
+            <p class="tags"><svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg></p>
           </li>
         </ul>
       </section>
@@ -88,7 +90,8 @@
         <ul>
           <li>
             <h3>Chef Martin’s beef Wellington</h3>
-            <p class="tags"><span class="tag"><svg aria-hidden="true"><use href="#i-gluten"/></svg>Gluten</span> <span class="tag"><svg aria-hidden="true"><use href="#i-egg"/></svg>Egg</span> <span class="tag"><svg aria-hidden="true"><use href="#i-milk"/></svg>Milk</span> <span class="tag"><svg aria-hidden="true"><use href="#i-mustard"/></svg>Mustard</span></p>
+            <p>Beef fillet and mushrooms, wrapped in golden puff pastry.</p>
+            <p class="tags"><svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Mustard"><title>Mustard</title><use href="#i-mustard"/></svg></p>
           </li>
         </ul>
       </section>
@@ -98,10 +101,12 @@
         <ul>
           <li>
             <h3>Goose fat roasted potatoes</h3>
+            <p>Crisp on the outside, fluffy in the middle.</p>
           </li>
           <li>
             <h3>Roasted Brussels sprouts</h3>
-            <p class="tags"><span class="tag veg"><svg aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</span></p>
+            <p>Roasted until the edges turn crisp and a little sweet.</p>
+            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg></p>
           </li>
         </ul>
       </section>
@@ -111,7 +116,8 @@
         <ul>
           <li>
             <h3>Matcha cheesecake</h3>
-            <p class="tags"><span class="tag veg"><svg aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</span> <span class="tag"><svg aria-hidden="true"><use href="#i-milk"/></svg>Milk</span> <span class="tag"><svg aria-hidden="true"><use href="#i-gluten"/></svg>Gluten</span> <span class="tag"><svg aria-hidden="true"><use href="#i-egg"/></svg>Egg</span></p>
+            <p>Creamy green tea cheesecake, just sweet enough.</p>
+            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg></p>
           </li>
         </ul>
       </section>
@@ -125,16 +131,27 @@
   <ul>
           <li>
             <h3>Mulled wine</h3>
-            <p class="tags"><span class="tag"><svg aria-hidden="true"><use href="#i-sulphites"/></svg>Sulphites</span></p>
+            <p>Red wine, warmed slowly with orange and spices.</p>
+            <p class="tags"><svg class="tag" role="img" aria-label="Sulphites"><title>Sulphites</title><use href="#i-sulphites"/></svg></p>
           </li>
   </ul>
-  <footer><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <footer>
+    <ul class="legend" aria-label="What the icons mean">
+      <li><svg class="tag" aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</li>
+      <li><svg class="tag" aria-hidden="true"><use href="#i-milk"/></svg>Milk</li>
+      <li><svg class="tag" aria-hidden="true"><use href="#i-gluten"/></svg>Gluten</li>
+      <li><svg class="tag" aria-hidden="true"><use href="#i-egg"/></svg>Egg</li>
+      <li><svg class="tag" aria-hidden="true"><use href="#i-mustard"/></svg>Mustard</li>
+      <li><svg class="tag" aria-hidden="true"><use href="#i-sulphites"/></svg>Sulphites</li>
+    </ul>
+    <a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <!-- Woven Studio favicon: the Crown in one ink (brand.md: mono under 24px). brand-navy on light browser chrome, on-dark on dark. -->
   
   <g fill="none" stroke-width="4" stroke-linecap="butt">
     <path d="M8 4V26M8 34V44M16 22V44M24 12V26M24 34V44M32 22V44M40 4V26M40 34V44M2 30H12M20 30H28M36 30H46"/>
   </g>
-</svg><span>Made by Woven Studio</span></a></footer>
+</svg><span>Made by Woven Studio</span></a>
+  </footer>
 </section>
 
 </body>

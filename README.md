@@ -152,4 +152,4 @@ re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.ht
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
 It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
 Each course is a `<section class="course">`; `arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.
-Diet and allergen tags are icon plus word (`.tags`), from the symbols at the top of the page. They were filled in from the usual recipes: change them when the cook confirms the ingredients.
+Diet and allergen tags are icons only (`.tags`), from the symbols at the top of the page, with the legend in the footer. They were filled in from the usual recipes: change them when the cook confirms the ingredients.
