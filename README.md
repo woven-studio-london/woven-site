@@ -153,3 +153,4 @@ by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`,
 It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
 Each course is a `<section class="course">`; `arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.
 Diet and allergen tags are icons only (`.tags`), from the symbols at the top of the page, with the legend in the footer. Morris confirmed them on 2026-12-22; check them again if a recipe changes.
+The link preview `lamlamtongue/og.png` (1200 x 630) is a screenshot of `og.html` and names no event, so other Lam Lam Tongue pages can use it. Bump `?v=` on `og:image` when it is re-rendered.
