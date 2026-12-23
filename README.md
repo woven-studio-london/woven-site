@@ -1,7 +1,7 @@
 # woven-site
 
 The Woven Studio landing page, in English (`index.html`) and Traditional Chinese (`zh-hant/index.html`),
-the founder's photo and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
+the founders' photos and a vendored copy of the Woven Studio design system in `ds/`. No build step and no
 third-party requests: the fonts are self-hosted.
 
 ## Design system
@@ -62,7 +62,8 @@ sheet, drawn as you scroll (`studio.js`); blocks marked `.over` sit on the threa
    centred. To add a work, add an `<li>` to `.works` in both pages.
 3. II, how we work: the Crown as a diagram. The weft is our three principles, the warps our five disciplines;
    hovering one lights its thread. Below 900px the diagram becomes two lists, each item with a small mark.
-4. III, the founder.
+4. III, the founders: one row each, either side of the thread; the second row (`.founder.flip`) swaps sides. Morris has no
+   portrait yet, so a Crown placeholder holds his place: replace the `figure.placeholder` in both pages with `photos/morris-wong.jpg`.
 5. IV, the closing sheet: contact, socials and the studio lockup.
 
 Without JavaScript or with reduced motion nothing animates: the head sets `html.motion` only when motion is welcome.
