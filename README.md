@@ -62,8 +62,8 @@ sheet, drawn as you scroll (`studio.js`); blocks marked `.over` sit on the threa
    centred. To add a work, add an `<li>` to `.works` in both pages.
 3. II, how we work: the Crown as a diagram. The weft is our three principles, the warps our five disciplines;
    hovering one lights its thread. Below 900px the diagram becomes two lists, each item with a small mark.
-4. III, the founders: one row each, either side of the thread; the second row (`.founder.flip`) swaps sides. Morris has no
-   portrait yet, so a Crown placeholder holds his place: replace the `figure.placeholder` in both pages with `photos/morris-wong.jpg`.
+4. III, the founders: one row each, either side of the thread; the second row (`.founder.flip`) swaps sides. Portraits are
+   640px square and black and white in the file itself (`photos/`).
    Each founder has a LinkedIn link under their line (`a.profile`).
 5. IV, the closing sheet: contact, socials and the studio lockup.
 
