@@ -150,15 +150,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
 /* III. The founders: portrait one side of the thread, a few words the other; the second founder (.flip) swaps sides. */
 .founder { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(56px, 8vw, 112px); align-items: center; max-width: 1040px; margin: clamp(40px, 7vh, 72px) auto 0; text-align: left; }
-.founder figure { position: relative; z-index: 2; margin: 0; justify-self: end; width: min(100%, 380px); padding: 12px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+.founder figure { position: relative; z-index: 2; margin: 0; justify-self: end; width: min(100%, 240px); padding: 8px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
 .founder img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
 .founder + .founder { margin-top: clamp(48px, 8vh, 88px); }
 .founder.flip figure { order: 2; justify-self: start; }
-.founder.flip p { justify-self: end; }
+.founder.flip .words { justify-self: end; }
 .founder .placeholder { display: grid; place-items: center; aspect-ratio: 1; }
 .founder .placeholder::before { content: ""; grid-area: 1 / 1; width: 100%; height: 100%; background: var(--brand-navy); border-radius: var(--radius-md); }
 .founder .placeholder .n-mark { grid-area: 1 / 1; position: relative; width: 38%; height: 38%; }
-.founder p { position: relative; z-index: 2; margin: 0; max-width: 22em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: var(--charcoal); }
+.founder .words { position: relative; z-index: 2; max-width: 22em; font-size: clamp(19px, 1.7vw, 24px); }
+.founder p { margin: 0; line-height: 1.45; color: var(--charcoal); }
+.founder .profile { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--brand-navy); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+.founder .profile:hover { color: var(--brass-deep); }
+.founder .profile svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--brass-deep); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- IV, the closing sheet: the thread arrives at its plate and the rays open downwards ---------- */
 .close { padding: 0 clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px); }
@@ -208,9 +212,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .card { padding: 18px; gap: 16px; } .card .icon { width: 52px; height: 52px; border-radius: 12px; }
   .block { padding-inline: 4px; }
   .founder { grid-template-columns: 1fr; row-gap: 20px; justify-items: center; text-align: center; }
-  .founder figure, .founder.flip figure { order: 0; justify-self: center; width: min(100%, 300px); }
-  .founder.flip p { justify-self: center; }
-  .founder p { background: var(--ground); padding: 8px 12px; }
+  .founder figure, .founder.flip figure { order: 0; justify-self: center; width: min(100%, 200px); }
+  .founder.flip .words { justify-self: center; }
+  .founder .words { background: var(--ground); padding: 8px 12px; }
 }
 @media (max-width: 520px) {
   .frame .t, .frame .b { left: 40px; right: 40px; } .frame .l, .frame .r { top: 40px; bottom: 40px; }
