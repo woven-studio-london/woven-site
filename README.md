@@ -62,9 +62,10 @@ sheet, drawn as you scroll (`studio.js`); blocks marked `.over` sit on the threa
    centred. To add a work, add an `<li>` to `.works` in both pages.
 3. II, how we work: the Crown as a diagram. The weft is our three principles, the warps our five disciplines;
    hovering one lights its thread. Below 900px the diagram becomes two lists, each item with a small mark.
-4. III, the founders: one row each, either side of the thread; the second row (`.founder.flip`) swaps sides. Portraits are
-   640px square and black and white in the file itself (`photos/`).
-   Each founder has a LinkedIn link under their line (`a.profile`).
+4. III, the founders: "Where people meet technology." Christine (the human thread) sits one side of the spine and Morris
+   (the technical thread) the other, each an `article.founder` with portrait, name, a short line and a LinkedIn link
+   (`a.profile`); the `.meet` line closes the section on the thread. Portraits are 640px square and black and white in
+   the file itself (`photos/`).
 5. IV, the closing sheet: contact, socials and the studio lockup.
 
 Without JavaScript or with reduced motion nothing animates: the head sets `html.motion` only when motion is welcome.
