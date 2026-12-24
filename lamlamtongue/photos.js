@@ -1,36 +1,84 @@
-import { address, api, el, memory } from './api.js?v=1';
+import { el, memory } from './api.js?v=2';
+import { ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=1';
 
+const PART = 40;
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+async function each(items, together, work) {
+  const waiting = items.entries();
+  await Promise.all(Array.from({ length: together }, async () => { for (const [i, item] of waiting) await work(item, i); }));
+}
 const photos = (n) => (n === 1 ? '1 photo' : `${n} photos`);
 
 export async function photoWall(root, event, codes) {
-  const path = `/events/${event.slug}/photos`;
   let as, list, failure;
   for (const code of codes) {
-    try { list = await api('GET', path, { as: code }); as = code; break; } catch (e) { failure = e; if (e.status !== 401) break; }
+    try { list = await ask('list', { event: event.slug, as: code }); as = code; break; } catch (e) { failure = e; if (e.status !== 401) break; }
   }
   const title = event.phase === 'night' ? 'Get this down you, then get it on camera' : 'The leftovers';
   if (!list) {
-    const open = (await api('GET', '/public').catch(() => [])).filter((p) => p.event === event.slug);
+    const open = await ask('public', { event: event.slug }).catch(() => []);
     root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
-      open.length > 0 && el('div', { class: 'wall' }, open.map((p, i) => el('img', { class: 'shot', src: address(`/public/${p.id}`), width: p.width, height: p.height, loading: 'lazy', alt: `${event.title}, photo ${i + 1}` }))),
+      open.length > 0 && el('div', { class: 'wall' }, open.map((p, i) => el('img', { class: 'shot', src: jpegUrl(p), alt: `${event.title}, photo ${i + 1}` }))),
       el('p', { class: 'lead' }, !failure || failure.status === 401 ? 'The rest are for the people who were there. Open the link Lam sent you to see them, download them and add your own.' : failure.message)));
     return;
   }
   const isHost = as === memory.get('host');
   const chosen = new Set();
   let choosing = false;
+  let saving = false;
+  let part = 0;
+  const full = async (p) => toBlob(await ask('photo', { event: event.slug, as, id: p.id }));
+  // Previews arrive in batches, for the photos near the screen.
+  const previews = new Map();
+  const wanted = new Set();
+  let flush;
+  const near = new IntersectionObserver((seen) => {
+    for (const s of seen) if (s.isIntersecting) { near.unobserve(s.target); if (!previews.has(s.target.dataset.id)) wanted.add(s.target.dataset.id); }
+    clearTimeout(flush);
+    flush = setTimeout(() => {
+      const ids = [...wanted];
+      wanted.clear();
+      for (let i = 0; i < ids.length; i += 12) loadPreviews(ids.slice(i, i + 12));
+    }, 120);
+  }, { rootMargin: '600px' });
+  async function loadPreviews(ids) {
+    let got = {};
+    try { got = await ask('previews', { event: event.slug, as, ids }); } catch { /* The photo still opens. */ }
+    for (const id of ids) {
+      if (got[id]) previews.set(id, jpegUrl(got[id]));
+      const img = wall.querySelector(`[data-id="${id}"]`);
+      if (img && got[id]) img.src = previews.get(id);
+    }
+  }
   const wall = el('div', { class: 'wall' });
   const empty = el('div', { class: 'empty' }, el('h3', {}, 'Nothing here yet'), el('p', {}, 'Go first. Blurry is fine.'));
   const count = el('p', { class: 'count' });
   const message = el('p', { class: 'msg', role: 'status' });
-  const choose = el('button', { class: 'btn quiet small', onclick: () => { choosing = !choosing; chosen.clear(); draw(); } });
+  const choose = el('button', { class: 'btn quiet small', onclick: () => { choosing = !choosing; part = 0; chosen.clear(); draw(); } });
   const download = el('button', { class: 'btn small', onclick: async () => {
-    download.disabled = true;
-    message.textContent = '';
+    const wanted = choosing ? list.filter((p) => chosen.has(p.id)) : list;
+    // Phones run out of memory on a huge zip, so a long list comes in parts.
+    const parts = Math.ceil(wanted.length / PART);
+    if (part >= parts) part = 0;
+    const from = part * PART;
+    const batch = wanted.slice(from, from + PART);
+    saving = true;
+    draw();
     try {
-      const { path: file } = await api('POST', `/events/${event.slug}/downloads`, { as, body: choosing ? { ids: [...chosen] } : {} });
-      location.href = address(file);
+      const files = new Array(batch.length);
+      let done = 0;
+      message.textContent = `Getting photo 1 of ${batch.length}. Keep this page open.`;
+      await each(batch, 3, async (p, i) => {
+        files[i] = { name: `lam-lam-tongue-${String(from + i + 1).padStart(3, '0')}.jpg`, blob: await full(p) };
+        done += 1;
+        message.textContent = `Got ${done} of ${batch.length}. Keep this page open.`;
+      });
+      saveFile(await zip(files), `lam-lam-tongue-${event.slug}${parts > 1 ? `-${part + 1}` : ''}.zip`);
+      part += 1;
+      message.textContent = part < parts ? `Part ${part} of ${parts} is saved. Press again for the next one.` : `${photos(wanted.length)} saved.`;
+      if (part >= parts) part = 0;
     } catch (e) { message.textContent = e.message; }
+    saving = false;
     draw();
   } });
 
@@ -49,7 +97,11 @@ export async function photoWall(root, event, codes) {
     for (const [i, f] of files.entries()) {
       message.textContent = `Adding photo ${i + 1} of ${files.length}. Keep this page open.`;
       try {
-        list.push(await api('POST', path, { as, body: f, headers: { 'content-type': 'application/octet-stream', 'x-credit': encodeURIComponent(credit.value.trim()) } }));
+        const ready = await prepare(f);
+        const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+        const saved = await ask('add', { event: event.slug, as, id, credit: credit.value.trim(), ...ready });
+        previews.set(id, jpegUrl(ready.small));
+        list.push(saved);
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
     }
@@ -60,7 +112,7 @@ export async function photoWall(root, event, codes) {
 
   const big = el('img', { alt: '' });
   const by = el('p');
-  const save = el('a', {}, 'Download');
+  const save = el('button', { class: 'link' }, 'Download');
   const remove = el('button', { class: 'link' });
   const pick = el('button', { class: 'link' });
   const viewer = el('dialog', { 'aria-label': 'Photo' },
@@ -68,22 +120,36 @@ export async function photoWall(root, event, codes) {
     el('div', { class: 'stage' }, big),
     el('div', { class: 'bar' }, el('button', { class: 'link', onclick: () => step(-1) }, 'Previous'), save, pick, remove, el('button', { class: 'link', onclick: () => step(1) }, 'Next')));
   let at = 0;
+  let shown = '';
   const step = (n) => show((at + n + list.length) % list.length);
   viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   function show(i) {
     at = i;
     const p = list[i];
-    big.src = address(`/photos/${p.id}/full`);
+    // The preview shows at once and the full photo replaces it when it arrives.
+    big.src = previews.get(p.id) ?? '';
+    const ready = full(p);
+    ready.then((blob) => {
+      if (list[at] !== p) return;
+      URL.revokeObjectURL(shown);
+      shown = URL.createObjectURL(blob);
+      big.src = shown;
+    }).catch((e) => { if (list[at] === p) by.textContent = e.message; });
     big.alt = p.credit ? `Photo by ${p.credit}` : 'Party photo';
     by.textContent = `${i + 1} of ${list.length}${p.credit ? `, by ${p.credit}` : ''}`;
-    save.href = address(`/photos/${p.id}/full?download`);
+    save.disabled = false;
+    save.onclick = async () => {
+      save.disabled = true;
+      try { saveFile(await ready, `lam-lam-tongue-${p.id.slice(0, 6)}.jpg`); } catch (e) { by.textContent = e.message; }
+      save.disabled = false;
+    };
     let sure = false;
     remove.hidden = !p.mine;
     remove.textContent = 'Remove';
     remove.onclick = async () => {
       if (!sure) { sure = true; remove.textContent = 'Remove for everyone?'; return; }
       try {
-        await api('DELETE', `/photos/${p.id}`, { as });
+        await ask('remove', { event: event.slug, as, id: p.id });
         list = list.filter((x) => x !== p);
         chosen.delete(p.id);
         viewer.close();
@@ -96,7 +162,7 @@ export async function photoWall(root, event, codes) {
     pick.textContent = p.public ? 'Make private' : 'Make public';
     pick.onclick = async () => {
       if (!p.public && !checked) { checked = true; pick.textContent = 'No faces? Make public'; return; }
-      try { Object.assign(p, await api('PATCH', `/host/photos/${p.id}`, { as, body: { public: !p.public, noFaces: checked } })); show(i); draw(); } catch (e) { by.textContent = e.message; }
+      try { Object.assign(p, await ask('share', { event: event.slug, as, id: p.id, public: !p.public, noFaces: checked })); show(i); draw(); } catch (e) { by.textContent = e.message; }
     };
     if (!viewer.open) viewer.showModal();
   }
@@ -107,12 +173,15 @@ export async function photoWall(root, event, codes) {
     wall.classList.toggle('choosing', choosing);
     wall.replaceChildren(...list.map((p, i) => el('button', {
       class: 'shot', 'aria-pressed': choosing ? String(chosen.has(p.id)) : null,
-      onclick: () => { if (!choosing) return show(i); chosen.has(p.id) ? chosen.delete(p.id) : chosen.add(p.id); draw(); wall.children[i].focus(); },
-    }, el('img', { src: address(`/photos/${p.id}/small`), width: p.width, height: p.height, loading: 'lazy', alt: p.credit ? `Photo ${i + 1} by ${p.credit}` : `Photo ${i + 1}` }), isHost && p.public && el('span', { class: 'flag' }, 'Public'), el('span', { class: 'tick', 'aria-hidden': 'true' }))));
+      onclick: () => { if (!choosing) return show(i); part = 0; chosen.has(p.id) ? chosen.delete(p.id) : chosen.add(p.id); draw(); wall.children[i].focus(); },
+    }, el('img', { 'data-id': p.id, src: previews.get(p.id) ?? BLANK, width: p.width, height: p.height, alt: p.credit ? `Photo ${i + 1} by ${p.credit}` : `Photo ${i + 1}` }), isHost && p.public && el('span', { class: 'flag' }, 'Public'), el('span', { class: 'tick', 'aria-hidden': 'true' }))));
     count.textContent = choosing ? `${chosen.size} chosen` : photos(list.length);
     choose.textContent = choosing ? 'Done' : 'Choose photos';
-    download.textContent = choosing ? 'Download chosen' : 'Download all';
-    download.disabled = choosing && !chosen.size;
+    download.textContent = saving ? 'Getting photos' : part ? `Download part ${part + 1}` : choosing ? 'Download chosen' : 'Download all';
+    download.disabled = saving || (choosing && !chosen.size);
+    choose.disabled = saving;
+    near.disconnect();
+    for (const img of wall.querySelectorAll('[data-id]')) if (!previews.has(img.dataset.id)) near.observe(img);
   }
   const tools = el('div', { class: 'tools' }, count, choose, download);
   root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
