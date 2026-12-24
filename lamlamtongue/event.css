@@ -135,7 +135,7 @@ img.shot { cursor: default; height: auto; }
 .foot { background: var(--band); color: var(--on-dark-muted); padding: clamp(56px, 7vw, 72px) 20px 40px; text-align: left; }
 .foot footer { display: block; margin: 0 auto; padding: 0; border: 0; }
 .foot-mark { display: block; width: clamp(112px, 16vw, 168px); height: auto; }
-.signoff { margin-top: clamp(40px, 5vw, 56px); padding-top: 32px; border-top: 1px solid rgb(227 195 200 / .35); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 24px; }
+.signoff { margin-top: clamp(40px, 5vw, 56px); padding-top: 32px; border-top: 1px solid rgb(227 195 200 / .35); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px 24px; }
 .foot .lockup { display: grid; justify-items: start; gap: 12px; }
 .lockup small { font-size: 15px; color: var(--on-dark-muted); }
 .lockup-row { display: flex; align-items: center; gap: 14px; }
@@ -147,9 +147,9 @@ img.shot { cursor: default; height: auto; }
 .foot-contact { display: grid; gap: 4px; justify-items: start; }
 .foot-label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
 .foot-email, .signoff-meta a { min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.foot-socials { display: flex; gap: 4px; margin-left: -11px; }
+.foot-socials { display: flex; gap: 4px; margin: 16px 0 0 47px; }
 .foot-socials a { width: 44px; min-height: 44px; justify-content: center; }
 .foot-socials svg { width: 22px; height: 22px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .foot-socials svg * { stroke: var(--on-dark-muted); }
 .foot-socials a:hover svg * { stroke: #fff; }
-.signoff-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 15px; }
+.signoff-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 15px; }
