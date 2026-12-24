@@ -151,6 +151,7 @@ re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.ht
 `lamlamtongue/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue/`, in the **Playful** variant: colours are copied
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
 It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
+Its logo is in `lamlamtongue/brand/`: the two-line logotype (the page title on narrow screens), the horizontal one (from 700 px), the lips-and-tongue mark and `icon.svg`, each drawn as vectors. `favicon.svg` is the mark with wider gaps for tab size; `apple-touch-icon.png` (180 px, square corners) is `icon.svg`. The tomato red (`#ee4b3a` on dark, `#e23b2e` on light) belongs to this brand, not to the Playful variant.
 Each course is a `<section class="course">`; `arch` puts one featured course under the arch. Bump `?v=` on `menu.css` when it changes.
 Diet and allergen tags are icons only (`.tags`), from the symbols at the top of the page, with the legend in the footer. Confirmed on 2026-12-22, and on 2026-12-24 for the changed dishes; check them again if a recipe changes.
 The link preview `lamlamtongue/og.png` (1200 x 630) is a screenshot of `og.html` and names no event, so other Lam Lam Tongue pages can use it. Bump `?v=` on `og:image` when it is re-rendered.
