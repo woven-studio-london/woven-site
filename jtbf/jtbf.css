@@ -18,11 +18,11 @@
   --brand-navy: #22402a; --brand-navy-deep: #183020; --brand-navy-mid: #2e5236;
   --brass: #a8cfa2; --brass-deep: #8fbf88; --on-brass: #22402a;
   --accent: #5a8a5c; --accent-text: #2f5d37;
-  --oxblood: #aa3824; --sage-deep: #2f5d37; --link-blue: #1f5c8a; --link-blue-pressed: #17476b;
+  --oxblood: #aa3824; --sage-deep: #2f5d37; --link-blue: #2f5d37; --link-blue-pressed: #22402a;
   --card-tint-champagne: #f2e3c4; --card-tint-blush: #f0d9cf; --card-tint-sage: #dce8d6; --card-tint-mist: #e4e6dc;
   --card-tint-powder: #d8e3e6; --card-tint-cream: #f5edda; --card-tint-brass: #cfe0c4; --card-tint-stone: #ebe5d8;
-  --canvas: #f8f4ea; --surface: #efe7d6; --surface-soft: #f3ede0;
-  --hairline: #e2d9c6; --hairline-soft: #ebe3d3; --hairline-strong: #8c8576;
+  --canvas: #f8f6ec; --surface: #eae8d7; --surface-soft: #f2f0e3;
+  --hairline: #d6d6c0; --hairline-soft: #e1e0ce; --hairline-strong: #5a8a5c;
   --ink-deep: #000000; --ink: #141414; --charcoal: #1f1f1d; --slate: #4a4740; --steel: #5e5a52; --stone: #a39b8b; --muted: #b5ad9c;
   --on-dark: #ffffff; --on-dark-muted: #c9d8c4;
   --semantic-success: #2f6b3d; --semantic-warning: #7f5310; --semantic-error: #a3262f;
