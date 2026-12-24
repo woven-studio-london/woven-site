@@ -5,8 +5,14 @@
    Marketing-page exceptions under HQ's ADR 0005; the logo is drawn large, split into bars and dot, and animated. */
 .o-title { margin: 0; font-family: var(--font-display); font-size: clamp(48px, 7.4vw, 104px); line-height: 0.98; letter-spacing: 0; }
 .o-nav { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 40px); color: var(--ink); }
-.o-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; text-decoration: none; font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; }
-.o-brand img { width: 32px; height: 32px; }
+.o-brand { display: flex; align-items: center; margin-right: auto; min-height: 44px; }
+/* The logo follows the ground behind it (brand guideline, "Logos"): deep green bars and ink name on light, sage and cream on green, one-colour white on red. */
+.o-brand svg { display: block; width: 132px; height: 40px; }
+@media (max-width: 600px) { .o-brand svg { width: 99px; height: 30px; } }
+.o-brand path, .o-brand circle { transition: fill 0.2s; }
+.lg-bars { fill: var(--brand-navy); } .lg-dot { fill: var(--oxblood); } .lg-name { fill: var(--ink); }
+.o-brand.on-green .lg-bars { fill: var(--brass); } .o-brand.on-green .lg-name { fill: var(--on-primary); }
+.o-brand.on-red :is(.lg-bars, .lg-dot, .lg-name) { fill: var(--on-dark); }
 .o-nav .lang a, .o-nav .lang span { color: inherit; opacity: 0.7; }
 .o-nav .lang [aria-current] { opacity: 1; }
 .o-nav .n-btn { height: 40px; padding-inline: 16px; font-size: 14px; font-weight: 600; }
