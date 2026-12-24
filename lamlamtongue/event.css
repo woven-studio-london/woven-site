@@ -26,8 +26,6 @@
 .jump a:hover { background: #fff; }
 .hero a:focus-visible, .foot a:focus-visible { outline: 3px solid #f8ece2; outline-offset: 4px; }
 .key { max-width: 1040px; margin: clamp(48px, 7vw, 72px) auto 0; padding: 0 0 32px; font-size: 16px; }
-.foot { background: var(--band); color: var(--on-dark-muted); padding: 0 20px; }
-.foot footer { margin-top: 0; justify-content: space-between; }
 
 /* Invitation */
 .invite { display: grid; gap: 40px; align-items: start; }
@@ -112,7 +110,6 @@ main.home { display: block; justify-items: normal; padding: 0 0 clamp(56px, 9vw,
 .past .link { display: inline-flex; align-items: center; }
 .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
 .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.foot .say { flex: 0 0 100%; color: #f8ece2; text-align: left; padding-top: 12px; }
 
 /* Host */
 main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }
@@ -132,3 +129,27 @@ main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }
 dialog :is(.link, a):focus-visible { outline-color: #f8ece2; }
 .shot .flag { position: absolute; left: 8px; bottom: 8px; padding: 4px 10px; background: var(--band); color: #f8ece2; font: 500 15px/1.3 Jost, sans-serif; }
 img.shot { cursor: default; height: auto; }
+
+/* Footer: laid out as JTBF's. The mark stays whole and in full colour, as the brand guideline asks. */
+@font-face { font-family: Federo; src: url(../ds/fonts/Federo-Regular.ttf); font-display: swap; }
+.foot { background: var(--band); color: var(--on-dark-muted); padding: clamp(56px, 7vw, 72px) 20px 40px; text-align: left; }
+.foot footer { display: block; margin: 0 auto; padding: 0; border: 0; }
+.foot-mark { display: block; width: clamp(112px, 16vw, 168px); height: auto; }
+.signoff { margin-top: clamp(40px, 5vw, 56px); padding-top: 32px; border-top: 1px solid rgb(227 195 200 / .35); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 24px; }
+.foot .lockup { display: grid; justify-items: start; gap: 12px; }
+.lockup small { font-size: 15px; color: var(--on-dark-muted); }
+.lockup-row { display: flex; align-items: center; gap: 14px; }
+.lockup .n-mark { width: 44px; height: 44px; fill: none; stroke-width: 4; }
+.lockup .n-mark-warp { stroke: #fff; }
+.lockup .n-mark-weft { stroke: var(--on-dark-muted); }
+.lockup .name { font: 400 28px/34px Federo, sans-serif; color: #fff; }
+.lockup .rule { width: 40px; height: 6px; margin-left: 58px; background: var(--on-dark-muted); }
+.foot-contact { display: grid; gap: 4px; justify-items: start; }
+.foot-label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.foot-email, .signoff-meta a { min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.foot-socials { display: flex; gap: 4px; margin-left: -11px; }
+.foot-socials a { width: 44px; min-height: 44px; justify-content: center; }
+.foot-socials svg { width: 22px; height: 22px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot-socials svg * { stroke: var(--on-dark-muted); }
+.foot-socials a:hover svg * { stroke: #fff; }
+.signoff-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 15px; }
