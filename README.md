@@ -156,7 +156,14 @@ re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.ht
 
 ## Lam Lam Tongue menu
 
-`lamlamtongue/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue/`, in the **Playful** variant: colours are copied
+Lam Lam Tongue's home is `lamlamtongue/index.html`; each event is its own page, `lamlamtongue-<event><year>/index.html`, sharing
+`lamlamtongue/menu.css`, `event.css` and the scripts beside them. An event page changes with the date: the invitation before, the menu on the
+day, the photos after. Guests and photos live in a separate private service (`woven-lamlamtongue`, at the address in each page's `llt-api`
+meta tag), never in this public repo; if it's down the menu still shows. `lamlamtongue/host/` is the host's page. `lamlamtongue/brand/index.html`
+is the public copy of the brand guideline, written by `lamlamtongue-brand/source/web.py`: edit the guideline, not this copy.
+To add an event, copy an event page, change `data-event`, and add its poster to the home page. Bump `?v=` when a script or stylesheet changes.
+
+The menu below was first a page of its own. `lamlamtongue-christmas2026/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue-christmas2026/`, in the **Playful** variant: colours are copied
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
 It is unlisted: no other page links to it, it is marked `noindex`, and it stays out of the sitemap.
 Its logo is in `lamlamtongue/brand/`: the two-line logotype (the page title on narrow screens), the horizontal one (from 700 px), the lips-and-tongue mark and `icon.svg`, each drawn as vectors. `favicon.svg` is the mark with wider gaps for tab size; `apple-touch-icon.png` (180 px, square corners) is `icon.svg`. The tomato red (`#ee4b3a` on dark, `#e23b2e` on light) belongs to this brand, not to the Playful variant.
