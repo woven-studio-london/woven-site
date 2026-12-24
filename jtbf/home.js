@@ -17,7 +17,7 @@
 
   var $ = function (s) { return stage.querySelector(s); };
   var sticky = $('.o-sticky'), hero = $('.o-hero'), copy = $('.o-copy'), mk = $('.o-mk svg'), cue = $('.o-cue'), red = $('.o-red'),
-    green = $('.o-green'), chart = $('.o-chart'), nav = $('.o-nav');
+    green = $('.o-green'), chart = $('.o-chart'), nav = $('.o-nav'), brand = $('.o-brand');
   var chips = [].slice.call(stage.querySelectorAll('.o-chip')), words = [].slice.call($('.o-say').children),
     panels = [].slice.call(stage.querySelectorAll('.o-panel'));
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); }, lerp = function (a, b, t) { return a + (b - a) * t; },
@@ -32,7 +32,7 @@
 
   var GA = 2.39996323, SPLIT = 0.42, CUTS = [0.13, 0.34, 0.52, 0.7, 0.88],
     HOPS = [[0.08, 0.2, 1, 0], [0.31, 0.39, 0, 1], [0.49, 0.57, 1, 2], [0.67, 0.75, 2, 3]];
-  var W, H, dot1, copyW = 0, copyH = 0, mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), running = false;
+  var W, H, dot1, logo, copyW = 0, copyH = 0, mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), running = false;
 
   function measure() {
     W = sticky.clientWidth; H = sticky.clientHeight;
@@ -40,6 +40,7 @@
     copyW = copy.offsetWidth; copyH = copy.offsetHeight;
     var r = mk.getBoundingClientRect(), s = r.width / 640, o = sticky.getBoundingClientRect();
     dot1 = { x: r.left - o.left + 490 * s, y: r.top - o.top + 150 * s, r: 150 * s }; copy.style.transform = t;
+    var l = brand.firstElementChild.getBoundingClientRect(); logo = { x: l.left - o.left + l.width / 2, y: l.top - o.top + l.height / 2, w: l.width, h: l.height };
   }
   // The chart at climb progress u: where each bar stands, how wide the bars are, and where the dot rests above bar i.
   function chartGeo(u) {
@@ -64,8 +65,9 @@
       var k = easeOut(clamp((t * 1000 - i * 30) / 900)), base = R0 + (rmax - R0) * Math.pow(i / N, 0.7), rr = base * z * k, a = i * GA + rot, d = base / rmax;
       var x = Math.cos(a) * rr * sx - tx * d * 40, y = Math.sin(a) * rr - ty * d * 40;
       chips[i].style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + ((0.35 + 0.75 * d) * Math.pow(z, 0.7) * k).toFixed(3) + ')';
-      // a chip that would sit on the copy (narrow screens) fades out until it has turned clear of it
-      chips[i].style.opacity = z < 1.3 && Math.abs(x) < copyW / 2 + 34 && Math.abs(y) < copyH / 2 + 34 ? 0 : 1;
+      // a chip that would sit on the copy (narrow screens) or the logo fades out until it has turned clear of it
+      var onCopy = z < 1.3 && Math.abs(x) < copyW / 2 + 34 && Math.abs(y) < copyH / 2 + 34, onLogo = Math.abs(x + W / 2 - logo.x) < logo.w / 2 + 48 && Math.abs(y + H / 2 - logo.y) < logo.h / 2 + 48;
+      chips[i].style.opacity = onCopy || onLogo ? 0 : 1;
     }
     var cf = seg(q, 0.02, 0.13), gone = cf > 0.5;
     copy.style.opacity = 1 - cf; copy.style.transform = 'translate(-50%,-50%) scale(' + (1 + cf * 0.25) + ')';
@@ -79,6 +81,8 @@
     red.style.visibility = landed ? 'hidden' : 'visible'; dot.style.visibility = landed ? 'visible' : 'hidden';
     var covered = q > 0.235; green.style.visibility = covered ? 'visible' : 'hidden'; hero.style.visibility = covered ? 'hidden' : 'visible';
     nav.classList.toggle('is-light', q > 0.14);
+    // the logo's colours change when the red circle reaches it, and again when the circle leaves it on green
+    var onRed = !landed && Math.hypot(logo.x - cx, logo.y - cy) < R; brand.classList.toggle('on-red', onRed); brand.classList.toggle('on-green', covered && !onRed);
     var wp = seg(q, 0.25, 0.55) * (words.length + 1);
     words.forEach(function (n, i) { n.classList.toggle('on', i < wp); });
     red.firstElementChild.style.opacity = 1 - seg(q, 0.57, 0.63);
