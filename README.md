@@ -106,6 +106,12 @@ When you change `jtbf.css` or `waitlist.js`, bump the `?v=` on their links in bo
   `waitlist.js` plays them one at a time, step 1 to 4 and round again, while the steps are on screen; the others show their poster. With reduced motion only the posters show. Both pages use the same clips.
 - **Before launch:** no prices and no exact launch date in public: "January 2027" / 「2027 年 1 月」 (Morris, 2026-11-26).
 
+## JTBF brand guideline
+
+`jtbf/brand/` is the public edition of the JTBF brand guideline (Morris, 2026-12-24), linked from the footer of both JTBF pages. It is built, not
+written by hand: change the words in `jtbf-brand/source/` (beside the repos), then run `node source/build.mjs && node source/site.mjs <this repo>`.
+The build leaves out internal notes and only uses pictures that have already been posted.
+
 ## JTBF legal and support pages
 
 `jtbf/privacy/`, `jtbf/terms/` and `jtbf/delete-account/` are written by `woven-jtbf` (`pnpm legal:pages ../woven-site`, from `src/legal/`):
