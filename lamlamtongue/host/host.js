@@ -1,0 +1,55 @@
+import { api, day, el, memory, pounds, seats, time } from '../api.js?v=1';
+
+const root = document.querySelector('#host');
+const key = new URLSearchParams(location.hash.slice(1)).get('key');
+if (key) { memory.set('host', key); history.replaceState(null, '', location.pathname); }
+const groups = [['requested', 'Waiting for your answer'], ['approved', 'Coming'], ['waitlist', 'Waiting list'], ['declined', 'Declined'], ['cancelled', 'Cancelled']];
+
+function signIn(problem) {
+  const input = el('input', { type: 'password', id: 'key', required: true, autocomplete: 'current-password' });
+  root.replaceChildren(el('h1', {}, 'Host page'), el('form', { class: 'card', style: 'max-width:480px;margin-top:24px', onsubmit: (e) => { e.preventDefault(); memory.set('host', input.value.trim()); load(); } },
+    el('div', { class: 'field' }, el('label', { for: 'key' }, 'Host key'), input), problem && el('p', { class: 'msg', role: 'alert' }, problem), el('div', { class: 'row' }, el('button', { class: 'btn' }, 'Open the guest list'))));
+}
+
+function guest(event, s, message) {
+  const send = async (body, done) => {
+    try {
+      const saved = await api('PATCH', `/host/seats/${s.id}`, { as: memory.get('host'), body });
+      await load(saved.status === 'approved' && !saved.emailed ? `${s.name} is approved, but the email didn’t send. Press “Send email again”.` : done);
+    } catch (e) { message.textContent = e.message; message.scrollIntoView({ block: 'center' }); await null; }
+  };
+  const button = (words, body, done, quiet) => el('button', { class: `btn small${quiet ? ' quiet' : ''}`, onclick: (e) => { e.target.disabled = true; send(body, done).finally(() => { e.target.disabled = false; }); } }, words);
+  const actions = s.status === 'cancelled' ? [] : [
+    s.status !== 'approved' && button('Approve', { status: 'approved' }, `${s.name} is in, and the address is on its way.`),
+    s.status === 'requested' && button('Waiting list', { status: 'waitlist' }, `${s.name} is on the waiting list.`, true),
+    s.status !== 'approved' && s.status !== 'declined' && button('Decline', { status: 'declined' }, `${s.name} is declined. They aren’t emailed.`, true),
+    s.status === 'approved' && event.costPence !== 0 && el('label', { class: 'check' }, el('input', { type: 'checkbox', ...(s.paid && { checked: true }), onchange: (e) => send({ paid: e.target.checked }, `${s.name} is marked as ${e.target.checked ? 'paid' : 'not paid'}.`) }), `Paid${event.costPence ? ` ${pounds(event.costPence * s.party)}` : ''}`),
+    s.status === 'approved' && button('Send email again', { resend: true }, `Email sent to ${s.name}.`, true),
+  ];
+  return el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${seats(s.party)}. ${s.email}`),
+    el('p', { class: s.dietary ? 'diet' : 'note' }, s.dietary ? `Can’t eat: ${s.dietary}` : 'No dietary needs listed'),
+    s.status === 'approved' && !s.emailed && el('p', { class: 'msg' }, 'Email not sent')), el('div', { class: 'do' }, actions));
+}
+
+async function load(done = '') {
+  if (!memory.get('host')) return signIn();
+  let events;
+  try { events = await api('GET', '/host/events', { as: memory.get('host') }); } catch (e) {
+    if (e.status === 401) memory.set('host', null);
+    return signIn(e.message);
+  }
+  const message = el('p', { class: 'msg', role: 'status' }, done);
+  root.replaceChildren(el('h1', {}, 'Host page'), message, ...events.map((e) => {
+    const coming = e.seats.filter((s) => s.status === 'approved');
+    const paid = coming.filter((s) => s.paid).reduce((n, s) => n + s.party, 0);
+    const heads = e.capacity - e.seatsLeft;
+    return el('section', {}, el('h2', {}, e.title), el('p', {}, `${day(e.starts)} at ${time(e.starts)}`),
+      e.registration && el('div', { class: 'sum' }, el('span', {}, el('b', {}, `${heads} of ${e.capacity}`), ' seats taken'), e.costPence !== 0 && el('span', {}, el('b', {}, `${paid} of ${heads}`), ' paid')),
+      el('div', { class: 'row' }, el('button', { class: 'btn quiet small', onclick: async () => {
+        try { await navigator.clipboard.writeText(e.photoLink); message.textContent = 'Photo link copied. Anyone with it can see and add photos.'; } catch { message.textContent = e.photoLink; }
+      } }, 'Copy photo link for guests'), el('a', { href: `/lamlamtongue-${e.slug}/` }, 'Open the event page')),
+      e.registration && !e.seats.length && el('p', { class: 'lead' }, 'No one has asked for a seat yet.'),
+      groups.map(([status, title]) => { const list = e.seats.filter((s) => s.status === status); return list.length ? [el('h3', {}, title), ...list.map((s) => guest(e, s, message))] : []; }));
+  }), el('div', { class: 'row' }, el('button', { class: 'link', onclick: () => { memory.set('host', null); signIn(); } }, 'Sign out on this device')));
+}
+load();

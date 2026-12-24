@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lam Lam Tongue: Christmas party menu</title>
-<meta name="description" content="What we're eating and drinking at the Lam Lam Tongue Christmas party.">
 <meta name="robots" content="noindex">
+<meta name="llt-api" content="https://lamlamtongue-api.wovenstudio.london">
+<meta name="theme-color" content="#6b1a2e">
+<title>Lam Lam Tongue</title>
+<meta name="description" content="A cosy private kitchen in west London for long dinners, clinking glasses and good company. Come hungry, leave full of memories.">
 <link rel="canonical" href="https://wovenstudio.london/lamlamtongue/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lam Lam Tongue">
@@ -19,29 +21,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<meta name="theme-color" content="#6b1a2e">
 <link rel="preload" href="fonts/Limelight-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="menu.css?v=10">
+<link rel="stylesheet" href="menu.css?v=11">
+<link rel="stylesheet" href="event.css?v=1">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion')</script>
+<script type="module" src="home.js?v=1"></script>
 </head>
 <body>
-<!-- Diet and allergen icons: Lucide (ISC), except mustard and sesame, drawn to match. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-v" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
-  <symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 2h8" /><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2" /><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /></symbol>
-  <symbol id="i-gluten" viewBox="0 0 24 24"><path d="M2 22 16 8" /><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /></symbol>
-  <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" /></symbol>
-  <symbol id="i-mustard" viewBox="0 0 24 24"><path d="M8 3h8v4H8z"/><path d="M8 7c-2 1-3 2.500-3 5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7c0-2.500-1-4-3-5"/><path d="M5 12h14"/><path d="M5 17h14"/></symbol>
-  <symbol id="i-sesame" viewBox="0 0 24 24"><path d="M12 3c2.5 2.7 3.5 4.7 3.5 6.500a3.500 3.500 0 0 1-7 0c0-1.800 1-3.800 3.500-6.500z"/><path d="M3 14c3.600 0 5.700.8 6.900 2.100a3.500 3.500 0 0 1-4.900 4.900C3.700 19.700 3 17.600 3 14z"/><path d="M21 14c-3.600 0-5.700.8-6.900 2.100a3.500 3.500 0 0 0 4.900 4.900c1.300-1.300 2-3.400 2-7z"/></symbol>
-  <symbol id="i-soya" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/></symbol>
-  <symbol id="i-sulphites" viewBox="0 0 24 24"><path d="M22 5V2l-5.89 5.89" /><circle cx="16.6" cy="15.89" r="3" /><circle cx="8.11" cy="7.4" r="3" /><circle cx="12.35" cy="11.65" r="3" /><circle cx="13.91" cy="5.85" r="3" /><circle cx="18.15" cy="10.09" r="3" /><circle cx="6.56" cy="13.2" r="3" /><circle cx="10.8" cy="17.44" r="3" /><circle cx="5" cy="19" r="3" /></symbol>
-</svg>
-
-<header class="hero">
+<header class="hero home-hero">
   <div class="frame"><div>
-      <h1><picture><source media="(min-width: 700px)" srcset="brand/logotype-horizontal-on-dark.svg?v=1" width="2316" height="410"><img src="brand/logotype-on-dark.svg?v=1" width="1020" height="720" alt="Lam Lam Tongue"></picture></h1>
-      <p class="sub">Christmas party menu</p>
-      <svg class="tower" viewBox="0 10 320 364" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A champagne tower stacked like a Christmas tree, with a star on top">
+    <h1 class="logo">
+      <picture><source media="(min-width: 700px)" srcset="brand/logotype-horizontal-on-dark-lips.svg"><img class="lips" src="brand/logotype-on-dark-lips.svg" alt="Lam Lam Tongue"></picture>
+      <span class="slot"><picture><source media="(min-width: 700px)" srcset="brand/logotype-horizontal-on-dark-tongue.svg"><img src="brand/logotype-on-dark-tongue.svg" alt=""></picture></span>
+    </h1>
+    <p class="welcome">A cosy private kitchen in west London for long dinners, clinking glasses and good company.</p>
+    <p class="jump"><a href="#next">What’s cooking</a></p>
+  </div></div>
+</header>
+<div class="flutes" aria-hidden="true"></div>
+
+<main class="home">
+  <section id="next" aria-labelledby="next-title"><div class="wrap">
+    <h2 id="next-title">What’s cooking</h2>
+    <p class="lead" id="quiet" hidden>Nothing in the oven just yet. Stay hungry.</p>
+    <div class="posters">
+      <!-- One poster per event. home.js moves its details to “Already in the belly” once the event is over. -->
+      <a class="poster" data-slug="christmas2026" href="../lamlamtongue-christmas2026/"><div class="in">
+        <div><h3>Christmas party</h3><p class="when">2026</p><p class="line">Santa on snow, chef Martin’s goodies and a champagne tower that thinks it’s a tree.</p><span class="btn">See the menu</span></div>
+        <svg aria-hidden="true" viewBox="0 10 320 364" preserveAspectRatio="xMidYMax meet">
         <g class="bub"><circle cx="118" cy="72" r="3" style="--d:0.3s"/><circle cx="98" cy="44" r="2.5" style="--d:0.42s"/><circle cx="202" cy="72" r="3" style="--d:0.54s"/><circle cx="222" cy="44" r="2.5" style="--d:0.66s"/><circle cx="84" cy="112" r="2.5" style="--d:0.78s"/><circle cx="236" cy="112" r="2.5" style="--d:0.9s"/><circle cx="62" cy="78" r="2" style="--d:1.02s"/><circle cx="258" cy="78" r="2" style="--d:1.14s"/><circle cx="42" cy="150" r="2.5" style="--d:1.26s"/><circle cx="278" cy="150" r="2.5" style="--d:1.38s"/><circle cx="20" cy="112" r="2" style="--d:1.5s"/><circle cx="300" cy="112" r="2" style="--d:1.62s"/><circle cx="16" cy="214" r="2.5" style="--d:1.74s"/><circle cx="304" cy="214" r="2.5" style="--d:1.86s"/></g>
         <path class="star" d="M160.0 14.0L162.7 45.5L176.1 35.9L166.5 49.3L198.0 52.0L166.5 54.7L176.1 68.1L162.7 58.5L160.0 90.0L157.3 58.5L143.9 68.1L153.5 54.7L122.0 52.0L153.5 49.3L143.9 35.9L157.3 45.5Z"/>
         <path d="M127 98C119 106 114 130 114 174" pathLength="1" class="pour" style="--d:0.75s"/>
@@ -61,120 +68,26 @@
         <path d="M197 336V372M181 372H213" class="ln"/><path d="M164 306C164 328.5 182.15 336 197 336S230 328.5 230 306Z" class="bowl"/><path d="M166 312.6C166 328.5 183 336 197 336S228 328.5 228 312.6Z" class="liq b" style="--d:2.15s"/><path d="M164 306C164 328.5 182.15 336 197 336S230 328.5 230 306Z" class="ln"/>
         <path d="M271 336V372M255 372H287" class="ln"/><path d="M238 306C238 328.5 256.15 336 271 336S304 328.5 304 306Z" class="bowl"/><path d="M240 312.6C240 328.5 257 336 271 336S302 328.5 302 312.6Z" class="liq a" style="--d:2.15s"/><path d="M238 306C238 328.5 256.15 336 271 336S304 328.5 304 306Z" class="ln"/>
       </svg>
-  </div></div>
-</header>
-<div class="flutes" aria-hidden="true"></div>
+      </div></a>
+    </div>
+  </div></section>
 
-<main>
-      <section class="course" aria-labelledby="nibbles">
-        <h2 id="nibbles">Nibbles</h2>
-        <ul>
-          <li>
-            <h3>Baby snowmen</h3>
-            <p>Deep-fried cheese balls, served with sliced cucumber and cherry tomatoes.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg></p>
-          </li>
-          <li>
-            <h3>O Christmas tree</h3>
-            <p>Sliced cucumber served with hummus.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Sesame"><title>Sesame</title><use href="#i-sesame"/></svg></p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="course" aria-labelledby="starters">
-        <h2 id="starters">Starters</h2>
-        <ul>
-          <li>
-            <h3>Wreath on the table</h3>
-            <p>Green salad leaves and cured meats.</p>
-          </li>
-          <li>
-            <h3>Rudolph by the fire</h3>
-            <p>Black truffled brie, served cold.</p>
-            <p class="tags"><svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg></p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="course arch" aria-labelledby="mains">
-        <h2 id="mains">Mains</h2>
-        <ul>
-          <li class="main">
-            <h3>Chef Martin wraps up the goodies</h3>
-            <p>Beef Wellington: beef fillet and mushrooms, wrapped in puff pastry and baked until golden.</p>
-            <p class="tags"><svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Mustard"><title>Mustard</title><use href="#i-mustard"/></svg></p>
-          </li>
-          <li class="main">
-            <p class="or">or</p>
-            <h3>Tinsel from the tide</h3>
-            <p>Our vegan main: spaghetti with seaweed, miso, garlic, chilli and sesame.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Soya"><title>Soya</title><use href="#i-soya"/></svg> <svg class="tag" role="img" aria-label="Sesame"><title>Sesame</title><use href="#i-sesame"/></svg></p>
-          </li>
-          <li>
-            <h3>Six geese a-roasting</h3>
-            <p>Potatoes, roasted in goose fat until crisp. Also made vegan, with olive oil.</p>
-          </li>
-          <li>
-            <h3>Santa’s little sprouts</h3>
-            <p>Brussels sprouts and shallots, roasted with olive oil and rosemary.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg></p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="course" aria-labelledby="desserts">
-        <h2 id="desserts">Desserts</h2>
-        <ul>
-          <li>
-            <h3>Santa on snow</h3>
-            <p>Mascarpone cheesecake on a buttery biscuit base, served with strawberries and whipped cream.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg></p>
-          </li>
-          <li>
-            <h3>Pâtissier Natalie’s sleigh bells</h3>
-            <p>Mini cream puffs.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Gluten"><title>Gluten</title><use href="#i-gluten"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg></p>
-          </li>
-        </ul>
-      </section>
+  <section id="past" aria-labelledby="past-title" hidden><div class="wrap">
+    <h2 id="past-title">Already in the belly</h2>
+    <!-- One <li> per past event: h3, p.when, a line about it, then div.strip for photos without faces.
+         home.js moves an event here from “What’s cooking” once it’s over. -->
+    <ul class="past"></ul>
+  </div></section>
 </main>
-
 <div class="flutes" aria-hidden="true"></div>
-<section class="drinks" aria-labelledby="drinks">
-  <h2 id="drinks">Drinks</h2>
-  <ul>
-          <li>
-            <h3>Glad tidings</h3>
-            <p>Mulled wine: red wine, gently warmed with orange, cinnamon and cloves.</p>
-            <p class="tags"><svg class="tag" role="img" aria-label="Sulphites"><title>Sulphites</title><use href="#i-sulphites"/></svg></p>
-          </li>
-          <li>
-            <h3>The golden bauble</h3>
-            <p>Rich and creamy traditional boozy eggnog.</p>
-            <p class="tags"><svg class="tag veg" role="img" aria-label="Vegetarian"><title>Vegetarian</title><use href="#i-v"/></svg> <svg class="tag" role="img" aria-label="Milk"><title>Milk</title><use href="#i-milk"/></svg> <svg class="tag" role="img" aria-label="Egg"><title>Egg</title><use href="#i-egg"/></svg></p>
-          </li>
-  </ul>
-  <footer>
-    <ul class="legend" aria-label="What the icons mean">
-      <li><svg class="tag" aria-hidden="true"><use href="#i-v"/></svg>Vegetarian</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-milk"/></svg>Milk</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-gluten"/></svg>Gluten</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-egg"/></svg>Egg</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-mustard"/></svg>Mustard</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-sesame"/></svg>Sesame</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-soya"/></svg>Soya</li>
-      <li><svg class="tag" aria-hidden="true"><use href="#i-sulphites"/></svg>Sulphites</li>
-    </ul>
-    <a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<div class="foot">
+<footer><p class="say">“Lam Lam Tongue” sounds like the Cantonese for finger-licking delicious. Lam is also your host.</p><a href="brand/">Brand guideline</a><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <!-- Woven Studio favicon: the Crown in one ink (brand.md: mono under 24px). brand-navy on light browser chrome, on-dark on dark. -->
   
   <g fill="none" stroke-width="4" stroke-linecap="butt">
     <path d="M8 4V26M8 34V44M16 22V44M24 12V26M24 34V44M32 22V44M40 4V26M40 34V44M2 30H12M20 30H28M36 30H46"/>
   </g>
 </svg><span>Made by Woven Studio</span></a>
-  </footer>
-</section>
-
+  </footer></div>
 </body>
 </html>
