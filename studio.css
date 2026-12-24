@@ -4,7 +4,7 @@
    Layout, "the programme": the first screen is a navy title page in a stepped brass frame, the tagline
    over a sunburst that rises from a horizon rule. One brass thread, the sunburst's centre ray, drops out
    of the frame and runs down the spine of the page, behind each numbered part (I the work, II how we
-   work, III the founder), and ends at the closing navy sheet (IV, contact). Blocks marked .over sit on
+   work, III the founders), and ends at the closing navy sheet (IV, contact). Blocks marked .over sit on
    the thread and hide it; everything else is laid out either side of it.
    Tokens, Federo and Albert Sans only. Marketing exceptions: HQ ADR 0005. */
 * { box-sizing: border-box; }
@@ -148,11 +148,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .replay { position: absolute; top: 46%; right: 0; background: var(--canvas); }
 @media (prefers-reduced-motion: reduce) { .crown.is-drawing .w, .crown.is-drawing .t, .loom.is-drawing .fan, .loom.is-drawing .pl, .loom.is-drawing .knot, .loom.is-drawing .pknot { animation: none; } }
 
-/* III. The founder: portrait one side of the thread, a few words the other. */
-.founder { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(56px, 8vw, 112px); align-items: center; max-width: 1040px; margin: clamp(40px, 7vh, 72px) auto 0; text-align: left; }
-.founder figure { position: relative; z-index: 2; margin: 0; justify-self: end; width: min(100%, 380px); padding: 12px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+/* III. The founders: a card each, one either side of the spine. The name is set as a label. */
+.founders { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(56px, 8vw, 112px); align-items: stretch; max-width: 960px; margin: clamp(40px, 7vh, 72px) auto 0; }
+.founder { position: relative; z-index: 2; display: grid; justify-items: center; align-content: start; justify-self: end; width: min(100%, 22em); padding: 28px 24px 24px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+.founder + .founder { justify-self: start; }
+.founder figure { margin: 0 0 16px; width: 128px; }
 .founder img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
-.founder p { position: relative; z-index: 2; margin: 0; max-width: 22em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: var(--charcoal); }
+.founder h3.eyebrow { color: var(--brass-deep); }
+.founder .bio { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--charcoal); }
+.founder .profile { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--brand-navy); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+.founder .profile:hover { color: var(--brass-deep); }
+.founder .profile svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--brass-deep); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- IV, the closing sheet: the thread arrives at its plate and the rays open downwards ---------- */
 .close { padding: 0 clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px); }
@@ -201,9 +207,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .works { grid-template-columns: 1fr; row-gap: 16px; }
   .card { padding: 18px; gap: 16px; } .card .icon { width: 52px; height: 52px; border-radius: 12px; }
   .block { padding-inline: 4px; }
-  .founder { grid-template-columns: 1fr; row-gap: 20px; justify-items: center; text-align: center; }
-  .founder figure { justify-self: center; width: min(100%, 300px); }
-  .founder p { background: var(--ground); padding: 8px 12px; }
+  .founders { grid-template-columns: 1fr; row-gap: 20px; }
+  .founder, .founder + .founder { justify-self: center; }
+  .founder figure { width: 112px; }
 }
 @media (max-width: 520px) {
   .frame .t, .frame .b { left: 40px; right: 40px; } .frame .l, .frame .r { top: 40px; bottom: 40px; }
@@ -215,7 +221,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 :lang(zh) body { line-height: 1.7; }
 :lang(zh) .eyebrow, :lang(zh) .email-row dt, :lang(zh) .reach-label { font-size: 13px; letter-spacing: 0.12em; }
 :lang(zh) .tagline { font-weight: 500; letter-spacing: 0.04em; line-height: 1.14; font-size: clamp(40px, 8.4vw, 136px); }
-:lang(zh) .intro, :lang(zh) .part .foreword, :lang(zh) .founder p, :lang(zh) .close .line { line-height: 1.7; }
+:lang(zh) .intro, :lang(zh) .part .foreword, :lang(zh) .founder .bio, :lang(zh) .close .line { line-height: 1.7; }
 :lang(zh) .part h2, :lang(zh) .close h2 { letter-spacing: 0.02em; line-height: 1.3; }
 :lang(zh) .card h3, :lang(zh) .principles h3, :lang(zh) .disciplines h3 { letter-spacing: 0.02em; }
 :lang(zh) .card .line, :lang(zh) .principles p, :lang(zh) .disciplines p { line-height: 1.7; }
