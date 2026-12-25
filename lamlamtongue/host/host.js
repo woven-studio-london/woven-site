@@ -1,5 +1,5 @@
-import { api, day, el, memory, pounds, seats, time } from '../api.js?v=2';
-import { ask } from '../drive.js?v=1';
+import { day, el, memory, pounds, seats, time } from '../api.js?v=3';
+import { ask } from '../drive.js?v=2';
 import { events as details } from '../events.js?v=1';
 
 const root = document.querySelector('#host');
@@ -16,7 +16,7 @@ function signIn(problem) {
 function guest(event, s, message) {
   const send = async (body, done) => {
     try {
-      const saved = await api('PATCH', `/host/seats/${s.id}`, { as: memory.get('host'), body });
+      const saved = await ask('answer', { as: memory.get('host'), event: event.slug, id: s.id, ...body });
       await load(saved.status === 'approved' && !saved.emailed ? `${s.name} is approved, but the email didn’t send. Press “Send email again”.` : done);
     } catch (e) { message.textContent = e.message; message.scrollIntoView({ block: 'center' }); await null; }
   };
@@ -36,8 +36,11 @@ function guest(event, s, message) {
 async function load(done = '') {
   if (!memory.get('host')) return signIn();
   let events;
-  try { const codes = await ask('host', { as: memory.get('host') });
-    events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, photoLink: `${location.origin}/lamlamtongue-${e.slug}/#guest=${codes.find((c) => c.slug === e.slug)?.guestCode}` })); } catch (e) {
+  try {
+    const as = memory.get('host');
+    const [codes, lists] = await Promise.all([ask('host', { as }), details.some((e) => e.registration) ? ask('guests', { as }) : []]);
+    events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, ...lists.find((l) => l.slug === e.slug), photoLink: `${location.origin}/lamlamtongue-${e.slug}/#guest=${codes.find((c) => c.slug === e.slug)?.guestCode}` }));
+  } catch (e) {
     if (e.status === 401) memory.set('host', null);
     return signIn(e.message);
   }

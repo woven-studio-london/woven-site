@@ -1,5 +1,5 @@
-// Talks to the photo script (woven-lamlamtongue/drive), which keeps the photos in a private Drive folder.
-import { uploader } from './api.js?v=2';
+// Talks to the script (woven-lamlamtongue/drive), which keeps the photos and guest lists in private Drive folders.
+import { uploader } from './api.js?v=3';
 const script = document.querySelector('meta[name=llt-photos]').content;
 const pause = (ms) => new Promise((r) => { setTimeout(r, ms); });
 

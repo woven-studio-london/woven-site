@@ -1,5 +1,5 @@
-import { day, el } from './api.js?v=2';
-import { ask, jpegUrl } from './drive.js?v=1';
+import { day, el } from './api.js?v=3';
+import { ask, jpegUrl } from './drive.js?v=2';
 import { events } from './events.js?v=1';
 
 const next = document.querySelector('#next');
@@ -22,8 +22,11 @@ for (const e of events) {
     continue;
   }
   poster.querySelector('.when').textContent = `${day(e.starts)}, ${e.area}`;
-  poster.querySelector('.btn').textContent = e.phase === 'night' || !e.registration ? 'See the menu' : e.seatsLeft ? 'Save me a seat' : 'Join the waiting list';
+  poster.querySelector('.btn').textContent = e.phase === 'night' || !e.registration ? 'See the menu' : 'Save me a seat';
   if (e.phase === 'before' && e.registration) poster.href += '#act';
 }
+if (events.some((e) => e.phase === 'before' && e.registration)) ask('seats').then((list) => {
+  for (const e of list) if (e.seatsLeft === 0) { const button = document.querySelector(`#next [data-slug="${e.slug}"][href$="#act"] .btn`); if (button) button.textContent = 'Join the waiting list'; }
+}).catch(() => { /* The page works without a count. */ });
 document.querySelector('#quiet').hidden = Boolean(next.querySelector('.poster'));
 past.hidden = !list.children.length;
