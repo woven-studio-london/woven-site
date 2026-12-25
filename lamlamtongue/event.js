@@ -1,5 +1,6 @@
-import { api, address, day, el, memory, pounds, seats, time } from './api.js?v=1';
-import { photoWall } from './photos.js?v=1';
+import { api, address, day, el, memory, pounds, seats, time } from './api.js?v=2';
+import { photoWall } from './photos.js?v=2';
+import { events } from './events.js?v=1';
 
 const slug = document.body.dataset.event;
 const act = document.querySelector('#act');
@@ -154,8 +155,7 @@ const jumpTo = (href, words) => { jump.replaceChildren(el('a', { href }, words))
 
 async function start() {
   const opened = readLink();
-  let event;
-  try { event = await api('GET', `/events/${slug}`); } catch { return; } // The menu still works on its own.
+  const event = events.find((e) => e.slug === slug);
   const token = memory.get(`seat-${slug}`);
   act.hidden = false;
   if (event.phase === 'before' && !event.registration) {

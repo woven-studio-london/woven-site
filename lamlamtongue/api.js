@@ -1,11 +1,11 @@
 // Talks to the guest list. Personal links carry their code after the #, which browsers never send to a server.
-const base = document.querySelector('meta[name=llt-api]').content;
+const base = document.querySelector('meta[name=llt-api]')?.content;
 
 export const memory = {
   get(key) { try { return localStorage.getItem(`llt-${key}`); } catch { return null; } },
   set(key, value) { try { value == null ? localStorage.removeItem(`llt-${key}`) : localStorage.setItem(`llt-${key}`, value); } catch { /* private browsing */ } },
 };
-let uploader = memory.get('uploader');
+export let uploader = memory.get('uploader');
 if (!uploader) {
   uploader = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, '0')).join('');
   memory.set('uploader', uploader);

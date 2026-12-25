@@ -158,10 +158,11 @@ re-render it, and bump `?v=` on `og:image` in `index.html` and `zh-hant/index.ht
 
 Lam Lam Tongue's home is `lamlamtongue/index.html`; each event is its own page, `lamlamtongue-<event><year>/index.html`, sharing
 `lamlamtongue/menu.css`, `event.css` and the scripts beside them. An event page changes with the date: the invitation before, the menu on the
-day, the photos after. Guests and photos live in a separate private service (`woven-lamlamtongue`, at the address in each page's `llt-api`
-meta tag), never in this public repo; if it's down the menu still shows. `lamlamtongue/host/` is the host's page. `lamlamtongue/brand/index.html`
+day, the photos after. Photos live in a private folder in the studio's Google Drive, reached through a Google script (`woven-lamlamtongue/drive`, at the
+address in each page's `llt-photos` meta tag), never in this public repo; if it's down the menu still shows. Dates, area and seats are in
+`lamlamtongue/events.js`; guest codes are only in the script. Registration isn't in the script yet, so keep `registration: false` until it is. `lamlamtongue/host/` is the host's page. `lamlamtongue/brand/index.html`
 is the public copy of the brand guideline, written by `lamlamtongue-brand/source/web.py`: edit the guideline, not this copy.
-To add an event, copy an event page, change `data-event`, and add its poster to the home page. Bump `?v=` when a script or stylesheet changes.
+To add an event, copy an event page, change `data-event`, add it to `events.js` and to the script's own list, and add its poster to the home page. Bump `?v=` when a script or stylesheet changes.
 
 The menu below was first a page of its own. `lamlamtongue-christmas2026/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue-christmas2026/`, in the **Playful** variant: colours are copied
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.

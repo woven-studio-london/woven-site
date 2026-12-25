@@ -1,4 +1,6 @@
-import { api, day, el, memory, pounds, seats, time } from '../api.js?v=1';
+import { api, day, el, memory, pounds, seats, time } from '../api.js?v=2';
+import { ask } from '../drive.js?v=1';
+import { events as details } from '../events.js?v=1';
 
 const root = document.querySelector('#host');
 const key = new URLSearchParams(location.hash.slice(1)).get('key');
@@ -34,7 +36,8 @@ function guest(event, s, message) {
 async function load(done = '') {
   if (!memory.get('host')) return signIn();
   let events;
-  try { events = await api('GET', '/host/events', { as: memory.get('host') }); } catch (e) {
+  try { const codes = await ask('host', { as: memory.get('host') });
+    events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, photoLink: `${location.origin}/lamlamtongue-${e.slug}/#guest=${codes.find((c) => c.slug === e.slug)?.guestCode}` })); } catch (e) {
     if (e.status === 401) memory.set('host', null);
     return signIn(e.message);
   }
