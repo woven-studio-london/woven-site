@@ -1,5 +1,5 @@
 import { el, memory } from './api.js?v=2';
-import { ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=1';
+import { add as send, ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=1';
 
 const PART = 40;
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -94,17 +94,21 @@ export async function photoWall(root, event, codes) {
     memory.set('credit', credit.value.trim());
     add.disabled = true;
     const failed = [];
-    for (const [i, f] of files.entries()) {
-      message.textContent = `Adding photo ${i + 1} of ${files.length}. Keep this page open.`;
+    let settled = 0;
+    const tell = () => { message.textContent = `Added ${settled} of ${files.length}. Keep this page open.`; };
+    tell();
+    await each(files, 3, async (f) => {
       try {
         const ready = await prepare(f);
         const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-        const saved = await ask('add', { event: event.slug, as, id, credit: credit.value.trim(), ...ready });
+        const saved = await send({ event: event.slug, as, id, credit: credit.value.trim(), ...ready });
         previews.set(id, jpegUrl(ready.small));
         list.push(saved);
+        settled += 1;
+        tell();
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
-    }
+    });
     add.disabled = false;
     const done = files.length - failed.length;
     message.textContent = [done && `${photos(done)} added.`, failed.length && `${photos(failed.length)} didn’t make it. ${failed.slice(0, 3).join(' ')}`].filter(Boolean).join(' ');

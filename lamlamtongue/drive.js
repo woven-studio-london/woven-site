@@ -58,8 +58,17 @@ export async function prepare(file) {
     const full = await draw(image, 3200, 0.86);
     let small;
     for (const [side, quality] of [[720, 0.72], [600, 0.6], [440, 0.5], [320, 0.4]]) { small = await draw(image, side, quality); if (small.blob.size < 72000) break; }
-    return { full: await text(full.blob), small: await text(small.blob), width: full.width, height: full.height };
+    return { full: full.blob, small: await text(small.blob), width: full.width, height: full.height };
   } catch { throw new Error('We couldn’t open that photo. JPEG, PNG and WebP work.'); } finally { image?.close?.(); }
+}
+
+// The script opens a slot in Drive, the photo goes straight there, and the script then checks it.
+export async function add({ full, ...details }) {
+  for (let turn = 0; ; turn++) {
+    const { slot } = await ask('start', { ...details, bytes: full.size, ...(turn && { again: true }) });
+    if (slot) try { await fetch(slot, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: full }); } catch { /* finish knows whether it arrived. */ }
+    try { return await ask('finish', details); } catch (e) { if (e.status !== 409 || turn === 2) throw e; }
+  }
 }
 
 // A plain zip: JPEGs don't shrink, so the photos go in as they are.
