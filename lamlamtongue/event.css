@@ -76,9 +76,22 @@
 .shot[aria-pressed=true] .tick { background: var(--band); }
 .shot[aria-pressed=true] .tick::before { content: '✓'; }
 .act.opening { min-height: 100vh; min-height: 100svh; }
-.arriving { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 12px; }
+/* Waiting: the mark on burgundy above one line. */
+.waiting { --i: #f8ece2; --g: var(--band); --t: #ee4b3a; margin-top: 24px; padding: 40px 16px; background: var(--band); color: #f8ece2; text-align: center; }
+.waiting p { margin-top: 20px; font-size: 16px; font-weight: 500; text-wrap: balance; }
+.wait-mark { width: 128px; aspect-ratio: 1040 / 750; margin: auto; }
+.wait-mark svg { display: block; width: 100%; height: auto; }
+.wait-mark .lick { transform-origin: 661px 452px; }
+.opening .waiting { animation: wait-in .2s .4s backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  .wait-mark .lick { animation: wait-out .42s .48s cubic-bezier(.34, 1.3, .64, 1) backwards, wait-sway 3.4s 1.8s ease-in-out infinite; }
+}
+@keyframes wait-in { from { opacity: 0; } }
+@keyframes wait-out { from { translate: 0 -440px; } }
+@keyframes wait-sway { 0%, 18%, 100% { rotate: 0deg; } 6% { rotate: -5deg; } 12% { rotate: 4deg; } }
+.arriving { display: grid; grid-template-columns: repeat(auto-fit, 56px); justify-content: center; gap: 8px; margin-top: 20px; }
 .arriving:empty { display: none; }
-.arriving img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tint-highlight); opacity: .6; }
+.arriving img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--band-deep); }
 .empty { border: 1px solid var(--accent); padding: 48px 24px; text-align: center; margin-top: 24px; }
 dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--band-deep); color: #f8ece2; }
 dialog[open] { display: grid; grid-template-rows: auto 1fr auto; }

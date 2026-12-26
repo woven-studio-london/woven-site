@@ -7,6 +7,14 @@ async function each(items, together, work) {
   const waiting = items.entries();
   await Promise.all(Array.from({ length: together }, async () => { for (const [i, item] of waiting) await work(item, i); }));
 }
+// The loading panel, after Woven's LoadingOverlay: the mark moving above one line that says what's happening. The brand never loops the
+// tongue in and out, so it slides out once and then only sways a little (event.css).
+const moving = fetch(new URL('brand/mark-animated.svg', import.meta.url)).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement).catch(() => null);
+export function waiting(words, ...more) {
+  const box = el('div', { class: 'wait-mark', 'aria-hidden': 'true' });
+  moving.then((svg) => { if (svg?.localName === 'svg') box.append(document.importNode(svg, true)); });
+  return el('div', { class: 'waiting' }, box, el('p', { role: 'status' }, words), more);
+}
 const photos = (n) => (n === 1 ? '1 photo' : `${n} photos`);
 
 // Guests type the code from Lam's message. Capitals, spaces and the dash don't matter.
@@ -79,7 +87,6 @@ export async function photoWall(root, event, codes) {
   }
   const wall = el('div', { class: 'wall' });
   const empty = el('div', { class: 'empty' }, el('h3', {}, 'Nothing here yet'), el('p', {}, 'Go first. Blurry is fine.'));
-  const arriving = el('div', { class: 'arriving', 'aria-hidden': 'true' });
   const count = el('p', { class: 'count' });
   const message = el('p', { class: 'msg', role: 'status' });
   const choose = el('button', { class: 'btn quiet small', onclick: () => { choosing = !choosing; part = 0; chosen.clear(); draw(); } });
@@ -123,11 +130,13 @@ export async function photoWall(root, event, codes) {
     add.disabled = true;
     const failed = [];
     let settled = 0;
-    const tell = () => { message.textContent = `Added ${settled} of ${files.length}. Look around while they upload, but keep this page open.`; };
-    tell();
+    message.textContent = '';
+    const line = () => `Adding photo ${Math.min(settled + failed.length + 1, files.length)} of ${files.length}. Keep this page open.`;
     // Photos are made ready one at a time, ahead of the sending, so guests see them all within moments.
     const tiles = files.map(() => el('img', { src: BLANK, alt: '' }));
-    arriving.append(...tiles);
+    const panel = waiting(line(), el('div', { class: 'arriving', 'aria-hidden': 'true' }, tiles));
+    const tell = () => { panel.querySelector('p').textContent = line(); };
+    message.after(panel);
     let turn = Promise.resolve();
     const prepared = files.map((f, i) => {
       const ready = turn.then(() => prepare(f)).then((r) => { tiles[i].src = jpegUrl(r.small); return r; });
@@ -144,11 +153,12 @@ export async function photoWall(root, event, codes) {
         previews.set(id, jpegUrl(ready.small));
         list.push(saved);
         settled += 1;
-        tell();
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
       tiles[i].remove();
+      tell();
     });
+    panel.remove();
     add.disabled = false;
     const done = files.length - failed.length;
     message.textContent = [done && `${photos(done)} added.`, failed.length && `${photos(failed.length)} didn’t make it. ${failed.slice(0, 3).join(' ')}`].filter(Boolean).join(' ');
@@ -231,7 +241,7 @@ export async function photoWall(root, event, codes) {
   root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
     el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments, please.'),
     el('div', { class: 'field', style: 'max-width:340px' }, el('label', { for: 'credit' }, 'Your name (optional)'), credit),
-    el('div', { class: 'row' }, add, picker), message, arriving,
+    el('div', { class: 'row' }, add, picker), message,
     el('p', { class: 'note' }, 'Only guests can see these. Lam may make a few public, but only ones without faces. We remove location details, and you can take down your own photos from this device.'),
     tools, empty, wall), viewer);
   draw();
