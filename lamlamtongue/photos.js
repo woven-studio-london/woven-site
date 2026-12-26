@@ -7,6 +7,32 @@ async function each(items, together, work) {
   const waiting = items.entries();
   await Promise.all(Array.from({ length: together }, async () => { for (const [i, item] of waiting) await work(item, i); }));
 }
+// The mark moving above one line that says what's happening. The brand never loops the tongue in and out, so it slides out once and
+// then only sways a little (event.css).
+const moving = fetch(new URL('brand/mark-animated.svg', import.meta.url)).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement).catch(() => null);
+const mark = (words) => {
+  const box = el('div', { class: 'wait-mark', 'aria-hidden': 'true' });
+  moving.then((svg) => { if (svg?.localName === 'svg') box.append(document.importNode(svg, true)); });
+  return [box, el('p', { role: 'status' }, words)];
+};
+// In the page, for a section still on its way.
+export const waiting = (words) => el('div', { class: 'waiting' }, mark(words));
+// Over the whole screen, as Woven's LoadingOverlay: it appears after 400 ms, stays at least 1400 ms, and nothing under it can be pressed.
+export function overlay(words) {
+  const box = el('dialog', { class: 'overlay', 'aria-label': 'Please wait', oncancel: (e) => e.preventDefault() }, mark(words));
+  let shown = 0;
+  const timer = setTimeout(() => { document.body.append(box); box.showModal(); shown = Date.now(); }, 400);
+  return {
+    say(next) { box.querySelector('p').textContent = next; },
+    async done() {
+      clearTimeout(timer);
+      if (!shown) return;
+      await new Promise((r) => { setTimeout(r, Math.max(0, 1400 - (Date.now() - shown))); });
+      box.close();
+      box.remove();
+    },
+  };
+}
 const photos = (n) => (n === 1 ? '1 photo' : `${n} photos`);
 
 // Guests type the code from Lam's message. Capitals, spaces and the dash don't matter.
@@ -33,12 +59,14 @@ function codeForm(root, event) {
   } }, el('div', { class: 'field' }, el('label', { for: 'code' }, 'Your code'), input), message, el('div', { class: 'row' }, button));
 }
 
+export const wallTitle = (event) => (event.phase === 'night' ? 'Get this down you, then get it on camera' : 'The leftovers');
+
 export async function photoWall(root, event, codes) {
   let as, list, failure;
   for (const code of codes) {
     try { list = await ask('list', { event: event.slug, as: code }); as = code; break; } catch (e) { failure = e; if (e.status !== 401) break; }
   }
-  const title = event.phase === 'night' ? 'Get this down you, then get it on camera' : 'The leftovers';
+  const title = wallTitle(event);
   if (!list) {
     const open = await ask('public', { event: event.slug }).catch(() => []);
     root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
@@ -77,7 +105,6 @@ export async function photoWall(root, event, codes) {
   }
   const wall = el('div', { class: 'wall' });
   const empty = el('div', { class: 'empty' }, el('h3', {}, 'Nothing here yet'), el('p', {}, 'Go first. Blurry is fine.'));
-  const arriving = el('div', { class: 'arriving', 'aria-hidden': 'true' });
   const count = el('p', { class: 'count' });
   const message = el('p', { class: 'msg', role: 'status' });
   const choose = el('button', { class: 'btn quiet small', onclick: () => { choosing = !choosing; part = 0; chosen.clear(); draw(); } });
@@ -121,32 +148,23 @@ export async function photoWall(root, event, codes) {
     add.disabled = true;
     const failed = [];
     let settled = 0;
-    const tell = () => { message.textContent = `Added ${settled} of ${files.length}. Look around while they upload, but keep this page open.`; };
-    tell();
-    // Photos are made ready one at a time, ahead of the sending, so guests see them all within moments.
-    const tiles = files.map(() => el('img', { src: BLANK, alt: '' }));
-    arriving.append(...tiles);
-    let turn = Promise.resolve();
-    const prepared = files.map((f, i) => {
-      const ready = turn.then(() => prepare(f)).then((r) => { tiles[i].src = jpegUrl(r.small); return r; });
-      turn = ready.catch(() => {});
-      return ready;
-    });
-    for (const p of prepared) p.catch(() => {}); // Each is reported below, when its turn comes.
-    await each(files, 3, async (f, i) => {
+    message.textContent = '';
+    const line = () => `Adding photo ${Math.min(settled + failed.length + 1, files.length)} of ${files.length}. Keep this page open.`;
+    const cover = overlay(line());
+    const tell = () => cover.say(line());
+    await each(files, 3, async (f) => {
       try {
-        const ready = await prepared[i];
-        delete prepared[i]; // Lets the phone forget it once it's sent.
+        const ready = await prepare(f);
         const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
         const saved = await send({ event: event.slug, as, id, credit: credit.value.trim(), ...ready });
         previews.set(id, jpegUrl(ready.small));
         list.push(saved);
         settled += 1;
-        tell();
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
-      tiles[i].remove();
+      tell();
     });
+    await cover.done();
     add.disabled = false;
     const done = files.length - failed.length;
     message.textContent = [done && `${photos(done)} added.`, failed.length && `${photos(failed.length)} didn’t make it. ${failed.slice(0, 3).join(' ')}`].filter(Boolean).join(' ');
@@ -227,10 +245,9 @@ export async function photoWall(root, event, codes) {
   }
   const tools = el('div', { class: 'tools' }, count, choose, download);
   root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
-    el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments, please.'),
+    el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments. Share your photos with us.'),
     el('div', { class: 'field', style: 'max-width:340px' }, el('label', { for: 'credit' }, 'Your name (optional)'), credit),
-    el('div', { class: 'row' }, add, picker), message, arriving,
-    el('p', { class: 'note' }, 'Only guests can see these. Lam may make a few public, but only ones without faces. We remove location details, and you can take down your own photos from this device.'),
+    el('div', { class: 'row' }, add, picker), message,
     tools, empty, wall), viewer);
   draw();
 }

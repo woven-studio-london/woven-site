@@ -1,6 +1,6 @@
 import { day, el, memory, pounds, seats, time } from './api.js?v=3';
 import { ask, saveFile } from './drive.js?v=4';
-import { photoWall } from './photos.js?v=6';
+import { overlay, photoWall, waiting, wallTitle } from './photos.js?v=7';
 import { events } from './events.js?v=1';
 
 const slug = document.body.dataset.event;
@@ -196,7 +196,19 @@ async function start() {
     // On the night the menu comes first; afterwards the photos do.
     if (event.phase === 'night') afterMenu.append(act); else menu.before(act);
     jumpTo('#act', event.phase === 'night' ? 'Add your photos' : 'See the photos');
-    await photoWall(act, event, [memory.get('host'), memory.get(`guest-${slug}`), token].filter(Boolean));
+    // Google takes a few seconds to answer. Until then this fills the screen, so a link to #act doesn't land on the footer.
+    const here = opened || location.hash === '#act';
+    act.classList.add('opening');
+    act.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, wallTitle(event)), !here && waiting('Opening the photos')));
+    if (here) act.scrollIntoView();
+    const cover = here && overlay('Opening the photos'); // Only for guests who came for the photos: anyone else can read the menu meanwhile.
+    const at = scrollY;
+    try { await photoWall(act, event, [memory.get('host'), memory.get(`guest-${slug}`), token].filter(Boolean)); } finally {
+      act.classList.remove('opening');
+      if (cover) await cover.done();
+    }
+    if (here && Math.abs(scrollY - at) < 40) act.scrollIntoView(); // Unless they've already moved on.
+    return;
   }
   if (opened || location.hash === '#act') act.scrollIntoView();
 }
