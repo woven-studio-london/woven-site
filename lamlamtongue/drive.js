@@ -67,7 +67,7 @@ export async function prepare(file) {
   let image;
   try {
     image = await open(file);
-    const full = await draw(image, 3200, 0.86);
+    const full = await draw(image, 2560, 0.8);
     let small;
     for (const [side, quality] of [[720, 0.72], [600, 0.6], [440, 0.5], [320, 0.4]]) { small = await draw(image, side, quality); if (small.blob.size < 72000) break; }
     return { full: full.blob, small: await text(small.blob), width: full.width, height: full.height };

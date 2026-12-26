@@ -1,5 +1,5 @@
 import { day, el } from './api.js?v=3';
-import { ask, jpegUrl } from './drive.js?v=3';
+import { ask, jpegUrl } from './drive.js?v=4';
 import { events } from './events.js?v=1';
 
 const next = document.querySelector('#next');

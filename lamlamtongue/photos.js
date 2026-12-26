@@ -1,5 +1,5 @@
 import { el, memory } from './api.js?v=3';
-import { add as send, ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=3';
+import { add as send, ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=4';
 
 const PART = 40;
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -77,6 +77,7 @@ export async function photoWall(root, event, codes) {
   }
   const wall = el('div', { class: 'wall' });
   const empty = el('div', { class: 'empty' }, el('h3', {}, 'Nothing here yet'), el('p', {}, 'Go first. Blurry is fine.'));
+  const arriving = el('div', { class: 'arriving', 'aria-hidden': 'true' });
   const count = el('p', { class: 'count' });
   const message = el('p', { class: 'msg', role: 'status' });
   const choose = el('button', { class: 'btn quiet small', onclick: () => { choosing = !choosing; part = 0; chosen.clear(); draw(); } });
@@ -120,11 +121,22 @@ export async function photoWall(root, event, codes) {
     add.disabled = true;
     const failed = [];
     let settled = 0;
-    const tell = () => { message.textContent = `Added ${settled} of ${files.length}. Keep this page open.`; };
+    const tell = () => { message.textContent = `Added ${settled} of ${files.length}. Look around while they upload, but keep this page open.`; };
     tell();
-    await each(files, 3, async (f) => {
+    // Photos are made ready one at a time, ahead of the sending, so guests see them all within moments.
+    const tiles = files.map(() => el('img', { src: BLANK, alt: '' }));
+    arriving.append(...tiles);
+    let turn = Promise.resolve();
+    const prepared = files.map((f, i) => {
+      const ready = turn.then(() => prepare(f)).then((r) => { tiles[i].src = jpegUrl(r.small); return r; });
+      turn = ready.catch(() => {});
+      return ready;
+    });
+    for (const p of prepared) p.catch(() => {}); // Each is reported below, when its turn comes.
+    await each(files, 3, async (f, i) => {
       try {
-        const ready = await prepare(f);
+        const ready = await prepared[i];
+        delete prepared[i]; // Lets the phone forget it once it's sent.
         const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
         const saved = await send({ event: event.slug, as, id, credit: credit.value.trim(), ...ready });
         previews.set(id, jpegUrl(ready.small));
@@ -133,6 +145,7 @@ export async function photoWall(root, event, codes) {
         tell();
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
+      tiles[i].remove();
     });
     add.disabled = false;
     const done = files.length - failed.length;
@@ -216,7 +229,7 @@ export async function photoWall(root, event, codes) {
   root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
     el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments, please.'),
     el('div', { class: 'field', style: 'max-width:340px' }, el('label', { for: 'credit' }, 'Your name (optional)'), credit),
-    el('div', { class: 'row' }, add, picker), message,
+    el('div', { class: 'row' }, add, picker), message, arriving,
     el('p', { class: 'note' }, 'Only guests can see these. Lam may make a few public, but only ones without faces. We remove location details, and you can take down your own photos from this device.'),
     tools, empty, wall), viewer);
   draw();
