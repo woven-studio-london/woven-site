@@ -35,6 +35,18 @@ async function open(file) {
   const url = URL.createObjectURL(file);
   try { img.src = url; await img.decode(); return img; } finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
 }
+// Safari adds its own details block to every JPEG it draws, and the script refuses any photo that has one. Drop those blocks (Exif, XMP, IPTC).
+async function bare(blob) {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  const keep = [b.subarray(0, 2)];
+  let i = 2;
+  while (i < b.length - 4 && b[i] === 0xff && b[i + 1] !== 0xda) {
+    const next = i + 2 + b[i + 2] * 256 + b[i + 3];
+    if (b[i + 1] !== 0xe1 && b[i + 1] !== 0xed) keep.push(b.subarray(i, next));
+    i = next;
+  }
+  return new Blob([...keep, b.subarray(i)], { type: 'image/jpeg' });
+}
 async function draw(image, longest, quality) {
   const w = image.naturalWidth ?? image.width;
   const h = image.naturalHeight ?? image.height;
@@ -48,7 +60,7 @@ async function draw(image, longest, quality) {
   const size = { width: canvas.width, height: canvas.height };
   canvas.width = 0; // Safari holds on to canvas memory otherwise.
   if (!blob) throw new Error('empty');
-  return { blob, ...size };
+  return { blob: await bare(blob), ...size };
 }
 // Redrawing a photo here drops its details, such as where it was taken, before it leaves the phone.
 export async function prepare(file) {
