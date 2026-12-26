@@ -7,13 +7,31 @@ async function each(items, together, work) {
   const waiting = items.entries();
   await Promise.all(Array.from({ length: together }, async () => { for (const [i, item] of waiting) await work(item, i); }));
 }
-// The loading panel, after Woven's LoadingOverlay: the mark moving above one line that says what's happening. The brand never loops the
-// tongue in and out, so it slides out once and then only sways a little (event.css).
+// The mark moving above one line that says what's happening. The brand never loops the tongue in and out, so it slides out once and
+// then only sways a little (event.css).
 const moving = fetch(new URL('brand/mark-animated.svg', import.meta.url)).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement).catch(() => null);
-export function waiting(words, ...more) {
+const mark = (words) => {
   const box = el('div', { class: 'wait-mark', 'aria-hidden': 'true' });
   moving.then((svg) => { if (svg?.localName === 'svg') box.append(document.importNode(svg, true)); });
-  return el('div', { class: 'waiting' }, box, el('p', { role: 'status' }, words), more);
+  return [box, el('p', { role: 'status' }, words)];
+};
+// In the page, for a section still on its way.
+export const waiting = (words) => el('div', { class: 'waiting' }, mark(words));
+// Over the whole screen, as Woven's LoadingOverlay: it appears after 400 ms, stays at least 1400 ms, and nothing under it can be pressed.
+export function overlay(words) {
+  const box = el('dialog', { class: 'overlay', 'aria-label': 'Please wait', oncancel: (e) => e.preventDefault() }, mark(words));
+  let shown = 0;
+  const timer = setTimeout(() => { document.body.append(box); box.showModal(); shown = Date.now(); }, 400);
+  return {
+    say(next) { box.querySelector('p').textContent = next; },
+    async done() {
+      clearTimeout(timer);
+      if (!shown) return;
+      await new Promise((r) => { setTimeout(r, Math.max(0, 1400 - (Date.now() - shown))); });
+      box.close();
+      box.remove();
+    },
+  };
 }
 const photos = (n) => (n === 1 ? '1 photo' : `${n} photos`);
 
@@ -132,22 +150,11 @@ export async function photoWall(root, event, codes) {
     let settled = 0;
     message.textContent = '';
     const line = () => `Adding photo ${Math.min(settled + failed.length + 1, files.length)} of ${files.length}. Keep this page open.`;
-    // Photos are made ready one at a time, ahead of the sending, so guests see them all within moments.
-    const tiles = files.map(() => el('img', { src: BLANK, alt: '' }));
-    const panel = waiting(line(), el('div', { class: 'arriving', 'aria-hidden': 'true' }, tiles));
-    const tell = () => { panel.querySelector('p').textContent = line(); };
-    message.after(panel);
-    let turn = Promise.resolve();
-    const prepared = files.map((f, i) => {
-      const ready = turn.then(() => prepare(f)).then((r) => { tiles[i].src = jpegUrl(r.small); return r; });
-      turn = ready.catch(() => {});
-      return ready;
-    });
-    for (const p of prepared) p.catch(() => {}); // Each is reported below, when its turn comes.
-    await each(files, 3, async (f, i) => {
+    const cover = overlay(line());
+    const tell = () => cover.say(line());
+    await each(files, 3, async (f) => {
       try {
-        const ready = await prepared[i];
-        delete prepared[i]; // Lets the phone forget it once it's sent.
+        const ready = await prepare(f);
         const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
         const saved = await send({ event: event.slug, as, id, credit: credit.value.trim(), ...ready });
         previews.set(id, jpegUrl(ready.small));
@@ -155,10 +162,9 @@ export async function photoWall(root, event, codes) {
         settled += 1;
         draw();
       } catch (e) { failed.push(`${f.name}: ${e.message}`); }
-      tiles[i].remove();
       tell();
     });
-    panel.remove();
+    await cover.done();
     add.disabled = false;
     const done = files.length - failed.length;
     message.textContent = [done && `${photos(done)} added.`, failed.length && `${photos(failed.length)} didn’t make it. ${failed.slice(0, 3).join(' ')}`].filter(Boolean).join(' ');
