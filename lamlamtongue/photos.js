@@ -245,10 +245,9 @@ export async function photoWall(root, event, codes) {
   }
   const tools = el('div', { class: 'tools' }, count, choose, download);
   root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
-    el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments, please.'),
+    el('p', { class: 'lead' }, 'Hands, mess and mid-laugh moments. Share your photos with us.'),
     el('div', { class: 'field', style: 'max-width:340px' }, el('label', { for: 'credit' }, 'Your name (optional)'), credit),
     el('div', { class: 'row' }, add, picker), message,
-    el('p', { class: 'note' }, 'Only guests can see these. Lam may make a few public, but only ones without faces. We remove location details, and you can take down your own photos from this device.'),
     tools, empty, wall), viewer);
   draw();
 }
