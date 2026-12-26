@@ -39,7 +39,7 @@ async function load(done = '') {
   try {
     const as = memory.get('host');
     const [codes, lists] = await Promise.all([ask('host', { as }), details.some((e) => e.registration) ? ask('guests', { as }) : []]);
-    events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, ...lists.find((l) => l.slug === e.slug), photoLink: `${location.origin}/lamlamtongue-${e.slug}/#guest=${codes.find((c) => c.slug === e.slug)?.guestCode}` }));
+    events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, ...lists.find((l) => l.slug === e.slug), code: (codes.find((c) => c.slug === e.slug)?.guestCode ?? '').replace(/^(\w{4})(\w{4})$/, '$1-$2') }));
   } catch (e) {
     if (e.status === 401) memory.set('host', null);
     return signIn(e.message);
@@ -51,9 +51,11 @@ async function load(done = '') {
     const heads = e.capacity - e.seatsLeft;
     return el('section', {}, el('h2', {}, e.title), el('p', {}, `${day(e.starts)} at ${time(e.starts)}`),
       e.registration && el('div', { class: 'sum' }, el('span', {}, el('b', {}, `${heads} of ${e.capacity}`), ' seats taken'), e.costPence !== 0 && el('span', {}, el('b', {}, `${paid} of ${heads}`), ' paid')),
+      el('p', {}, 'Photo code for guests: ', el('b', {}, e.code)),
       el('div', { class: 'row' }, el('button', { class: 'btn quiet small', onclick: async () => {
-        try { await navigator.clipboard.writeText(e.photoLink); message.textContent = 'Photo link copied. Anyone with it can see and add photos.'; } catch { message.textContent = e.photoLink; }
-      } }, 'Copy photo link for guests'), el('a', { href: `/lamlamtongue-${e.slug}/` }, 'Open the event page')),
+        const words = `Add your photos from the ${e.title}, and save everyone else’s: ${location.origin}/lamlamtongue-${e.slug}/\nYour code: ${e.code}`;
+        try { await navigator.clipboard.writeText(words); message.textContent = 'Message copied. Anyone with the code can see and add photos.'; } catch { message.textContent = words; }
+      } }, 'Copy message for guests'), el('a', { href: `/lamlamtongue-${e.slug}/` }, 'Open the event page')),
       e.registration && !e.seats.length && el('p', { class: 'lead' }, 'No one has asked for a seat yet.'),
       groups.map(([status, title]) => { const list = e.seats.filter((s) => s.status === status); return list.length ? [el('h3', {}, title), ...list.map((s) => guest(e, s, message))] : []; }));
   }), el('div', { class: 'row' }, el('button', { class: 'link', onclick: () => { memory.set('host', null); signIn(); } }, 'Sign out on this device')));

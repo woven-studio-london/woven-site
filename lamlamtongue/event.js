@@ -1,6 +1,6 @@
 import { day, el, memory, pounds, seats, time } from './api.js?v=3';
 import { ask, saveFile } from './drive.js?v=2';
-import { photoWall } from './photos.js?v=3';
+import { photoWall } from './photos.js?v=4';
 import { events } from './events.js?v=1';
 
 const slug = document.body.dataset.event;
@@ -198,7 +198,7 @@ async function start() {
     jumpTo('#act', event.phase === 'night' ? 'Add your photos' : 'See the photos');
     await photoWall(act, event, [memory.get('host'), memory.get(`guest-${slug}`), token].filter(Boolean));
   }
-  if (opened) act.scrollIntoView();
+  if (opened || location.hash === '#act') act.scrollIntoView();
 }
 addEventListener('hashchange', () => { if (/seat=|guest=/.test(location.hash)) start(); });
 start();

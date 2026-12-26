@@ -58,6 +58,8 @@
 .tongue .lick { transform-box: fill-box; transform-origin: 50% 0; }
 
 /* Photo wall */
+.code { max-width: 340px; }
+.code input { text-transform: uppercase; letter-spacing: .12em; }
 .tools { position: sticky; top: 0; z-index: 2; background: var(--tint-warm); padding: 12px 0; margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .tools .count { margin-right: auto; }
 @media (max-width: 480px) { .tools .count { flex: 0 0 100%; } .tools .btn { flex: 1; } }

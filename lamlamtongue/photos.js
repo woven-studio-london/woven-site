@@ -9,6 +9,30 @@ async function each(items, together, work) {
 }
 const photos = (n) => (n === 1 ? '1 photo' : `${n} photos`);
 
+// Guests type the code from Lam's message. Capitals, spaces and the dash don't matter.
+function codeForm(root, event) {
+  const input = el('input', { id: 'code', required: true, maxlength: 20, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-describedby': 'code-msg' });
+  const message = el('p', { class: 'msg', id: 'code-msg', role: 'alert' });
+  const button = el('button', { class: 'btn' }, 'Open the photos');
+  return el('form', { class: 'code', novalidate: true, onsubmit: async (e) => {
+    e.preventDefault();
+    const code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!code) { message.textContent = 'Type your code first.'; return input.focus(); }
+    button.disabled = true;
+    message.textContent = 'Checking.';
+    try {
+      await ask('list', { event: event.slug, as: code });
+      memory.set(`guest-${event.slug}`, code);
+      await photoWall(root, event, [code]);
+      root.querySelector('.btn')?.focus({ preventScroll: true });
+    } catch (err) {
+      message.textContent = err.status === 401 ? 'That code isn’t right. Check it and try again.' : err.message;
+      button.disabled = false;
+      input.focus();
+    }
+  } }, el('div', { class: 'field' }, el('label', { for: 'code' }, 'Your code'), input), message, el('div', { class: 'row' }, button));
+}
+
 export async function photoWall(root, event, codes) {
   let as, list, failure;
   for (const code of codes) {
@@ -19,7 +43,8 @@ export async function photoWall(root, event, codes) {
     const open = await ask('public', { event: event.slug }).catch(() => []);
     root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
       open.length > 0 && el('div', { class: 'wall' }, open.map((p, i) => el('img', { class: 'shot', src: jpegUrl(p), alt: `${event.title}, photo ${i + 1}` }))),
-      el('p', { class: 'lead' }, !failure || failure.status === 401 ? 'The rest are for the people who were there. Open the link Lam sent you to see them, download them and add your own.' : failure.message)));
+      el('p', { class: 'lead' }, !failure || failure.status === 401 ? 'Photos are for the people at the table. Type the code Lam sent you to see them, download them and add your own.' : failure.message),
+      (!failure || failure.status === 401) && codeForm(root, event)));
     return;
   }
   const isHost = as === memory.get('host');
