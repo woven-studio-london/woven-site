@@ -1,5 +1,6 @@
-import { api, address, day, el, memory, pounds, seats, time } from './api.js?v=2';
-import { photoWall } from './photos.js?v=2';
+import { day, el, memory, pounds, seats, time } from './api.js?v=3';
+import { ask, saveFile } from './drive.js?v=2';
+import { photoWall } from './photos.js?v=3';
 import { events } from './events.js?v=1';
 
 const slug = document.body.dataset.event;
@@ -24,11 +25,14 @@ const cost = (event, party) => {
     ? [`${pounds(event.costPence * party)} for ${party}`, `${pounds(event.costPence)} a person. Lam will be in touch about paying.`]
     : [`${pounds(event.costPence)} a person`, 'Pay Lam directly, not here.'];
 };
-const left = (event) => (event.seatsLeft ? `${event.seatsLeft} of ${event.capacity} left` : 'Full, but there’s a waiting list');
+// The count comes from the script, a moment after the page.
+const left = (event) => (event.seatsLeft == null ? `${event.capacity} at the table` : event.seatsLeft ? `${event.seatsLeft} of ${event.capacity} left` : 'Full, but there’s a waiting list');
 const when = (event) => fact('When', day(event.starts), `${time(event.starts)}${event.till ? ` till ${event.till}` : ''}`);
 const facts = (event, { where = event.area, whereNote, party = 1, seat } = {}) => el('dl', { class: 'facts' },
   when(event), fact('Where', where, whereNote),
   fact('Cost', ...cost(event, party)), fact('Seats', seat ?? left(event)));
+
+const invite = (event) => (event.seatsLeft === 0 ? 'Join the waiting list' : 'Save me a seat');
 
 function field(name, label, control, hint) {
   const id = `f-${name}`;
@@ -57,9 +61,11 @@ function invitation(event) {
   const party = partySelect();
   const diet = dietary();
   const message = el('p', { class: 'msg', role: 'alert' });
-  const button = el('button', { class: 'btn' }, event.seatsLeft ? 'Save me a seat' : 'Join the waiting list');
+  const button = el('button', { class: 'btn' }, invite(event));
+  const title = el('h3', {}, invite(event));
+  const token = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
   const form = el('form', { class: 'card', novalidate: true },
-    el('h3', {}, event.seatsLeft ? 'Save me a seat' : 'Join the waiting list'),
+    title,
     field('name', 'Your name', name), field('email', 'Email', email, 'The address and details go here.'),
     field('party', 'How many of you?', party), field('dietary', 'Tell me what you can’t eat', diet, dietHint),
     message, el('div', { class: 'row' }, button),
@@ -74,17 +80,37 @@ function invitation(event) {
       if (!ok) { input.after(el('p', { class: 'bad', role: 'alert' }, words)); first ??= input; }
     }
     if (first) return first.focus();
-    const seat = await busy(button, message, () => api('POST', `/events/${slug}/seats`, {
-      body: { name: name.value, email: email.value.trim(), party: Number(party.value), dietary: diet.value },
+    const seat = await busy(button, message, () => ask('request', {
+      event: slug, seat: token, name: name.value, email: email.value.trim(), party: Number(party.value), dietary: diet.value,
     }));
     if (!seat) return;
-    memory.set(`seat-${slug}`, seat.token);
-    showSeat(event, seat, seat.token, true);
+    memory.set(`seat-${slug}`, token);
+    jumpTo('#act', 'Your seat');
+    showSeat(event, seat, token, true);
   });
   act.replaceChildren(el('div', { class: 'wrap invite' },
     el('div', {}, el('h2', {}, 'Come hungry'),
       el('p', { class: 'lead' }, 'A long table, a lot of courses and glasses that don’t stay empty.'),
       facts(event, { whereNote: 'You’ll get the full address when Lam confirms your seat.' })), form));
+  jumpTo('#act', invite(event));
+  ask('seats').then((list) => {
+    event.seatsLeft = list.find((e) => e.slug === slug)?.seatsLeft;
+    if (!form.isConnected) return;
+    act.querySelector('.facts > :last-child dd').textContent = left(event);
+    title.textContent = button.textContent = invite(event);
+    jumpTo('#act', invite(event));
+  }).catch(() => { /* The form works without a count. */ });
+}
+
+async function yourSeat(event, token) {
+  const lead = el('p', { class: 'lead' }, 'Finding your seat.');
+  jumpTo('#act', 'Your seat');
+  act.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, 'Come hungry'), lead, el('dl', { class: 'facts' }, when(event), fact('Where', event.area))));
+  try { await showSeat(event, await ask('seat', { event: slug, as: token }), token); } catch (e) {
+    if (e.status === 404) return invitation(event);
+    lead.textContent = e.message;
+    lead.after(el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => yourSeat(event, token) }, 'Try again')));
+  }
 }
 
 const status = {
@@ -120,7 +146,7 @@ async function showSeat(event, seat, token, isNew = false) {
     const message = el('p', { class: 'msg', role: 'status' });
     const save = el('button', { class: 'btn' }, 'Save changes');
     const cancel = el('button', { class: 'link', type: 'button' }, 'Cancel my seat');
-    const change = (body) => api('PATCH', `/events/${slug}/seat`, { as: token, body });
+    const change = (body) => ask('change', { event: slug, as: token, ...body });
     let sure = false;
     cancel.addEventListener('click', async () => {
       if (!sure) { sure = true; cancel.textContent = 'Yes, cancel my seat'; message.textContent = 'This gives your seat away. Press again to cancel.'; return; }
@@ -138,15 +164,15 @@ async function showSeat(event, seat, token, isNew = false) {
   } else {
     card.append(el('h3', {}, 'Changed your mind?'), el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => { memory.set(`seat-${slug}`, null); start(); } }, 'Ask for a seat')));
   }
+  const trouble = el('p', { class: 'msg', role: 'alert' });
   const calendar = seat.status === 'approved' && el('button', { class: 'btn quiet', onclick: async () => {
-    const url = URL.createObjectURL(await api('GET', `/events/${slug}/calendar`, { as: token }));
-    el('a', { href: url, download: 'lam-lam-tongue.ics' }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const text = await busy(calendar, trouble, () => ask('calendar', { event: slug, as: token }));
+    if (text) saveFile(new Blob([text], { type: 'text/calendar' }), 'lam-lam-tongue.ics');
   } }, 'Add to calendar');
   act.replaceChildren(el('div', { class: 'wrap invite' },
     el('div', {}, isNew && live && await mark(), heading, el('p', { class: 'lead' }, words),
       live && facts(event, { where: seat.address ?? event.area, party: seat.party, seat: `${seats(seat.party)} for ${seat.name}` }),
-      calendar && el('div', { class: 'row' }, calendar),
+      calendar && el('div', { class: 'row' }, calendar), trouble,
       seat.status === 'requested' || seat.status === 'waitlist' ? el('p', { class: 'note' }, 'To change anything, come back to this page on this device.') : null), card));
   if (isNew) { act.scrollIntoView(); heading.focus({ preventScroll: true }); }
 }
@@ -165,9 +191,7 @@ async function start() {
       el('dl', { class: 'facts' }, when(event), fact('Where', event.area))));
   } else if (event.phase === 'before') {
     menu.before(act);
-    let seat = null;
-    if (token) try { seat = await api('GET', `/events/${slug}/seat`, { as: token }); } catch (e) { if (e.status === 404) memory.set(`seat-${slug}`, null); }
-    if (seat) { jumpTo('#act', 'Your seat'); await showSeat(event, seat, token); } else { jumpTo('#act', event.seatsLeft ? 'Save me a seat' : 'Join the waiting list'); invitation(event); }
+    if (token) await yourSeat(event, token); else invitation(event);
   } else {
     // On the night the menu comes first; afterwards the photos do.
     if (event.phase === 'night') afterMenu.append(act); else menu.before(act);
