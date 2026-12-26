@@ -27,6 +27,15 @@
 .hero a:focus-visible, .foot a:focus-visible { outline: 3px solid #f8ece2; outline-offset: 4px; }
 .key { max-width: 1040px; margin: clamp(48px, 7vw, 72px) auto 0; padding: 0 0 32px; font-size: 16px; }
 
+/* Event pages: a bar back to the home page, then the event's own title. Together they fill the screen. */
+.top { height: 72px; padding: 0 20px; display: flex; align-items: center; background: var(--band); }
+.top a { display: flex; align-items: center; min-height: 48px; }
+.top a:focus-visible { outline: 3px solid #f8ece2; outline-offset: 4px; }
+.top img { display: block; width: 204px; height: auto; }
+.event-hero h1 { width: auto; margin: 0; font-size: clamp(36px, min(12.5vw, 11svh), 104px); text-wrap: balance; }
+.hero.event-hero .frame > div { min-height: calc(100svh - 106px); }
+.event-hero .tower { min-height: 240px; }
+
 /* Invitation */
 .invite { display: grid; gap: 40px; align-items: start; }
 @media (min-width: 860px) { .invite { grid-template-columns: 1fr 1fr; gap: 72px; } }
