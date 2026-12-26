@@ -1,5 +1,5 @@
 import { el, memory } from './api.js?v=3';
-import { add as send, ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=2';
+import { add as send, ask, jpegUrl, prepare, saveFile, toBlob, zip } from './drive.js?v=3';
 
 const PART = 40;
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
