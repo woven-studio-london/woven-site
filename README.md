@@ -162,7 +162,7 @@ day, the photos after. Photos live in a private folder in the studio's Google Dr
 address in each page's `llt-photos` meta tag), never in this public repo; if it's down the menu still shows. Dates, area and seats are in
 `lamlamtongue/events.js`; guest codes are only in the script. Seats are asked for on the event page and answered on the host's page while `registration: true` is set both in `events.js` and in the script's own list; `events.js` alone only shows the form. Set it in `events.js` only once the script can send email (`woven-lamlamtongue/drive/README.md`). `lamlamtongue/host/` is the host's page. `lamlamtongue/brand/index.html`
 is the public copy of the brand guideline, written by `lamlamtongue-brand/source/web.py`: edit the guideline, not this copy.
-To add an event, copy an event page, change `data-event`, add it to `events.js` and to the script's own list, and add its poster to the home page. Bump `?v=` when a script or stylesheet changes.
+To add an event, copy an event page, change `data-event` and its title (the `h1`; the bar above it leads home), add it to `events.js` and to the script's own list, and add its poster to the home page. Bump `?v=` when a script or stylesheet changes.
 
 The menu below was first a page of its own. `lamlamtongue-christmas2026/index.html` is a Christmas party menu at `wovenstudio.london/lamlamtongue-christmas2026/`, in the **Playful** variant: colours are copied
 by name into `menu.css` from `woven-platform` `packages/tokens/src/variants.ts`, with Limelight in `lamlamtongue/fonts/` and Jost from `jtbf/fonts/`.
