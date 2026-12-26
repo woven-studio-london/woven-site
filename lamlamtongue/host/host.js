@@ -1,5 +1,5 @@
 import { day, el, memory, pounds, seats, time } from '../api.js?v=3';
-import { ask } from '../drive.js?v=3';
+import { ask } from '../drive.js?v=4';
 import { events as details } from '../events.js?v=1';
 
 const root = document.querySelector('#host');

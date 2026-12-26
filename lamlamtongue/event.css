@@ -75,6 +75,9 @@
 .shot[aria-pressed=true] img { opacity: .75; }
 .shot[aria-pressed=true] .tick { background: var(--band); }
 .shot[aria-pressed=true] .tick::before { content: '✓'; }
+.arriving { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 12px; }
+.arriving:empty { display: none; }
+.arriving img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tint-highlight); opacity: .6; }
 .empty { border: 1px solid var(--accent); padding: 48px 24px; text-align: center; margin-top: 24px; }
 dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--band-deep); color: #f8ece2; }
 dialog[open] { display: grid; grid-template-rows: auto 1fr auto; }

@@ -1,6 +1,6 @@
 import { day, el, memory, pounds, seats, time } from './api.js?v=3';
-import { ask, saveFile } from './drive.js?v=3';
-import { photoWall } from './photos.js?v=5';
+import { ask, saveFile } from './drive.js?v=4';
+import { photoWall } from './photos.js?v=6';
 import { events } from './events.js?v=1';
 
 const slug = document.body.dataset.event;
