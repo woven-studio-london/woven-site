@@ -68,7 +68,7 @@ export async function photoWall(root, event, codes) {
       const files = new Array(batch.length);
       let done = 0;
       message.textContent = `Getting photo 1 of ${batch.length}. Keep this page open.`;
-      await each(batch, 3, async (p, i) => {
+      await each(batch, 6, async (p, i) => {
         files[i] = { name: `lam-lam-tongue-${String(from + i + 1).padStart(3, '0')}.jpg`, blob: await full(p) };
         done += 1;
         message.textContent = `Got ${done} of ${batch.length}. Keep this page open.`;
