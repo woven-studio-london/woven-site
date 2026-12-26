@@ -33,12 +33,14 @@ function codeForm(root, event) {
   } }, el('div', { class: 'field' }, el('label', { for: 'code' }, 'Your code'), input), message, el('div', { class: 'row' }, button));
 }
 
+export const wallTitle = (event) => (event.phase === 'night' ? 'Get this down you, then get it on camera' : 'The leftovers');
+
 export async function photoWall(root, event, codes) {
   let as, list, failure;
   for (const code of codes) {
     try { list = await ask('list', { event: event.slug, as: code }); as = code; break; } catch (e) { failure = e; if (e.status !== 401) break; }
   }
-  const title = event.phase === 'night' ? 'Get this down you, then get it on camera' : 'The leftovers';
+  const title = wallTitle(event);
   if (!list) {
     const open = await ask('public', { event: event.slug }).catch(() => []);
     root.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, title),
