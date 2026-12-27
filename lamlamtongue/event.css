@@ -149,6 +149,8 @@ main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }
 .sum { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 16px; font-size: 20px; }
 .guest { background: var(--surface); padding: 20px; margin-top: 12px; display: grid; gap: 12px 32px; }
 @media (min-width: 760px) { .guest { grid-template-columns: 1fr auto; } }
+.tell { align-items: flex-start; }
+.tell .note { margin-top: 6px; }
 .guest h4 { margin: 0; font-size: 22px; }
 .guest p { margin-top: 4px; overflow-wrap: anywhere; }
 .guest .do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

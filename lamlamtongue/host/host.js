@@ -33,6 +33,29 @@ function guest(event, s, message) {
     s.status === 'approved' && !s.emailed && el('p', { class: 'msg' }, 'Email not sent')), el('div', { class: 'do' }, actions));
 }
 
+// The reminder, before the event, and the thank you, after it. Each goes once to everyone coming, on a second press.
+function emails(event, coming, message) {
+  const button = (kind, words, mark, wait) => {
+    const due = coming.filter((s) => !s[mark]);
+    const guests = due.length === 1 ? '1 guest' : `${due.length} guests`;
+    let sure = false;
+    const b = el('button', { class: 'btn small', disabled: Boolean(wait) || !due.length, onclick: async () => {
+      if (!sure) { sure = true; b.textContent = `Yes, email ${guests}`; message.textContent = `This emails ${due.map((s) => s.name).join(', ')}. Press again to send.`; return; }
+      b.disabled = true; b.textContent = 'Sending…';
+      try {
+        const r = await ask('tell', { as: memory.get('host'), event: event.slug, kind });
+        await load([r.sent && `Sent to ${r.sent === 1 ? '1 guest' : `${r.sent} guests`}.`, r.failed && `${r.failed} didn’t send. Press the button again to retry.`, r.over && `Google’s daily limit is reached, so ${r.over} will have to wait until tomorrow.`].filter(Boolean).join(' ') || 'Everyone has already been emailed.');
+      } catch (e) { await load(`${e.message} Check under the button who has been emailed before you try again.`); }
+    } }, words);
+    const sent = coming.length - due.length;
+    return el('div', {}, b, el('p', { class: 'note' }, wait || (!coming.length ? 'No one is coming yet.' : !sent ? `Goes to ${guests}.` : due.length ? `Sent to ${sent}. Goes to the other ${due.length}.` : 'Sent to everyone.')));
+  };
+  const now = Date.now();
+  return [el('h3', {}, 'Emails'), el('div', { class: 'row tell' },
+    button('reminder', 'Send reminder', 'reminded', now >= Date.parse(event.starts) && 'The event has started.'),
+    button('thanks', 'Send thank you', 'thanked', now < Date.parse(event.ends) && 'Ready once the event has finished.'))];
+}
+
 async function load(done = '') {
   if (!memory.get('host')) return signIn();
   let events;
@@ -56,6 +79,7 @@ async function load(done = '') {
         const words = `Add your photos from the ${e.title}, and save everyone else’s: ${location.origin}/lamlamtongue-${e.slug}/\nYour code: ${e.code}`;
         try { await navigator.clipboard.writeText(words); message.textContent = 'Message copied. Anyone with the code can see and add photos.'; } catch { message.textContent = words; }
       } }, 'Copy message for guests'), el('a', { href: `/lamlamtongue-${e.slug}/` }, 'Open the event page')),
+      e.registration && emails(e, coming, message),
       e.registration && !e.seats.length && el('p', { class: 'lead' }, 'No one has asked for a seat yet.'),
       groups.map(([status, title]) => { const list = e.seats.filter((s) => s.status === status); return list.length ? [el('h3', {}, title), ...list.map((s) => guest(e, s, message))] : []; }));
   }), el('div', { class: 'row' }, el('button', { class: 'link', onclick: () => { memory.set('host', null); signIn(); } }, 'Sign out on this device')));
