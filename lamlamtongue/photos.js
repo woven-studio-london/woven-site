@@ -7,6 +7,9 @@ async function each(items, together, work) {
   const waiting = items.entries();
   await Promise.all(Array.from({ length: together }, async () => { for (const [i, item] of waiting) await work(item, i); }));
 }
+// Opening a full-size photo takes a lot of memory, and an iPhone closes a page that opens several together, so they take turns.
+let turn = Promise.resolve();
+const inTurn = (job) => { const mine = turn.then(job); turn = mine.catch(() => {}); return mine; };
 // The mark moving above one line that says what's happening. The brand never loops the tongue in and out, so it slides out once and
 // then only sways a little (event.css).
 const moving = fetch(new URL('brand/mark-animated.svg', import.meta.url)).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement).catch(() => null);
@@ -152,9 +155,9 @@ export async function photoWall(root, event, codes) {
     const line = () => `Adding photo ${Math.min(settled + failed.length + 1, files.length)} of ${files.length}. Keep this page open.`;
     const cover = overlay(line());
     const tell = () => cover.say(line());
-    await each(files, 3, async (f) => {
+    await each(files, 6, async (f) => {
       try {
-        const ready = await prepare(f);
+        const ready = await inTurn(() => prepare(f));
         const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
         const saved = await send({ event: event.slug, as, id, credit: credit.value.trim(), ...ready });
         previews.set(id, jpegUrl(ready.small));
