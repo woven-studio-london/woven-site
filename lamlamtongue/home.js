@@ -11,7 +11,8 @@ for (const e of events) {
   if (e.phase === 'after') {
     const strip = el('div', { class: 'strip', hidden: true });
     ask('public', { event: e.slug }).then((photos) => {
-      strip.append(...photos.slice(0, 3).map((p, i) => el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` })));
+      // One large and four small, or one large and two small. In between, the extras wait.
+      strip.append(...photos.slice(0, photos.length >= 5 ? 5 : 3).map((p, i) => el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` })));
       strip.hidden = !photos.length;
     }).catch(() => { /* The list works without photos. */ });
     list.append(el('li', {},

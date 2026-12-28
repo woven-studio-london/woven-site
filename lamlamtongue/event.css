@@ -134,13 +134,22 @@ main.home { display: block; justify-items: normal; padding: 0 0 clamp(56px, 9vw,
 .poster svg { width: 100%; max-height: 300px; --glass: var(--accent-on-dark); }
 @media (min-width: 700px) { #next .poster .in { grid-template-columns: 1fr 1fr; padding: 48px; } }
 .past { margin-top: 32px; border-top: 1px solid var(--accent); }
-.past li { display: grid; gap: 20px 48px; padding: 32px 0; border-bottom: 1px solid var(--accent); }
-@media (min-width: 800px) { .past li { grid-template-columns: 1fr 1.6fr; } }
+.past li { display: grid; gap: 20px; padding: 32px 0 40px; border-bottom: 1px solid var(--accent); }
 .past h3 { font: 400 32px/1.1 Limelight, Broadway, Georgia, serif; }
 .past .when { color: var(--text); font-weight: 500; }
 .past .link { display: inline-flex; align-items: center; }
-.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
-.strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+/* The first photo leads: across the top on a phone, down the left side on a wider screen. */
+.strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.strip img:is(:only-child, :first-child:nth-last-child(n + 3)) { grid-column: 1 / -1; }
+.strip img:only-child { max-width: 640px; }
+.motion .strip img { animation: wait-in .4s; }
+@media (min-width: 700px) {
+  .strip:has(:nth-child(3)) { grid-template-columns: 2fr 1fr; }
+  .strip:has(:nth-child(5)) { grid-template-columns: 2fr 1fr 1fr; }
+  /* No height of its own, so the small photos set the rows and this one fills both. */
+  .strip img:first-child:nth-last-child(n + 3) { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; height: 0; min-height: 100%; }
+}
 
 /* Host */
 main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }
