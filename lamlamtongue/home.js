@@ -1,6 +1,7 @@
 import { day, el } from './api.js?v=3';
-import { ask, jpegUrl } from './drive.js?v=4';
-import { events } from './events.js?v=1';
+import { ask } from './drive.js?v=4';
+import { events } from './events.js?v=3';
+import { pastEvent } from './past-event.js?v=1';
 
 const next = document.querySelector('#next');
 const past = document.querySelector('#past');
@@ -9,15 +10,10 @@ for (const e of events) {
   const poster = document.querySelector(`[data-slug="${e.slug}"]`);
   if (!poster) continue;
   if (e.phase === 'after') {
-    const strip = el('div', { class: 'strip', hidden: true });
-    ask('public', { event: e.slug }).then((photos) => {
-      strip.append(...photos.slice(0, 3).map((p, i) => el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` })));
-      strip.hidden = !photos.length;
-    }).catch(() => { /* The list works without photos. */ });
-    list.append(el('li', {},
-      el('div', {}, el('h3', {}, poster.querySelector('h3').textContent), el('p', { class: 'when' }, day(e.starts)), el('p', {}, poster.querySelector('.line').textContent),
-        el('a', { class: 'link', href: poster.getAttribute('href') }, 'Menu and photos')),
-      strip));
+    list.append(el('li', {}, pastEvent({
+      title: poster.querySelector('h3').textContent, when: day(e.starts), line: poster.querySelector('.line').textContent, href: poster.getAttribute('href'),
+      photos: ask('public', { event: e.slug }), frames: e.photos,
+    })));
     poster.remove();
     continue;
   }

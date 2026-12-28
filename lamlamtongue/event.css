@@ -134,13 +134,7 @@ main.home { display: block; justify-items: normal; padding: 0 0 clamp(56px, 9vw,
 .poster svg { width: 100%; max-height: 300px; --glass: var(--accent-on-dark); }
 @media (min-width: 700px) { #next .poster .in { grid-template-columns: 1fr 1fr; padding: 48px; } }
 .past { margin-top: 32px; border-top: 1px solid var(--accent); }
-.past li { display: grid; gap: 20px 48px; padding: 32px 0; border-bottom: 1px solid var(--accent); }
-@media (min-width: 800px) { .past li { grid-template-columns: 1fr 1.6fr; } }
-.past h3 { font: 400 32px/1.1 Limelight, Broadway, Georgia, serif; }
-.past .when { color: var(--text); font-weight: 500; }
-.past .link { display: inline-flex; align-items: center; }
-.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
-.strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.past > li { padding: 32px 0 40px; border-bottom: 1px solid var(--accent); }
 
 /* Host */
 main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }

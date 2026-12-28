@@ -23,9 +23,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="preload" href="fonts/Limelight-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="menu.css?v=11">
-<link rel="stylesheet" href="event.css?v=6">
+<link rel="stylesheet" href="event.css?v=9">
+<link rel="stylesheet" href="past-event.css?v=1">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion')</script>
-<script type="module" src="home.js?v=5"></script>
+<script type="module" src="home.js?v=7"></script>
 </head>
 <body>
 <header class="hero home-hero">
@@ -74,8 +75,7 @@
 
   <section id="past" aria-labelledby="past-title" hidden><div class="wrap">
     <h2 id="past-title">Already in the belly</h2>
-    <!-- One <li> per past event: h3, p.when, a line about it, then div.strip for photos without faces.
-         home.js moves an event here from “What’s cooking” once it’s over. -->
+    <!-- One <li> per past event, each a past-event.js component. home.js moves an event here from “What’s cooking” once it’s over. -->
     <ul class="past"></ul>
   </div></section>
 </main>
