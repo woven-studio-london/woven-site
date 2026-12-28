@@ -1,0 +1,24 @@
+/* The past event component, made by past-event.js. Colours come from menu.css and the link from event.css. */
+.past-event { display: grid; gap: 20px; }
+.past-event h3 { font: 400 32px/1.1 Limelight, Broadway, Georgia, serif; }
+.past-event p { color: var(--text-muted); margin-top: 6px; text-wrap: balance; }
+.past-event .when { color: var(--text); font-weight: 500; }
+.past-event .link { display: inline-flex; align-items: center; }
+/* The first photo leads: across the top on a phone, down the left side on a wider screen. */
+.past-event .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.past-event .strip[hidden] { display: none; }
+.past-event .strip > * { display: block; position: relative; isolation: isolate; aspect-ratio: 3 / 2; overflow: hidden; }
+.past-event .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.past-event .strip img.framed { inset: auto; max-width: none; height: auto; translate: -50% -50%; }
+/* Amber over the middle, shadow at the edges. past-event.js sets --dusk from how bright the photo is. */
+.past-event .strip > *::after { content: ''; position: absolute; inset: 0; background: radial-gradient(farthest-corner, #f0d8b4 20%, #cbae89 60%, #5e4530); mix-blend-mode: multiply; opacity: var(--dusk, 1); }
+.past-event .strip > :is(:only-child, :first-child:nth-last-child(n + 3)) { grid-column: 1 / -1; }
+.past-event .strip > :only-child { max-width: 640px; }
+.motion .past-event .strip > * { animation: past-event-in .4s; }
+@keyframes past-event-in { from { opacity: 0; } }
+@media (min-width: 700px) {
+  .past-event .strip:has(> :nth-child(3)) { grid-template-columns: calc((200% - 4px) / 3) 1fr; }
+  .past-event .strip:has(> :nth-child(5)) { grid-template-columns: calc(50% - 2px) 1fr 1fr; }
+  /* No height of its own, so the small photos set the rows and this one fills both. The columns above allow for the 8px gap, so it is 3:2 as well. */
+  .past-event .strip > :first-child:nth-last-child(n + 3) { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; height: 0; min-height: 100%; }
+}
