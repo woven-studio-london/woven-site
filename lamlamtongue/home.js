@@ -2,6 +2,17 @@ import { day, el } from './api.js?v=3';
 import { ask, jpegUrl } from './drive.js?v=4';
 import { events } from './events.js?v=1';
 
+// Candlelight, as on Instagram: bright photos get the full warm shadow, photos already taken in the dark get none.
+async function candlelight(img, frame) {
+  await img.decode();
+  const pen = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d');
+  pen.drawImage(img, 0, 0, 16, 16);
+  const dots = pen.getImageData(0, 0, 16, 16).data;
+  let light = 0;
+  for (let i = 0; i < dots.length; i += 4) light += (0.2126 * dots[i] + 0.7152 * dots[i + 1] + 0.0722 * dots[i + 2]) / 256;
+  frame.style.setProperty('--dusk', Math.min(1, Math.max(0, (light - 60) / 40)).toFixed(2));
+}
+
 const next = document.querySelector('#next');
 const past = document.querySelector('#past');
 const list = past.querySelector('.past');
@@ -12,7 +23,12 @@ for (const e of events) {
     const strip = el('div', { class: 'strip', hidden: true });
     ask('public', { event: e.slug }).then((photos) => {
       // One large and four small, or one large and two small. In between, the extras wait.
-      strip.append(...photos.slice(0, photos.length >= 5 ? 5 : 3).map((p, i) => el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` })));
+      strip.append(...photos.slice(0, photos.length >= 5 ? 5 : 3).map((p, i) => {
+        const img = el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` });
+        const frame = el('span', {}, img);
+        candlelight(img, frame).catch(() => { /* It shows with the full shadow. */ });
+        return frame;
+      }));
       strip.hidden = !photos.length;
     }).catch(() => { /* The list works without photos. */ });
     list.append(el('li', {},
