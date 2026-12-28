@@ -1,6 +1,6 @@
 import { day, el } from './api.js?v=3';
 import { ask, jpegUrl } from './drive.js?v=4';
-import { events } from './events.js?v=1';
+import { events } from './events.js?v=2';
 
 // Candlelight, as on Instagram: bright photos get the full warm shadow, photos already taken in the dark get none.
 async function candlelight(img, frame) {
@@ -13,6 +13,15 @@ async function candlelight(img, frame) {
   frame.style.setProperty('--dusk', Math.min(1, Math.max(0, (light - 60) / 40)).toFixed(2));
 }
 
+async function inOrder(photos, order = []) {
+  const marks = await Promise.all(photos.map(async (p) => {
+    const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p)));
+    return [...sum.subarray(0, 4)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }));
+  const place = (i) => (order.includes(marks[i]) ? order.indexOf(marks[i]) : order.length);
+  return photos.map((p, i) => i).sort((a, b) => place(a) - place(b)).map((i) => photos[i]);
+}
+
 const next = document.querySelector('#next');
 const past = document.querySelector('#past');
 const list = past.querySelector('.past');
@@ -21,7 +30,7 @@ for (const e of events) {
   if (!poster) continue;
   if (e.phase === 'after') {
     const strip = el('div', { class: 'strip', hidden: true });
-    ask('public', { event: e.slug }).then((photos) => {
+    ask('public', { event: e.slug }).then((photos) => inOrder(photos, e.photos).catch(() => photos)).then((photos) => {
       // One large and four small, or one large and two small. In between, the extras wait.
       strip.append(...photos.slice(0, photos.length >= 5 ? 5 : 3).map((p, i) => {
         const img = el('img', { src: jpegUrl(p), alt: `${e.title}, photo ${i + 1}` });
