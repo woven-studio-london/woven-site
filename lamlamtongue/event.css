@@ -140,17 +140,18 @@ main.home { display: block; justify-items: normal; padding: 0 0 clamp(56px, 9vw,
 .past .link { display: inline-flex; align-items: center; }
 /* The first photo leads: across the top on a phone, down the left side on a wider screen. */
 .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.strip > * { display: block; position: relative; isolation: isolate; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.strip > * { display: block; position: relative; isolation: isolate; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; overflow: hidden; }
 .strip span img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.strip span img.framed { inset: auto; max-width: none; height: auto; translate: -50% -50%; }
 /* Amber over the middle, shadow at the edges. home.js sets --dusk from how bright the photo is. */
 .strip span::after { content: ''; position: absolute; inset: 0; background: radial-gradient(farthest-corner, #f0d8b4 20%, #cbae89 60%, #5e4530); mix-blend-mode: multiply; opacity: var(--dusk, 1); }
 .strip > :is(:only-child, :first-child:nth-last-child(n + 3)) { grid-column: 1 / -1; }
 .strip > :only-child { max-width: 640px; }
 .motion .strip > * { animation: wait-in .4s; }
 @media (min-width: 700px) {
-  .strip:has(> :nth-child(3)) { grid-template-columns: 2fr 1fr; }
-  .strip:has(> :nth-child(5)) { grid-template-columns: 2fr 1fr 1fr; }
-  /* No height of its own, so the small photos set the rows and this one fills both. */
+  .strip:has(> :nth-child(3)) { grid-template-columns: calc((200% - 4px) / 3) 1fr; }
+  .strip:has(> :nth-child(5)) { grid-template-columns: calc(50% - 2px) 1fr 1fr; }
+  /* No height of its own, so the small photos set the rows and this one fills both. The columns above allow for the 8px gap, so it is 3:2 as well. */
   .strip > :first-child:nth-last-child(n + 3) { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; height: 0; min-height: 100%; }
 }
 
