@@ -47,6 +47,8 @@ const partySelect = (value = 1, max = 6) => {
   s.value = value;
   return s;
 };
+const mobileInput = (value = '') => { const i = el('input', { type: 'tel', maxlength: 40, autocomplete: 'tel' }); i.value = value; return i; };
+const mobileField = (input) => field('mobile', 'Mobile number (optional)', input, 'So Lam can send your confirmation and reminders on WhatsApp. Outside the UK, start with + and the country code.');
 const dietary = (value = '') => { const t = el('textarea', { rows: 3, maxlength: 600 }); t.value = value; return t; };
 const dietHint = 'Allergies, diets and anything you avoid, for everyone in your group.';
 
@@ -56,8 +58,8 @@ async function busy(button, message, work) {
   try { return await work(); } catch (e) { message.textContent = e.message; } finally { button.disabled = false; }
 }
 
-// Points out a missing name or email, and returns the first field to fix.
-function missing(form, name, email) {
+// Points out a missing name or email, or a mobile number that can't be right, and returns the first field to fix.
+function missing(form, name, email, mobile) {
   form.querySelectorAll('.bad').forEach((b) => b.remove());
   let first;
   for (const [input, words] of [[name, 'Add your name.'], [email, 'Add an email address, like name@example.com.']]) {
@@ -65,12 +67,16 @@ function missing(form, name, email) {
     input.setAttribute('aria-invalid', String(!ok));
     if (!ok) { input.after(el('p', { class: 'bad', role: 'alert' }, words)); first ??= input; }
   }
+  const fine = !mobile.value.trim() || /^(\+|0)[\d\s().-]{9,}$/.test(mobile.value.trim());
+  mobile.setAttribute('aria-invalid', String(!fine));
+  if (!fine) { mobile.after(el('p', { class: 'bad', role: 'alert' }, 'Check your mobile number, or leave it empty.')); first ??= mobile; }
   return first;
 }
 
 function invitation(event) {
   const name = el('input', { required: true, maxlength: 80, autocomplete: 'name' });
   const email = el('input', { required: true, type: 'email', maxlength: 200, autocomplete: 'email' });
+  const mobile = mobileInput();
   const party = partySelect();
   const diet = dietary();
   const message = el('p', { class: 'msg', role: 'alert' });
@@ -79,16 +85,16 @@ function invitation(event) {
   const token = newToken();
   const form = el('form', { class: 'card', novalidate: true },
     title,
-    field('name', 'Your name', name), field('email', 'Email', email, 'The address and details go here.'),
+    field('name', 'Your name', name), field('email', 'Email', email, 'The address and details go here.'), mobileField(mobile),
     field('party', 'How many of you?', party), field('dietary', 'Tell me what you can’t eat', diet, dietHint),
     message, el('div', { class: 'row' }, button),
     el('p', { class: 'note' }, 'Only Lam sees this, and it’s deleted 90 days after the party.'));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const wrong = missing(form, name, email);
+    const wrong = missing(form, name, email, mobile);
     if (wrong) return wrong.focus();
     const seat = await busy(button, message, () => ask('request', {
-      event: slug, seat: token, name: name.value, email: email.value.trim(), party: Number(party.value), dietary: diet.value,
+      event: slug, seat: token, name: name.value, email: email.value.trim(), mobile: mobile.value, party: Number(party.value), dietary: diet.value,
     }));
     if (!seat) return;
     memory.set(`seat-${slug}`, token);
@@ -150,6 +156,7 @@ async function showSeat(event, seat, token, isNew = false) {
   if (live) {
     const party = partySelect(seat.party, seat.status === 'approved' ? seat.party : 6);
     const diet = dietary(seat.dietary);
+    const mobile = mobileInput(seat.mobile);
     const message = el('p', { class: 'msg', role: 'status' });
     const save = el('button', { class: 'btn' }, 'Save changes');
     const cancel = el('button', { class: 'link', type: 'button' }, 'Cancel my seat');
@@ -161,10 +168,10 @@ async function showSeat(event, seat, token, isNew = false) {
       if (next) { memory.set(`seat-${slug}`, null); showSeat(event, next, token, true); }
     });
     const form = el('form', {}, el('h3', {}, 'Change your details'), field('party', 'How many of you?', party, seat.status === 'approved' ? 'To add more people, ask Lam first.' : null),
-      field('dietary', 'Tell me what you can’t eat', diet, dietHint), message, el('div', { class: 'row' }, save, cancel));
+      mobileField(mobile), field('dietary', 'Tell me what you can’t eat', diet, dietHint), message, el('div', { class: 'row' }, save, cancel));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const next = await busy(save, message, () => change({ party: Number(party.value), dietary: diet.value }));
+      const next = await busy(save, message, () => change({ party: Number(party.value), dietary: diet.value, mobile: mobile.value }));
       if (next) { await showSeat(event, next, token); act.querySelector('.card .msg').textContent = 'Saved.'; }
     });
     card.append(form);
@@ -200,20 +207,21 @@ const undecided = (event) => el('dl', { class: 'facts' }, fact('Where', event.ar
 function interest(event, note) {
   const name = el('input', { required: true, maxlength: 80, autocomplete: 'name' });
   const email = el('input', { required: true, type: 'email', maxlength: 200, autocomplete: 'email' });
+  const mobile = mobileInput();
   const party = partySelect();
   const picker = dayPicker(event);
   const message = el('p', { class: 'msg', role: 'alert' });
   const button = el('button', { class: 'btn' }, 'Send my days');
   const token = newToken();
   const form = el('form', { class: 'card', novalidate: true }, el('h3', {}, 'I’m interested'),
-    picker.set, field('name', 'Your name', name), field('email', 'Email', email, 'Lam will write here once the date is set.'), field('party', 'How many of you?', party),
+    picker.set, field('name', 'Your name', name), field('email', 'Email', email, 'Lam will write here once the date is set.'), mobileField(mobile), field('party', 'How many of you?', party),
     message, el('div', { class: 'row' }, button), el('p', { class: 'note' }, 'This doesn’t save you a seat yet. Only Lam sees this, and it’s deleted 90 days after the party.'));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const field = missing(form, name, email);
-    const wrong = picker.missing() ?? field;
+    const other = missing(form, name, email, mobile);
+    const wrong = picker.missing() ?? other;
     if (wrong) return wrong.focus();
-    const answer = await busy(button, message, () => ask('interest', { event: slug, seat: token, name: name.value, email: email.value.trim(), party: Number(party.value), dates: picker.days() }));
+    const answer = await busy(button, message, () => ask('interest', { event: slug, seat: token, name: name.value, email: email.value.trim(), mobile: mobile.value, party: Number(party.value), dates: picker.days() }));
     if (!answer) return;
     memory.set(`interest-${slug}`, token);
     showInterest(event, answer, token, true);
@@ -226,6 +234,7 @@ function interest(event, note) {
 
 async function showInterest(event, answer, token, isNew = false) {
   const heading = el('h2', { tabindex: '-1' }, 'Got your days');
+  const mobile = mobileInput(answer.mobile);
   const party = partySelect(answer.party);
   const picker = dayPicker(event, answer.dates);
   const message = el('p', { class: 'msg', role: 'status' });
@@ -237,16 +246,16 @@ async function showInterest(event, answer, token, isNew = false) {
     if (!sure) { sure = true; leave.textContent = 'Yes, take me off'; message.textContent = 'This deletes your answer. Press again to confirm.'; return; }
     if (await busy(leave, message, () => send({ cancel: true }))) { memory.set(`interest-${slug}`, null); interest(event, 'You’re off the list, and your answer is deleted.'); act.scrollIntoView(); }
   });
-  const form = el('form', { class: 'card' }, el('h3', {}, 'Change your days'), picker.set, field('party', 'How many of you?', party), message, el('div', { class: 'row' }, save, leave));
+  const form = el('form', { class: 'card' }, el('h3', {}, 'Change your days'), picker.set, mobileField(mobile), field('party', 'How many of you?', party), message, el('div', { class: 'row' }, save, leave));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     form.querySelectorAll('.bad').forEach((b) => b.remove());
     const wrong = picker.missing();
     if (wrong) return wrong.focus();
-    if (await busy(save, message, () => send({ party: Number(party.value), dates: picker.days() }))) message.textContent = 'Saved.';
+    if (await busy(save, message, () => send({ mobile: mobile.value, party: Number(party.value), dates: picker.days() }))) message.textContent = 'Saved.';
   });
   act.replaceChildren(el('div', { class: 'wrap invite' }, el('div', {}, isNew && await mark(), heading,
-    el('p', { class: 'lead' }, `Thanks, ${answer.name}. Lam will email you once the date is set, and you can ask for a seat then.`),
+    el('p', { class: 'lead' }, `Thanks, ${answer.name}. Lam will be in touch once the date is set, and you can ask for a seat then.`),
     undecided(event), el('p', { class: 'note' }, 'To change your days, come back to this page on this device.')), form));
   jumpTo('#act', 'Your days');
   if (isNew) { act.scrollIntoView(); heading.focus({ preventScroll: true }); }

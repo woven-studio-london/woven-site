@@ -13,6 +13,17 @@ function signIn(problem) {
     el('div', { class: 'field' }, el('label', { for: 'key' }, 'Host key'), input), problem && el('p', { class: 'msg', role: 'alert' }, problem), el('div', { class: 'row' }, el('button', { class: 'btn' }, 'Open the guest list'))));
 }
 
+// Opens WhatsApp with the message written. The host reads it and presses send there.
+const whatsapp = (s, words, text) => s.mobile && el('a', { class: 'btn small quiet', target: '_blank', rel: 'noopener', href: `https://wa.me/${s.mobile.slice(1)}?text=${encodeURIComponent(text)}` }, words);
+const when = (event) => `${day(event.starts)} at ${time(event.starts)}`;
+const hello = (s) => `Hello ${s.name}, it’s Lam from Lam Lam Tongue.`;
+const texts = {
+  days: (event, s) => `${hello(s)} Thanks for sending your days for ${event.title}: ${s.dates.map((d) => `${weekday(d)} ${dayMonth(d)}`).join(', ')}. I’ll message you here once the date is set.`,
+  date: (event, s) => `${hello(s)} ${event.title} has a date: ${when(event)}. If you can make it, ask for your seat here: ${location.origin}/lamlamtongue-${event.slug}/`,
+  confirmation: (event, s) => `${hello(s)} You’re in for ${event.title}, with ${seats(s.party)} saved.\n\nWhen: ${when(event)}${event.till ? ` till ${event.till}` : ''}\nWhere: ${event.address}\n\nTo change your details or cancel, use the link in your email.`,
+  reminder: (event, s) => `${hello(s)} The table’s nearly laid for ${event.title}. See you on ${when(event)}.\n\nWhere: ${event.address}\nWhat you can’t eat: ${s.dietary || 'nothing listed'}\n\nIf that’s wrong, or you can’t make it, tell me here.`,
+};
+
 function guest(event, s, message) {
   const send = async (body, done) => {
     try {
@@ -21,14 +32,15 @@ function guest(event, s, message) {
     } catch (e) { message.textContent = e.message; message.scrollIntoView({ block: 'center' }); await null; }
   };
   const button = (words, body, done, quiet) => el('button', { class: `btn small${quiet ? ' quiet' : ''}`, onclick: (e) => { e.target.disabled = true; send(body, done).finally(() => { e.target.disabled = false; }); } }, words);
-  const actions = ['cancelled', 'interested'].includes(s.status) ? [] : [
+  const actions = s.status === 'cancelled' ? [] : s.status === 'interested' ? [whatsapp(s, 'WhatsApp the date', texts.date(event, s))] : [
     s.status !== 'approved' && button('Approve', { status: 'approved' }, `${s.name} is in, and the address is on its way.`),
     s.status === 'requested' && button('Waiting list', { status: 'waitlist' }, `${s.name} is on the waiting list.`, true),
     s.status !== 'approved' && s.status !== 'declined' && button('Decline', { status: 'declined' }, `${s.name} is declined. They aren’t emailed.`, true),
     s.status === 'approved' && event.costPence !== 0 && el('label', { class: 'check' }, el('input', { type: 'checkbox', ...(s.paid && { checked: true }), onchange: (e) => send({ paid: e.target.checked }, `${s.name} is marked as ${e.target.checked ? 'paid' : 'not paid'}.`) }), `Paid${event.costPence ? ` ${pounds(event.costPence * s.party)}` : ''}`),
     s.status === 'approved' && button('Send email again', { resend: true }, `Email sent to ${s.name}.`, true),
+    s.status === 'approved' && Date.now() < Date.parse(event.starts) && [whatsapp(s, 'WhatsApp confirmation', texts.confirmation(event, s)), whatsapp(s, 'WhatsApp reminder', texts.reminder(event, s))],
   ];
-  return el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${seats(s.party)}. ${s.email}`),
+  return el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${seats(s.party)}. ${s.email}${s.mobile ? `, ${s.mobile}` : ''}`),
     el('p', { class: s.dietary ? 'diet' : 'note' }, s.dietary ? `Can’t eat: ${s.dietary}` : 'No dietary needs listed'),
     s.status === 'approved' && !s.emailed && el('p', { class: 'msg' }, 'Email not sent')), el('div', { class: 'do' }, actions));
 }
@@ -73,7 +85,7 @@ function interest(event, message) {
     !people.length ? el('p', { class: 'lead' }, 'No one has sent their days yet.') : [
       el('h3', {}, 'Days'), el('table', { class: 'tally' }, el('tbody', {}, days.map(({ d, who }) => el('tr', { class: most && heads(who) === most && 'most' },
         el('th', { scope: 'row' }, `${weekday(d)} ${dayMonth(d)}`, event.notes?.[d] && el('small', {}, event.notes[d])), el('td', {}, el('b', {}, count(heads(who))), who.length > 0 && el('small', {}, who.map(named).join(', '))))))),
-      el('h3', {}, 'Who’s interested'), people.map((s) => el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${count(s.party)}. ${s.email}`), el('p', { class: 'note' }, s.dates.map((d) => `${weekday(d)} ${dayMonth(d)}`).join(', ')))))]);
+      el('h3', {}, 'Who’s interested'), people.map((s) => el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${count(s.party)}. ${s.email}${s.mobile ? `, ${s.mobile}` : ''}`), el('p', { class: 'note' }, s.dates.map((d) => `${weekday(d)} ${dayMonth(d)}`).join(', '))), s.mobile && el('div', { class: 'do' }, whatsapp(s, 'WhatsApp confirmation', texts.days(event, s)))))]);
 }
 
 async function load(done = '') {
