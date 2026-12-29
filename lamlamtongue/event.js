@@ -69,7 +69,7 @@ function invitation(event) {
     field('name', 'Your name', name), field('email', 'Email', email, 'The address and details go here.'),
     field('party', 'How many of you?', party), field('dietary', 'Tell me what you can’t eat', diet, dietHint),
     message, el('div', { class: 'row' }, button),
-    el('p', { class: 'note' }, 'Only Lam sees this, and it’s deleted 90 days after the party.'));
+    el('p', { class: 'note' }, 'Only Lam sees this.'));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     form.querySelectorAll('.bad').forEach((b) => b.remove());
