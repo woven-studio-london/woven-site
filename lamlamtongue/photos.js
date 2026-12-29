@@ -10,8 +10,8 @@ async function each(items, together, work) {
 // Opening a full-size photo takes a lot of memory, and an iPhone closes a page that opens several together, so they take turns.
 let turn = Promise.resolve();
 const inTurn = (job) => { const mine = turn.then(job); turn = mine.catch(() => {}); return mine; };
-// The mark moving above one line that says what's happening. The brand never loops the tongue in and out, so it slides out once and
-// then only sways a little (event.css).
+// The mark moving above one line that says what's happening. It slides out once, then its sway loops until the
+// work is done (event.css), as the brand guideline asks of loading screens.
 const moving = fetch(new URL('brand/mark-animated.svg', import.meta.url)).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement).catch(() => null);
 const mark = (words) => {
   const box = el('div', { class: 'wait-mark', 'aria-hidden': 'true' });
