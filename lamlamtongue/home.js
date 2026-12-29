@@ -1,6 +1,6 @@
 import { day, el } from './api.js?v=3';
 import { ask } from './drive.js?v=4';
-import { events } from './events.js?v=3';
+import { events } from './events.js?v=4';
 import { pastEvent } from './past-event.js?v=1';
 
 const next = document.querySelector('#next');
@@ -9,6 +9,10 @@ const list = past.querySelector('.past');
 for (const e of events) {
   const poster = document.querySelector(`[data-slug="${e.slug}"]`);
   if (!poster) continue;
+  if (e.interest) { // Its poster already says there's no date.
+    if (e.phase === 'after') poster.remove();
+    continue;
+  }
   if (e.phase === 'after') {
     list.append(el('li', {}, pastEvent({
       title: poster.querySelector('h3').textContent, when: day(e.starts), line: poster.querySelector('.line').textContent, href: poster.getAttribute('href'),

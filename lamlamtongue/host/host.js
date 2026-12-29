@@ -1,11 +1,11 @@
 import { day, el, memory, pounds, seats, time } from '../api.js?v=3';
 import { ask } from '../drive.js?v=4';
-import { events as details } from '../events.js?v=1';
+import { dayMonth, events as details, weekday } from '../events.js?v=4';
 
 const root = document.querySelector('#host');
 const key = new URLSearchParams(location.hash.slice(1)).get('key');
 if (key) { memory.set('host', key); history.replaceState(null, '', location.pathname); }
-const groups = [['requested', 'Waiting for your answer'], ['approved', 'Coming'], ['waitlist', 'Waiting list'], ['declined', 'Declined'], ['cancelled', 'Cancelled']];
+const groups = [['requested', 'Waiting for your answer'], ['approved', 'Coming'], ['waitlist', 'Waiting list'], ['declined', 'Declined'], ['cancelled', 'Cancelled'], ['interested', 'Sent dates, but hasn’t asked for a seat']];
 
 function signIn(problem) {
   const input = el('input', { type: 'password', id: 'key', required: true, autocomplete: 'current-password' });
@@ -21,7 +21,7 @@ function guest(event, s, message) {
     } catch (e) { message.textContent = e.message; message.scrollIntoView({ block: 'center' }); await null; }
   };
   const button = (words, body, done, quiet) => el('button', { class: `btn small${quiet ? ' quiet' : ''}`, onclick: (e) => { e.target.disabled = true; send(body, done).finally(() => { e.target.disabled = false; }); } }, words);
-  const actions = s.status === 'cancelled' ? [] : [
+  const actions = ['cancelled', 'interested'].includes(s.status) ? [] : [
     s.status !== 'approved' && button('Approve', { status: 'approved' }, `${s.name} is in, and the address is on its way.`),
     s.status === 'requested' && button('Waiting list', { status: 'waitlist' }, `${s.name} is on the waiting list.`, true),
     s.status !== 'approved' && s.status !== 'declined' && button('Decline', { status: 'declined' }, `${s.name} is declined. They aren’t emailed.`, true),
@@ -56,12 +56,32 @@ function emails(event, coming, message) {
     button('thanks', 'Send thank you', 'thanked', now < Date.parse(event.ends) && 'Ready once the event has finished.'))];
 }
 
+// An event without a date: how many could come on each day, then everyone who answered. Only the latest answer from each email counts.
+function interest(event, message) {
+  const people = [...new Map(event.seats.filter((s) => s.status === 'interested').map((s) => [s.email.toLowerCase(), s])).values()];
+  const heads = (list) => list.reduce((n, s) => n + s.party, 0);
+  const named = (s) => (s.party > 1 ? `${s.name} (${s.party})` : s.name);
+  const count = (n) => (n === 1 ? '1 person' : `${n} people`);
+  const days = event.dates.map((d) => ({ d, who: people.filter((s) => s.dates.includes(d)) }));
+  const most = Math.max(...days.map(({ who }) => heads(who)));
+  return el('section', {}, el('h2', {}, event.title), el('p', {}, 'No date yet'),
+    el('div', { class: 'sum' }, el('span', {}, el('b', {}, count(heads(people))), ' interested')),
+    el('div', { class: 'row' }, people.length > 0 && el('button', { class: 'btn quiet small', onclick: async () => {
+      const list = people.map((s) => s.email).join(', ');
+      try { await navigator.clipboard.writeText(list); message.textContent = 'Emails copied. Paste them into Bcc, so guests don’t see each other’s.'; } catch { message.textContent = list; }
+    } }, 'Copy everyone’s email'), el('a', { href: `/lamlamtongue-${event.slug}/` }, 'Open the event page')),
+    !people.length ? el('p', { class: 'lead' }, 'No one has sent their days yet.') : [
+      el('h3', {}, 'Days'), el('table', { class: 'tally' }, el('tbody', {}, days.map(({ d, who }) => el('tr', { class: most && heads(who) === most && 'most' },
+        el('th', { scope: 'row' }, `${weekday(d)} ${dayMonth(d)}`, event.notes?.[d] && el('small', {}, event.notes[d])), el('td', {}, el('b', {}, count(heads(who))), who.length > 0 && el('small', {}, who.map(named).join(', '))))))),
+      el('h3', {}, 'Who’s interested'), people.map((s) => el('article', { class: 'guest' }, el('div', {}, el('h4', {}, s.name), el('p', {}, `${count(s.party)}. ${s.email}`), el('p', { class: 'note' }, s.dates.map((d) => `${weekday(d)} ${dayMonth(d)}`).join(', ')))))]);
+}
+
 async function load(done = '') {
   if (!memory.get('host')) return signIn();
   let events;
   try {
     const as = memory.get('host');
-    const [codes, lists] = await Promise.all([ask('host', { as }), details.some((e) => e.registration) ? ask('guests', { as }) : []]);
+    const [codes, lists] = await Promise.all([ask('host', { as }), details.some((e) => e.registration || e.interest) ? ask('guests', { as }) : []]);
     events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, ...lists.find((l) => l.slug === e.slug), code: (codes.find((c) => c.slug === e.slug)?.guestCode ?? '').replace(/^(\w{4})(\w{4})$/, '$1-$2') }));
   } catch (e) {
     if (e.status === 401) memory.set('host', null);
@@ -69,6 +89,7 @@ async function load(done = '') {
   }
   const message = el('p', { class: 'msg', role: 'status' }, done);
   root.replaceChildren(el('h1', {}, 'Host page'), message, ...events.map((e) => {
+    if (e.interest) return interest(e, message);
     const coming = e.seats.filter((s) => s.status === 'approved');
     const paid = coming.filter((s) => s.paid).reduce((n, s) => n + s.party, 0);
     const heads = e.capacity - e.seatsLeft;

@@ -53,6 +53,19 @@
 .field :is(input, select, textarea) { width: 100%; margin-top: 6px; min-height: 52px; padding: 12px; border: 1px solid var(--text-muted); border-radius: 0; background: #fff; color: var(--text); font: 400 18px/1.4 Jost, Futura, sans-serif; }
 .field [aria-invalid=true] { border: 2px solid var(--accent); }
 .field .bad { color: var(--accent-text); font-weight: 500; font-size: 16px; }
+/* Days to choose from, a weekend to a row */
+.days { border: 0; margin-inline: 0; padding: 0; }
+.days legend { padding: 0; font-weight: 600; }
+.days .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.field.days label { display: flex; flex-direction: column; min-height: 92px; padding: 10px; border: 1px solid var(--text-muted); background: #fff; font-weight: 400; line-height: 1.25; cursor: pointer; }
+.days label:hover { background: var(--tint-warm); }
+.days label b { font-weight: 600; }
+.days label small { margin-top: 4px; font-size: 14px; line-height: 1.2; color: var(--text-muted); }
+.field.days input { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; padding: 0; opacity: 0; }
+.days label:has(:checked) { background: var(--band); border-color: var(--band); color: #f8ece2; }
+.days label:has(:checked) small { color: var(--on-dark-muted); }
+.days label:has(:checked) b::after { content: '✓'; float: right; }
+.days label:has(:focus-visible) { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
 .tongue { width: 116px; margin: 0 0 20px; }
 .tongue svg { display: block; width: 100%; height: auto; overflow: visible; }
 .tongue .lick { transform-box: fill-box; transform-origin: 50% 0; }
@@ -105,6 +118,16 @@ dialog .stage { min-height: 0; }
 dialog :is(.link, a) { color: #f8ece2 !important; font: 500 18px/1.2 Jost, sans-serif; padding: 14px 0; min-height: 44px; }
 dialog :focus-visible { outline-color: #f8ece2; }
 
+/* An event without a menu yet: its whole page is the question. */
+main.undated { display: block; justify-items: normal; padding: 0; }
+/* Plum sour, from the brand guideline, on burgundy. The plum plops in once the glass has filled. */
+.leaf { fill: var(--accent); }
+.fruit { fill: var(--accent-secondary); }
+.rib { fill: none; stroke: var(--tint-highlight); stroke-width: 1.5; }
+.foam { fill: var(--tint-highlight); }
+.motion .plum { animation: plop 1.1s ease-in-out .6s backwards; }
+@keyframes plop { 0% { transform: translateY(-110px); opacity: 0; animation-timing-function: ease-in; } 15% { opacity: 1; } 45% { transform: translateY(14px); } 68% { transform: translateY(-6px); } 86% { transform: translateY(2px); } }
+
 /* Home */
 .logo { position: relative; aspect-ratio: 1020 / 720; }
 .logo img { position: absolute; inset: 0; width: 100%; }
@@ -143,6 +166,12 @@ main.host { padding: 40px 20px 80px; display: block; justify-items: normal; }
 .sum { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 16px; font-size: 20px; }
 .guest { background: var(--surface); padding: 20px; margin-top: 12px; display: grid; gap: 12px 32px; }
 @media (min-width: 760px) { .guest { grid-template-columns: 1fr auto; } }
+.tally { width: 100%; max-width: 760px; margin-top: 12px; border-collapse: collapse; border-top: 1px solid var(--accent); }
+.tally :is(th, td) { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--tint-highlight); text-align: left; vertical-align: top; font-weight: 400; }
+.tally th { width: 40%; }
+.tally small { display: block; font-size: 16px; color: var(--text-muted); overflow-wrap: anywhere; }
+.tally .most { background: var(--tint-highlight); }
+.tally :is(th, td):first-child { padding-left: 12px; }
 .tell { align-items: flex-start; }
 .tell .note { margin-top: 6px; }
 .guest h4 { margin: 0; font-size: 22px; }

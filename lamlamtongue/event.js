@@ -1,7 +1,7 @@
 import { day, el, memory, pounds, seats, time } from './api.js?v=3';
 import { ask, saveFile } from './drive.js?v=4';
 import { overlay, photoWall, waiting, wallTitle } from './photos.js?v=8';
-import { events } from './events.js?v=1';
+import { dayMonth, events, weekday } from './events.js?v=4';
 
 const slug = document.body.dataset.event;
 const act = document.querySelector('#act');
@@ -17,6 +17,7 @@ function readLink() {
   return found;
 }
 
+const newToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const fact = (name, value, small) => el('div', {}, el('dt', {}, name), el('dd', {}, value, small && el('small', {}, small)));
 const cost = (event, party) => {
   if (event.costPence == null) return ['To be confirmed', 'Only what it takes to cover the evening. Pay Lam directly, not here.'];
@@ -55,6 +56,18 @@ async function busy(button, message, work) {
   try { return await work(); } catch (e) { message.textContent = e.message; } finally { button.disabled = false; }
 }
 
+// Points out a missing name or email, and returns the first field to fix.
+function missing(form, name, email) {
+  form.querySelectorAll('.bad').forEach((b) => b.remove());
+  let first;
+  for (const [input, words] of [[name, 'Add your name.'], [email, 'Add an email address, like name@example.com.']]) {
+    const ok = input.value.trim() && input.checkValidity();
+    input.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { input.after(el('p', { class: 'bad', role: 'alert' }, words)); first ??= input; }
+  }
+  return first;
+}
+
 function invitation(event) {
   const name = el('input', { required: true, maxlength: 80, autocomplete: 'name' });
   const email = el('input', { required: true, type: 'email', maxlength: 200, autocomplete: 'email' });
@@ -63,7 +76,7 @@ function invitation(event) {
   const message = el('p', { class: 'msg', role: 'alert' });
   const button = el('button', { class: 'btn' }, invite(event));
   const title = el('h3', {}, invite(event));
-  const token = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const token = newToken();
   const form = el('form', { class: 'card', novalidate: true },
     title,
     field('name', 'Your name', name), field('email', 'Email', email, 'The address and details go here.'),
@@ -72,14 +85,8 @@ function invitation(event) {
     el('p', { class: 'note' }, 'Only Lam sees this, and it’s deleted 90 days after the party.'));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    form.querySelectorAll('.bad').forEach((b) => b.remove());
-    let first;
-    for (const [input, words] of [[name, 'Add your name.'], [email, 'Add an email address, like name@example.com.']]) {
-      const ok = input.value.trim() && input.checkValidity();
-      input.setAttribute('aria-invalid', String(!ok));
-      if (!ok) { input.after(el('p', { class: 'bad', role: 'alert' }, words)); first ??= input; }
-    }
-    if (first) return first.focus();
+    const wrong = missing(form, name, email);
+    if (wrong) return wrong.focus();
     const seat = await busy(button, message, () => ask('request', {
       event: slug, seat: token, name: name.value, email: email.value.trim(), party: Number(party.value), dietary: diet.value,
     }));
@@ -177,6 +184,84 @@ async function showSeat(event, seat, token, isNew = false) {
   if (isNew) { act.scrollIntoView(); heading.focus({ preventScroll: true }); }
 }
 
+// Before the event has a date: who's interested, and which days they could make.
+function dayPicker(event, chosen = []) {
+  const boxes = event.dates.map((d) => el('input', { type: 'checkbox', value: d, ...(chosen.includes(d) && { checked: true }) }));
+  const set = el('fieldset', { class: 'field days', 'aria-describedby': 'days-hint' }, el('legend', {}, 'Which days could you make?'), el('div', { class: 'hint', id: 'days-hint' }, 'Pick as many as you like.'),
+    el('div', { class: 'grid' }, boxes.map((box) => el('label', {}, box, el('b', {}, weekday(box.value)), el('span', {}, dayMonth(box.value)), event.notes?.[box.value] && el('small', {}, event.notes[box.value])))));
+  return { set, days: () => boxes.filter((b) => b.checked).map((b) => b.value), missing: () => {
+    if (boxes.some((b) => b.checked)) return null;
+    set.append(el('p', { class: 'bad', role: 'alert' }, 'Pick at least one day.'));
+    return boxes[0];
+  } };
+}
+const undecided = (event) => el('dl', { class: 'facts' }, fact('Where', event.area), fact('Cost', 'To be confirmed', 'Only what it takes to cover the evening.'));
+
+function interest(event, note) {
+  const name = el('input', { required: true, maxlength: 80, autocomplete: 'name' });
+  const email = el('input', { required: true, type: 'email', maxlength: 200, autocomplete: 'email' });
+  const party = partySelect();
+  const picker = dayPicker(event);
+  const message = el('p', { class: 'msg', role: 'alert' });
+  const button = el('button', { class: 'btn' }, 'Send my days');
+  const token = newToken();
+  const form = el('form', { class: 'card', novalidate: true }, el('h3', {}, 'I’m interested'),
+    picker.set, field('name', 'Your name', name), field('email', 'Email', email, 'Lam will write here once the date is set.'), field('party', 'How many of you?', party),
+    message, el('div', { class: 'row' }, button), el('p', { class: 'note' }, 'This doesn’t save you a seat yet. Only Lam sees this, and it’s deleted 90 days after the party.'));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const field = missing(form, name, email);
+    const wrong = picker.missing() ?? field;
+    if (wrong) return wrong.focus();
+    const answer = await busy(button, message, () => ask('interest', { event: slug, seat: token, name: name.value, email: email.value.trim(), party: Number(party.value), dates: picker.days() }));
+    if (!answer) return;
+    memory.set(`interest-${slug}`, token);
+    showInterest(event, answer, token, true);
+  });
+  act.replaceChildren(el('div', { class: 'wrap invite' }, el('div', {}, el('h2', {}, 'Help pick the date'),
+    el('p', { class: 'lead' }, 'We’re celebrating Lunar New Year, but the date and the menu aren’t set yet. Tell me which days you could make.'),
+    note && el('p', { class: 'msg', role: 'status' }, note), undecided(event)), form));
+  jumpTo('#act', 'Pick your days');
+}
+
+async function showInterest(event, answer, token, isNew = false) {
+  const heading = el('h2', { tabindex: '-1' }, 'Got your days');
+  const party = partySelect(answer.party);
+  const picker = dayPicker(event, answer.dates);
+  const message = el('p', { class: 'msg', role: 'status' });
+  const save = el('button', { class: 'btn' }, 'Save changes');
+  const leave = el('button', { class: 'link', type: 'button' }, 'Take me off the list');
+  const send = (body) => ask('interest', { event: slug, seat: token, ...body });
+  let sure = false;
+  leave.addEventListener('click', async () => {
+    if (!sure) { sure = true; leave.textContent = 'Yes, take me off'; message.textContent = 'This deletes your answer. Press again to confirm.'; return; }
+    if (await busy(leave, message, () => send({ cancel: true }))) { memory.set(`interest-${slug}`, null); interest(event, 'You’re off the list, and your answer is deleted.'); act.scrollIntoView(); }
+  });
+  const form = el('form', { class: 'card' }, el('h3', {}, 'Change your days'), picker.set, field('party', 'How many of you?', party), message, el('div', { class: 'row' }, save, leave));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    form.querySelectorAll('.bad').forEach((b) => b.remove());
+    const wrong = picker.missing();
+    if (wrong) return wrong.focus();
+    if (await busy(save, message, () => send({ party: Number(party.value), dates: picker.days() }))) message.textContent = 'Saved.';
+  });
+  act.replaceChildren(el('div', { class: 'wrap invite' }, el('div', {}, isNew && await mark(), heading,
+    el('p', { class: 'lead' }, `Thanks, ${answer.name}. Lam will email you once the date is set, and you can ask for a seat then.`),
+    undecided(event), el('p', { class: 'note' }, 'To change your days, come back to this page on this device.')), form));
+  jumpTo('#act', 'Your days');
+  if (isNew) { act.scrollIntoView(); heading.focus({ preventScroll: true }); }
+}
+
+async function yourInterest(event, token) {
+  const lead = el('p', { class: 'lead' }, 'Finding your answer.');
+  act.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, 'Help pick the date'), lead));
+  try { await showInterest(event, await ask('seat', { event: slug, as: token }), token); } catch (e) {
+    if (e.status === 404) { memory.set(`interest-${slug}`, null); return interest(event); }
+    lead.textContent = e.message;
+    lead.after(el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => yourInterest(event, token) }, 'Try again')));
+  }
+}
+
 const jumpTo = (href, words) => { jump.replaceChildren(el('a', { href }, words)); jump.hidden = false; };
 
 async function start() {
@@ -184,7 +269,11 @@ async function start() {
   const event = events.find((e) => e.slug === slug);
   const token = memory.get(`seat-${slug}`);
   act.hidden = false;
-  if (event.phase === 'before' && !event.registration) {
+  if (event.interest) {
+    const answered = memory.get(`interest-${slug}`);
+    if (event.phase === 'after') act.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, 'Not this time'), el('p', { class: 'lead' }, 'This one didn’t get a date.')));
+    else if (answered) await yourInterest(event, answered); else interest(event);
+  } else if (event.phase === 'before' && !event.registration) {
     menu.before(act);
     act.replaceChildren(el('div', { class: 'wrap' }, el('h2', {}, 'Come hungry'),
       el('p', { class: 'lead' }, 'Bring your phone too. The photo wall opens here on the day.'),
