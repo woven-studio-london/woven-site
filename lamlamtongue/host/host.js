@@ -1,6 +1,7 @@
 import { day, el, memory, pounds, seats, time } from '../api.js?v=3';
 import { ask } from '../drive.js?v=4';
 import { dayMonth, events as details, weekday } from '../events.js?v=4';
+import { forgetTyped, planForm, planList } from './plan.js?v=1';
 
 const root = document.querySelector('#host');
 const key = new URLSearchParams(location.hash.slice(1)).get('key');
@@ -69,16 +70,19 @@ function emails(event, coming, message) {
 }
 
 // An event without a date: how many could come on each day, then everyone who answered. Only the latest answer from each email counts.
-function interest(event, message) {
+function interest(event, message, open) {
   const people = [...new Map(event.seats.filter((s) => s.status === 'interested').map((s) => [s.email.toLowerCase(), s])).values()];
   const heads = (list) => list.reduce((n, s) => n + s.party, 0);
   const named = (s) => (s.party > 1 ? `${s.name} (${s.party})` : s.name);
   const count = (n) => (n === 1 ? '1 person' : `${n} people`);
   const days = event.dates.map((d) => ({ d, who: people.filter((s) => s.dates.includes(d)) }));
   const most = Math.max(...days.map(({ who }) => heads(who)));
+  // Opening the plan from here says which day suits most people.
+  const best = days.filter(({ who }) => most && heads(who) === most).map(({ d }) => `${weekday(d)} ${dayMonth(d)}`);
+  const hint = best.length ? `${count(most)} could make ${new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(best)}.${best.length > 1 ? ' No other day suits more.' : ' That’s the most for any day.'}` : undefined;
   return el('section', {}, el('h2', {}, event.title), el('p', {}, 'No date yet'),
     el('div', { class: 'sum' }, el('span', {}, el('b', {}, count(heads(people))), ' interested')),
-    el('div', { class: 'row' }, people.length > 0 && el('button', { class: 'btn quiet small', onclick: async () => {
+    el('div', { class: 'row' }, open && el('button', { class: 'btn small', onclick: () => open(event, hint) }, 'Set the date and menu'), people.length > 0 && el('button', { class: 'btn quiet small', onclick: async () => {
       const list = people.map((s) => s.email).join(', ');
       try { await navigator.clipboard.writeText(list); message.textContent = 'Emails copied. Paste them into Bcc, so guests don’t see each other’s.'; } catch { message.textContent = list; }
     } }, 'Copy everyone’s email'), el('a', { href: `/lamlamtongue-${event.slug}/` }, 'Open the event page')),
@@ -90,18 +94,21 @@ function interest(event, message) {
 
 async function load(done = '') {
   if (!memory.get('host')) return signIn();
-  let events;
+  let events, plans;
   try {
     const as = memory.get('host');
-    const [codes, lists] = await Promise.all([ask('host', { as }), details.some((e) => e.registration || e.interest) ? ask('guests', { as }) : []]);
+    const [codes, lists, planned] = await Promise.all([ask('host', { as }), details.some((e) => e.registration || e.interest) ? ask('guests', { as }) : [], ask('plans', { as }).catch((e) => e)]);
+    plans = Array.isArray(planned) ? planned : null; // The guest lists still open if the plans don't.
     events = details.map((e) => ({ ...e, seats: [], seatsLeft: e.capacity, ...lists.find((l) => l.slug === e.slug), code: (codes.find((c) => c.slug === e.slug)?.guestCode ?? '').replace(/^(\w{4})(\w{4})$/, '$1-$2') }));
   } catch (e) {
     if (e.status === 401) memory.set('host', null);
     return signIn(e.message);
   }
   const message = el('p', { class: 'msg', role: 'status' }, done);
-  root.replaceChildren(el('h1', {}, 'Host page'), message, ...events.map((e) => {
-    if (e.interest) return interest(e, message);
+  const open = plans && ((start, hint) => planForm(root, start, { plans, hint, back: async (done) => { await load(done); scrollTo(0, 0); } }));
+  const planFor = (event, hint) => open(plans.find((p) => p.slug === event.slug) ?? { slug: event.slug, title: event.title }, hint);
+  root.replaceChildren(el('h1', {}, 'Host page'), message, plans ? planList(plans, open) : el('p', { class: 'note' }, 'Event plans can’t be opened right now.'), ...events.map((e) => {
+    if (e.interest) return interest(e, message, open && planFor);
     const coming = e.seats.filter((s) => s.status === 'approved');
     const paid = coming.filter((s) => s.paid).reduce((n, s) => n + s.party, 0);
     const heads = e.capacity - e.seatsLeft;
@@ -115,6 +122,6 @@ async function load(done = '') {
       e.registration && emails(e, coming, message),
       e.registration && !e.seats.length && el('p', { class: 'lead' }, 'No one has asked for a seat yet.'),
       groups.map(([status, title]) => { const list = e.seats.filter((s) => s.status === status); return list.length ? [el('h3', {}, title), ...list.map((s) => guest(e, s, message))] : []; }));
-  }), el('div', { class: 'row' }, el('button', { class: 'link', onclick: () => { memory.set('host', null); signIn(); } }, 'Sign out on this device')));
+  }), el('div', { class: 'row' }, el('button', { class: 'link', onclick: () => { memory.set('host', null); forgetTyped(); signIn(); } }, 'Sign out on this device')));
 }
 load();
