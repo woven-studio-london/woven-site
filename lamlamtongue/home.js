@@ -30,3 +30,14 @@ if (events.some((e) => e.phase === 'before' && e.registration)) ask('seats').the
 }).catch(() => { /* The page works without a count. */ });
 document.querySelector('#quiet').hidden = Boolean(next.querySelector('.poster'));
 past.hidden = !list.children.length;
+
+// The sheep waits until its poster is on screen, so it never plays unseen or alongside the logo's tongue.
+const sheep = next.querySelector('.sheep');
+if (sheep) {
+  sheep.classList.add('later');
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some((s) => s.isIntersecting)) return;
+    sheep.classList.remove('later');
+    watch.disconnect();
+  }, { threshold: .4 }).observe(sheep);
+}
