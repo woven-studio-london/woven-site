@@ -1,0 +1,9 @@
+/* The plan form, on the host page only. */
+.plan { max-width: 640px; }
+.host .plan h2 { font-size: clamp(28px, 5vw, 40px); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.field :is(input[type=date], input[type=time]) { min-width: 0; -webkit-appearance: none; appearance: none; }
+.field input[readonly] { background: transparent; }
+.dish { min-width: 0; margin: 24px 0 0; padding: 4px 20px 8px; border: 0; background: var(--surface); }
+.dish legend { float: left; width: 100%; padding: 16px 0 0; font-weight: 600; font-size: 20px; color: var(--accent-text); }
+.dish legend + * { clear: both; padding-top: 14px; }
